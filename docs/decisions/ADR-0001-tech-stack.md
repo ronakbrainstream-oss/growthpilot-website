@@ -9,6 +9,9 @@ Marketing site with 16 CMS-driven templates, strict SEO/AEO/GEO needs (server-re
 ## Decision
 Next.js 15 (App Router, RSC, SSG + ISR), TypeScript, Tailwind CSS with tokens generated from Figma.
 
+## Versions (set 1 Dec 2026)
+Next.js 16.4.6 · Payload 3.94.2 · React 19.2 · Tailwind CSS 4.3.5 · TypeScript 5.7 · Node 22.23.5+ (Payload 3.94 requires it; installed via nvm). Local DB: SQLite; staging/production: Postgres.
+
 ## Consequences
 + Excellent SEO and speed; components map 1:1 to Figma; large hiring pool; free.
 − Requires JS/React skills; Vercel Pro needed for commercial hosting.
