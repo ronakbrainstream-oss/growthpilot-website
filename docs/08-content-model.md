@@ -1,0 +1,28 @@
+# 08 — Content model (Payload CMS)
+
+Every template is driven by CMS data. Shared SEO fields on every collection: `seoTitle` (≤60), `metaDescription` (≤155), `ogImage`, `canonical`, `noindex`, `shortAnswer` (40–60 words), `faqs[]`, `updatedAt`, `reviewedBy`.
+
+## Collections
+| Collection | Key fields | Template |
+|---|---|---|
+| **Engines** (4) | name, promise, intro, heroImage, stats[3], comparison[3], guardrails[4], path90[4], faqs | Engine hub |
+| **Services** (36) | engine →, name, slug, quickAnswer, deliverables[], useCases[], process[] (who · how long · you get · **you sign off**), fitCheck (good[3], notFit[3]+alternative), faqs, related → | Service detail |
+| **Industries** (10) | name, segments, whatWeBuild[3], result → case, starterOffer, marketRules (IN/AE/UK), solutions →, faqs | Industries hub, Industry detail |
+| **Solutions** (5) | industry →, service →, offerFacts[3], problemStats[3], swimlane[5] (customer, business), demoNumber, qr, included/addOns/notIncluded, integrations, launchPlan[4], case →, faqs | Solution detail |
+| **Cases** | client or ndaFlag, industry →, services →, country, headline, metrics[] (**receipt**: result, baseline, after, window, source, excluded, signedOffBy, date), quote →, photo, featured | Work listing, Case study |
+| **Quotes** | text, person, role, company, photo (consent), case → | Home, Work, Case |
+| **Articles** | title, dek, category, author →, reviewer →, publishedAt, updatedAt, readTime (auto), cover, shortAnswer, body (blocks: table, pullQuote, callout, image), faqs, sources[] (title, url, checkedAt), relatedSolution → | Insights |
+| **People** | name, role, bio, photo (consent), sameAs | Bylines, About |
+| **Playbooks** | title, summary, file, pages | Insights |
+| **Offices** | country, address, phone, hours, timezone | Contact, footer |
+| **Partners** | name, tier, verified, logo (permission) | Partner badges |
+
+## Globals
+- **FactSheet** — entity description, founded, team, projects, markets, reply time, ratings, totals (single source of truth; feeds Organization JSON-LD and footer).
+- **Navigation** — header, mega menus, footer.
+- **Offers** — Free AI plan bar text, dedicated-team commitments.
+
+## Rules
+- A Case cannot be published without at least one complete metric receipt and client approval.
+- Filter counts and "x projects" numbers are computed, never typed.
+- Dummy records are flagged `isDummy: true` and blocked from production builds.

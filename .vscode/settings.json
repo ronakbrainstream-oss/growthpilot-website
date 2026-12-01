@@ -1,0 +1,42 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.rulers": [
+    100
+  ],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false
+  },
+  "cSpell.words": [
+    "growthpilot",
+    "AEO",
+    "GEO",
+    "Pexels",
+    "StockSnap",
+    "Openverse",
+    "Northpeak",
+    "Kestrel",
+    "Lumora",
+    "Brightside",
+    "DPDP",
+    "PDPL",
+    "Bricolage",
+    "Geist",
+    "Lenis",
+    "Pagefind",
+    "Payload"
+  ],
+  "search.exclude": {
+    "**/node_modules": true,
+    "design/tokens/figma-export.json": true
+  },
+  "git.branchProtection": [
+    "main",
+    "develop"
+  ],
+  "git.allowForcePush": false
+}

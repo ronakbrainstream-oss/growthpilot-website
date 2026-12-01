@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "name": "growthpilot-website",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "workbench.startupEditor": "readme"
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      "figma.figma-vscode-extension",
+      "davidanson.vscode-markdownlint",
+      "yzhang.markdown-all-in-one",
+      "bierner.markdown-mermaid"
+    ]
+  }
+}
