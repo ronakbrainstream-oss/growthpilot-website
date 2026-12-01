@@ -5,10 +5,17 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 
 import { Button } from '@/components/button/Button'
-import { headerCta, primaryNav } from '@/content/navigation'
+import type { SiteNavigation } from '@/lib/cms'
 
 /** Figma: Header — Mobile ("Book a call" + menu). Full-screen panel below the header on < lg screens. */
-export function MobileMenu({ dark = true }: { dark?: boolean }) {
+type MobileMenuProps = {
+  dark?: boolean
+  items: SiteNavigation['primary']
+  contact: SiteNavigation['contact']
+  cta: SiteNavigation['cta']
+}
+
+export function MobileMenu({ dark = true, items, contact, cta: headerCta }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
 
@@ -48,7 +55,7 @@ export function MobileMenu({ dark = true }: { dark?: boolean }) {
       >
         <nav aria-label="Mobile" className="container-site flex flex-col gap-32 py-32">
           <ul className="flex flex-col">
-            {primaryNav.map((item) => (
+            {items.map((item) => (
               <li key={item.href} className={`border-b ${dark ? 'border-white/12' : 'border-ink/12'}`}>
                 <Link href={item.href} onClick={() => setOpen(false)} className="type-title block py-16">
                   {item.label}
@@ -56,8 +63,8 @@ export function MobileMenu({ dark = true }: { dark?: boolean }) {
               </li>
             ))}
             <li>
-              <Link href="/contact" onClick={() => setOpen(false)} className="type-title block py-16">
-                Contact
+              <Link href={contact.href} onClick={() => setOpen(false)} className="type-title block py-16">
+                {contact.label}
               </Link>
             </li>
           </ul>

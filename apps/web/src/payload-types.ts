@@ -84,11 +84,17 @@ export interface Config {
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'fact-sheet': FactSheet;
+    navigation: Navigation;
+  };
+  globalsSelect: {
+    'fact-sheet': FactSheetSelect<false> | FactSheetSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -122,7 +128,7 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -148,7 +154,7 @@ export interface User {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
+  id: number;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -167,7 +173,7 @@ export interface Media {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +190,20 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +213,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +236,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -316,6 +322,267 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Single source of truth for company facts. Every page, the footer and structured data read from here. Values marked DUMMY must be replaced before launch.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-sheet".
+ */
+export interface FactSheet {
+  id: number;
+  /**
+   * Untick only when every value below is real and approved.
+   */
+  isDummy?: boolean | null;
+  name: string;
+  /**
+   * Entity description used everywhere (Organization schema, About, AI answers). 1–2 sentences.
+   */
+  description: string;
+  /**
+   * Short line under the logo in the footer.
+   */
+  tagline?: string | null;
+  founded?: number | null;
+  /**
+   * e.g. 60+ people
+   */
+  teamSize?: string | null;
+  /**
+   * e.g. 120+ projects
+   */
+  projects?: string | null;
+  /**
+   * Countries only — no city names in global copy.
+   */
+  markets?:
+    | {
+        market: string;
+        id?: string | null;
+      }[]
+    | null;
+  email: string;
+  phone?: string | null;
+  /**
+   * Promise shown on forms. Keep one value site-wide.
+   */
+  replyTime?: string | null;
+  socials?:
+    | {
+        platform: 'LinkedIn' | 'Instagram' | 'X' | 'YouTube' | 'Facebook';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  ratings?:
+    | {
+        source: string;
+        score: string;
+        /**
+         * Profile link (proof)
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  trustPoints?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. 40+
+   */
+  systemsLive?: string | null;
+  /**
+   * e.g. 92%
+   */
+  retention?: string | null;
+  /**
+   * e.g. 6 weeks
+   */
+  medianGoLive?: string | null;
+  freeAiPlan?: string | null;
+  scopeAfterCall?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Header menu, header button and footer links. Changes appear on every page after saving.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  /**
+   * Keep 5–6 items. "Has dropdown" shows the chevron (mega menu).
+   */
+  primary?:
+    | {
+        label: string;
+        /**
+         * Menu item URL — internal paths start with / (e.g. /services)
+         */
+        href: string;
+        hasMenu?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  contactLink: {
+    label: string;
+    /**
+     * Contact URL — internal paths start with / (e.g. /services)
+     */
+    href: string;
+  };
+  cta: {
+    label: string;
+    /**
+     * Button URL — internal paths start with / (e.g. /services)
+     */
+    href: string;
+    /**
+     * Mobile label (e.g. "Book a call")
+     */
+    shortLabel: string;
+  };
+  footerColumns?:
+    | {
+        heading: string;
+        links?:
+          | {
+              label: string;
+              /**
+               * Link URL — internal paths start with / (e.g. /services)
+               */
+              href: string;
+              /**
+               * Optional lime tag, e.g. TRENDING
+               */
+              tag?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  legalLinks?:
+    | {
+        label: string;
+        /**
+         * Legal URL — internal paths start with / (e.g. /services)
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fact-sheet_select".
+ */
+export interface FactSheetSelect<T extends boolean = true> {
+  isDummy?: T;
+  name?: T;
+  description?: T;
+  tagline?: T;
+  founded?: T;
+  teamSize?: T;
+  projects?: T;
+  markets?:
+    | T
+    | {
+        market?: T;
+        id?: T;
+      };
+  email?: T;
+  phone?: T;
+  replyTime?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  ratings?:
+    | T
+    | {
+        source?: T;
+        score?: T;
+        url?: T;
+        id?: T;
+      };
+  trustPoints?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  systemsLive?: T;
+  retention?: T;
+  medianGoLive?: T;
+  freeAiPlan?: T;
+  scopeAfterCall?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        hasMenu?: T;
+        id?: T;
+      };
+  contactLink?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        shortLabel?: T;
+      };
+  footerColumns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              tag?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  legalLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

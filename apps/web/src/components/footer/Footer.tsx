@@ -2,14 +2,15 @@ import Link from 'next/link'
 import { Check, Mail, Phone, Star } from 'lucide-react'
 
 import { Logo } from '@/components/logo/Logo'
-import { company, footerColumns } from '@/content/navigation'
+import { getFactSheet, getNavigation } from '@/lib/cms'
 import { SocialIcon } from './SocialIcon'
 
 /**
  * Figma: Footer Theme=Light — white, padding 80/48/40, gap 56.
  * Columns (brand 320 + 4 link columns) · big logo on black block (aria-hidden) · trust row · legal row.
  */
-export function Footer() {
+export async function Footer() {
+  const [{ footerColumns, legal }, company] = await Promise.all([getNavigation(), getFactSheet()])
   const year = new Date().getFullYear()
   return (
     <footer className="bg-white text-ink" aria-labelledby="footer-heading">
@@ -26,9 +27,11 @@ export function Footer() {
               <a href={`mailto:${company.email}`} className="type-body-s inline-flex items-center gap-[10px] hover:underline">
                 <Mail aria-hidden="true" size={18} /> {company.email}
               </a>
-              <a href={`tel:${company.phone.replace(/\s/g, '')}`} className="type-body-s inline-flex items-center gap-[10px] hover:underline">
-                <Phone aria-hidden="true" size={18} /> {company.phone}
-              </a>
+              {company.phone && (
+                <a href={`tel:${company.phone.replace(/\s/g, '')}`} className="type-body-s inline-flex items-center gap-[10px] hover:underline">
+                  <Phone aria-hidden="true" size={18} /> {company.phone}
+                </a>
+              )}
             </address>
             <ul className="flex gap-8" aria-label="Social media">
               {company.socials.map((s) => (
@@ -53,7 +56,7 @@ export function Footer() {
               <h3 className="type-label text-muted">{col.heading}</h3>
               <ul className="flex flex-col gap-[14px]">
                 {col.links.map((l) => (
-                  <li key={l.href} className="flex flex-wrap items-center gap-8">
+                  <li key={`${l.label}-${l.href}`} className="flex flex-wrap items-center gap-8">
                     <Link href={l.href} className="type-body-s underline-offset-4 hover:underline">
                       {l.label}
                     </Link>
@@ -104,9 +107,9 @@ export function Footer() {
 
         {/* Legal row */}
         <div className="flex flex-col gap-12 border-t border-ink/12 pt-24 md:flex-row md:items-center md:justify-between">
-          <p className="type-body-s text-muted">© {year} growthpilot.ai. All rights reserved.</p>
+          <p className="type-body-s text-muted">© {year} {company.name}. All rights reserved.</p>
           <ul className="flex gap-16">
-            {company.legal.map((l) => (
+            {legal.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="type-body-s text-muted hover:text-ink hover:underline">
                   {l.label}

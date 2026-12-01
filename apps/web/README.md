@@ -19,7 +19,8 @@ Local database = SQLite file (`DATABASE_URL=file:./web.db`, git-ignored). Stagin
 | `npm run build` / `start` | Production build / serve |
 | `npm run lint` · `typecheck` | ESLint (Next flat config) · TypeScript |
 | `npm run tokens` | Regenerate `src/styles/tokens.css` from `design/tokens/tokens.json` |
-| `npm run generate:types` | Payload types after changing collections |
+| `npm run generate:types` | Payload types after changing collections/globals |
+| `npm run seed` | Fill empty **Navigation** + **Fact sheet** globals from `src/content/navigation.ts` (`-- --force` overwrites) |
 
 ## Structure (so far)
 ```
@@ -31,10 +32,21 @@ src/
 │   ├── logo/Logo.tsx      Figma "Logo" — onDark / onLight, mobile 27px / desktop 36px mark
 │   ├── header/            Header (dark/light, 64px mobile / 97px desktop) + MobileMenu
 │   └── footer/            Footer (Light) + SocialIcon
-├── content/navigation.ts  Nav + footer content (moves to a Payload global in DEV2)
+├── content/navigation.ts  Seed + fallback values for the globals (not the live source)
 ├── collections/           Payload: Users, Media (template)
+├── globals/               Payload globals (admin → Settings): FactSheet, Navigation
+├── lib/cms.ts             getNavigation() / getFactSheet() — cached reads with fallback
+├── lib/revalidate.ts      afterChange hook → revalidateTag('site-globals') so saves show at once
+├── seed/seed-globals.ts   npm run seed
 └── styles/tokens.css      GENERATED from Figma tokens — do not edit
 ```
+
+## Content (CMS)
+- Admin: `http://localhost:3010/admin` (or `:3000` with `npm run dev`) → **Settings → Navigation / Fact sheet**.
+- Header and Footer read **only** from these globals. If a list is emptied or the CMS can't be reached, the values in `src/content/navigation.ts` are used, so the site never renders blank.
+- Saving a global calls `revalidateTag('site-globals', { expire: 0 })`, so the next page load shows the change. No rebuild needed.
+- Fact sheet values are **DUMMY** (`Contains dummy data` ticked) until the real company facts are confirmed.
+- New database? Run `npm run seed` once after `npm run dev` has created the tables.
 
 ## Styling rules
 - **1 Tailwind spacing unit = 1 px** (`p-16` = 16px, `gap-24` = 24px) so classes match Figma numbers.

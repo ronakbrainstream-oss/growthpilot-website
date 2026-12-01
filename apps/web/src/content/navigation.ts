@@ -1,4 +1,6 @@
-// Navigation + footer content. Temporary static source — moves to a Payload global ("Navigation") in DEV2.
+// FALLBACK + SEED content for the Payload globals "Navigation" and "Fact sheet".
+// The live site reads from the CMS (src/lib/cms.ts); these values are used only to seed an empty
+// database (npm run seed) and as a safety net if the CMS is unreachable.
 // Copy mirrors Figma (Header Theme=Dark/Light, Footer Theme=Light) as of 1 Dec 2026.
 
 export type NavLink = { label: string; href: string; hasMenu?: boolean }
@@ -10,6 +12,8 @@ export const primaryNav: NavLink[] = [
   { label: 'Resources', href: '/insights', hasMenu: true },
   { label: 'Company', href: '/about', hasMenu: true },
 ]
+
+export const contactLink = { label: 'Contact', href: '/contact' }
 
 export const headerCta = { label: 'Book a 15-min call', shortLabel: 'Book a call', href: '/contact#book' }
 
@@ -62,6 +66,8 @@ export const footerColumns: FooterColumn[] = [
 // DUMMY until confirmed — see docs/generated/dummy-data-register.md and the Figma FACT SHEET.
 export const company = {
   name: 'growthpilot.ai',
+  description:
+    'growthpilot.ai is a software, marketing and AI automation partner for SMEs and mid-market companies in India, the UAE and the UK.',
   tagline: 'AI development, marketing and automation for growing businesses worldwide.',
   email: 'hello@growthpilot.ai',
   phone: '+00 000 000 0000',

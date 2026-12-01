@@ -14,7 +14,7 @@
 | **B1** | Business inputs (see open questions) | Waiting |
 | **DEV0** | Scaffold `apps/web` (Next.js 16 + Payload 3.94 + Tailwind 4), tokens → theme, fonts | **In progress** — branch `feature/foundation-header-footer` |
 | DEV1 | Core components: Logo, Button, **Header (+ mobile menu), Footer** done · mega menus, cards, sections next | **In progress** |
-| DEV2 | CMS collections + templates | On hold |
+| DEV2 | CMS collections + templates · **globals Fact sheet + Navigation done** (Header/Footer read from CMS) | **Started** |
 | DEV3 | Integrations, SEO (JSON-LD, sitemaps, llms.txt), performance pass | On hold |
 | DEV4 | Content entry (real data), QA, launch | On hold |
 | Later | Country topic articles, video testimonials, author pages, Guides/Careers/Partners/FAQ/Privacy/Terms/404, country sub-sites | Backlog |

@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 
 import { Button } from '@/components/button/Button'
 import { Logo } from '@/components/logo/Logo'
-import { headerCta, primaryNav } from '@/content/navigation'
+import { getNavigation } from '@/lib/cms'
 import { MobileMenu } from './MobileMenu'
 
 type HeaderProps = {
@@ -15,7 +15,8 @@ type HeaderProps = {
  * Site header — 97px desktop (20px vertical padding), 48px side padding, bottom border 12% white (dark) / 12% ink (light).
  * Mega menus (Services, Industries, Resources, Company) are wired in a later PR; for now the items link to their hubs.
  */
-export function Header({ theme = 'dark' }: HeaderProps) {
+export async function Header({ theme = 'dark' }: HeaderProps) {
+  const { primary, contact, cta } = await getNavigation()
   const dark = theme === 'dark'
   return (
     <header
@@ -34,7 +35,7 @@ export function Header({ theme = 'dark' }: HeaderProps) {
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {primaryNav.map((item) => (
+            {primary.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -51,18 +52,18 @@ export function Header({ theme = 'dark' }: HeaderProps) {
 
         <div className="flex items-center gap-16">
           <Link
-            href="/contact"
+            href={contact.href}
             className={`type-ui hidden rounded-sm px-12 py-8 transition-colors duration-[var(--duration-fast)] lg:inline-flex
               ${dark ? 'hover:bg-white/8' : 'hover:bg-ink/6'}`}
           >
-            Contact
+            {contact.label}
           </Link>
           <div className="hidden lg:block">
-            <Button href={headerCta.href} variant="lime">
-              {headerCta.label}
+            <Button href={cta.href} variant="lime">
+              {cta.label}
             </Button>
           </div>
-          <MobileMenu dark={dark} />
+          <MobileMenu dark={dark} items={primary} contact={contact} cta={cta} />
         </div>
       </div>
     </header>
