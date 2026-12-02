@@ -86,4 +86,20 @@ Rule: one photo per slot; the same client or industry always uses the same photo
 | N_A / N_B / N_E / N_INL | Insights: missed calls / chatbot vs agent / GEO / article inline | 1422298 / 14314638 / 16094061 / 577210 |
 | S_TRY | Solution "try it" demo | 30479283 |
 
+Website files (apps/web/public/images, originals exported from Figma, 1800px): cases/meridian-capital.jpg = C_ME, cases/lumora-skincare.jpg = C_LU, cases/kestrel-logistics.jpg = C_KE, cases/brightside-academy.jpg = C_BR, services/process-workshop.jpg = H_SO (Services overview, added 2 Dec 2026). The Figma brand grade is not baked in.
+
+Engine hub heroes (apps/web/public/images/engines, originals exported from the Figma library v2 set, Pexels licence, added 2 Dec 2026): automate.jpg = Figma hero (bb311f2054, developer at work), build.jpg = d38674bf10 (engineer at work), grow.jpg = a59f6e5fc0 (analytics tablet, also an Insights cover), scale.jpg = d4aa40e5b7 (dashboard monitors). Hashes are Figma image hashes; Figma only has the Automate hub drawn, so Build/Grow/Scale photos are picks from the same library — replace with real team photos.
+
 Quote faces (Lena T., James O. etc.) remain placeholder stock faces (non-Indian) or monograms — replace with real client photos with consent.
+
+## Third-party brand marks (website, apps/web/public/images/platforms)
+Official files only, unmodified, never the most prominent element, never implying partnership or endorsement.
+| File | Used for | Official source | Terms (checked 1 Dec 2026) |
+|---|---|---|---|
+| platforms/whatsapp.svg | Home → "Platforms we build on" row | WhatsApp Brand Resource Center (whatsappbrand.com → meta.com/brand/resources/whatsapp/whatsapp-brand), kit "WhatsApp-Brand-Resource-Center.zip", file Digital_Inline_Green_RGB_2026.svg | WhatsApp brand guidelines: official assets only, no changes, not most prominent, no implied partnership/sponsorship |
+| platforms/meta.svg | Home → "Platforms we build on" row | meta.com header logo (light-background version), static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg | ⚠ Meta brand page: logo use needs approval via Meta Brand Review |
+| platforms/hubspot.svg | Home → "Platforms we build on" row | HubSpot Newsroom media kit (hubspot.com/newsroom → Logos → HubSpot Logos_2025.zip), HubSpot_Logo_Primary.svg | ⚠ legal.hubspot.com/tm-usage-guidelines: prior written permission needed |
+| platforms/aws.svg | Home → "Platforms we build on" row | aws.amazon.com header logo (wordmark fill currentColor set to #000000 for use as an image file) | ⚠ aws.amazon.com/trademark-guidelines: only "Powered by AWS" is licensed without a written agreement |
+| platforms/google.svg | Home → "Platforms we build on" row | google.com/images/branding/googlelogo/svg/googlelogo_clr_74x24px.svg | ⚠ Google Partner Marketing Hub FAQ: permission needed for website use |
+| ⚠ LAUNCH CHECK | Meta, HubSpot, AWS, Google logos added on the owner's instruction (1 Dec 2026) without the brands' permission | — | Get approval (or remove the four logos) before go-live |
+| home rating row: Google "G" (from Figma) | Home → ratings | Figma export | ⚠ Google requires permission for logo use on websites — replace with the word "Google" or get approval before launch |

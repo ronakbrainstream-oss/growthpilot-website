@@ -5,6 +5,19 @@ import { Button } from '@/components/button/Button'
 import { Logo } from '@/components/logo/Logo'
 import { getNavigation } from '@/lib/cms'
 import { MobileMenu } from './MobileMenu'
+import { CompanyPanel } from './CompanyPanel'
+import { IndustriesPanel } from './IndustriesPanel'
+import { MegaMenu } from './MegaMenu'
+import { ResourcesPanel } from './ResourcesPanel'
+import { ServicesPanel } from './ServicesPanel'
+
+/** Nav href → mega-menu panel. Items without a panel stay plain links. */
+const panels: Record<string, () => React.JSX.Element> = {
+  '/services': ServicesPanel,
+  '/industries': IndustriesPanel,
+  '/insights': ResourcesPanel,
+  '/about': CompanyPanel,
+}
 
 type HeaderProps = {
   /** Figma: Header Theme=Dark (default on all live pages) / Theme=Light. */
@@ -13,7 +26,7 @@ type HeaderProps = {
 
 /**
  * Site header — 97px desktop (20px vertical padding), 48px side padding, bottom border 12% white (dark) / 12% ink (light).
- * Mega menus (Services, Industries, Resources, Company) are wired in a later PR; for now the items link to their hubs.
+ * Services, Industries, Resources and Company open mega menus (MegaMenu + one panel each); Work is a plain link.
  */
 export async function Header({ theme = 'dark' }: HeaderProps) {
   const { primary, contact, cta } = await getNavigation()
@@ -35,18 +48,31 @@ export async function Header({ theme = 'dark' }: HeaderProps) {
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {primary.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`type-ui inline-flex items-center gap-[6px] rounded-sm px-12 py-8 transition-colors
+            {primary.map((item) =>
+              panels[item.href] ? (
+                <MegaMenu key={item.href} label={item.label} dark={dark}>
+                  {panels[item.href]()}
+                </MegaMenu>
+              ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`type-ui inline-flex items-center gap-[6px] rounded-sm px-12 py-8 transition-colors
                     duration-[var(--duration-fast)] ease-standard ${dark ? 'hover:bg-white/8' : 'hover:bg-ink/6'}`}
-                >
-                  {item.label}
-                  {item.hasMenu && <ChevronDown aria-hidden="true" size={14} strokeWidth={2.25} className="opacity-80" />}
-                </Link>
-              </li>
-            ))}
+                  >
+                    {item.label}
+                    {item.hasMenu && (
+                      <ChevronDown
+                        aria-hidden="true"
+                        size={14}
+                        strokeWidth={2.25}
+                        className="opacity-80"
+                      />
+                    )}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
 

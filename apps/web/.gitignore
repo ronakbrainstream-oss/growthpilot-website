@@ -52,6 +52,7 @@ node_modules/
 # local database + uploads
 *.db
 *.db-journal
+*.db.bak-*
 /media
 
 # env

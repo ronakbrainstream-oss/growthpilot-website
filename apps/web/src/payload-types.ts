@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    leads: Lead;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    leads: LeadsSelect<false> | LeadsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -169,6 +171,30 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * Enquiries sent from the website. Reply within one business day.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads".
+ */
+export interface Lead {
+  id: number;
+  name: string;
+  email: string;
+  service?: ('build' | 'grow' | 'automate' | 'scale' | 'team' | 'unsure') | null;
+  timeline?: ('now' | 'month' | 'quarter' | 'exploring') | null;
+  budget?: ('inr-under-5l' | 'inr-5-15l' | 'inr-15-40l' | 'inr-40l-plus' | 'unsure') | null;
+  message?: string | null;
+  company?: string | null;
+  nda?: boolean | null;
+  status?: ('new' | 'contacted' | 'qualified' | 'closed' | 'spam') | null;
+  /**
+   * Page the form was sent from
+   */
+  sourcePage?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -199,6 +225,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'leads';
+        value: number | Lead;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -282,6 +312,24 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  service?: T;
+  timeline?: T;
+  budget?: T;
+  message?: T;
+  company?: T;
+  nda?: T;
+  status?: T;
+  sourcePage?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

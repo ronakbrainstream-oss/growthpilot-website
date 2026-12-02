@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 
 import { Button } from '@/components/button/Button'
+import { engineHref, engines } from '@/content/service-catalogue'
 import type { SiteNavigation } from '@/lib/cms'
 
 /** Figma: Header — Mobile ("Book a call" + menu). Full-screen panel below the header on < lg screens. */
@@ -56,14 +57,40 @@ export function MobileMenu({ dark = true, items, contact, cta: headerCta }: Mobi
         <nav aria-label="Mobile" className="container-site flex flex-col gap-32 py-32">
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.href} className={`border-b ${dark ? 'border-white/12' : 'border-ink/12'}`}>
-                <Link href={item.href} onClick={() => setOpen(false)} className="type-title block py-16">
+              <li
+                key={item.href}
+                className={`border-b ${dark ? 'border-white/12' : 'border-ink/12'}`}
+              >
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="type-title block py-16"
+                >
                   {item.label}
                 </Link>
+                {item.href === '/services' && (
+                  <ul className="flex flex-col pb-12 pl-16">
+                    {engines.map((e) => (
+                      <li key={e.key}>
+                        <Link
+                          href={engineHref(e.key)}
+                          onClick={() => setOpen(false)}
+                          className={`type-body block py-8 ${dark ? 'text-paper-muted' : 'text-muted'}`}
+                        >
+                          {e.name} — {e.summary}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
             <li>
-              <Link href={contact.href} onClick={() => setOpen(false)} className="type-title block py-16">
+              <Link
+                href={contact.href}
+                onClick={() => setOpen(false)}
+                className="type-title block py-16"
+              >
                 {contact.label}
               </Link>
             </li>

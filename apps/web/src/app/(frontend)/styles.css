@@ -38,6 +38,21 @@
     outline-color: var(--color-lime);
   }
 
+  /* Smooth height for the FAQ accordion where supported (Chrome 131+); others open instantly. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--duration-base) var(--ease-standard),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+  details.faq-item[open]::details-content {
+    block-size: auto;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -61,5 +76,32 @@
   }
   @media (width >= 80rem) {
     padding-inline: 48px;
+  }
+}
+
+/* ── Motion (docs/06-motion-and-performance.md) ─────────────────────────────
+   Reveal once on scroll: fade up 16px · 400 ms · ease/enter · 60 ms stagger.
+   `.js-motion` is set on <html> by an inline script, so without JS nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(var(--distance-reveal));
+  }
+  .js-motion [data-reveal] {
+    transition:
+      opacity var(--duration-slow) var(--ease-enter),
+      transform var(--duration-slow) var(--ease-enter);
+    transition-delay: calc(var(--reveal-i, 0) * var(--stagger-children));
+  }
+
+  /* Hero: the only thing that moves on first paint — a ≤300 ms fade. */
+  .hero-fade {
+    animation: hero-fade 300ms var(--ease-enter) both;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
   }
 }

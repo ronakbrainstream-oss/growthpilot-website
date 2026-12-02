@@ -7,12 +7,21 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // One 404 page for unknown URLs across both root layouts (site + Payload admin): src/app/global-not-found.tsx
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     localPatterns: [
       {
         pathname: '/api/media/file/**',
       },
+      // Static site images and logos in /public/images
+      {
+        pathname: '/images/**',
+      },
     ],
+    formats: ['image/avif', 'image/webp'],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
