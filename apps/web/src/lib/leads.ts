@@ -74,3 +74,6 @@ export function companyFromEmail(email: string): string {
   const name = domain.split('.')[0]
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
+
+/** sessionStorage key: the contact form saves { firstName, service } here for the /contact/thank-you greeting. */
+export const ENQUIRY_KEY = 'gp-enquiry'

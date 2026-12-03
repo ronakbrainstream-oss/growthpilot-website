@@ -2,11 +2,12 @@
 
 import { ArrowRight, Check, Minus, Plus } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useActionState, useEffect, useRef, useState, type FocusEvent } from 'react'
 
 import { sendLead, type LeadState } from '@/app/(frontend)/actions/lead'
 import { contactServices } from '@/content/contact'
-import { budgetOptions, companyFromEmail, validateLead, type LeadErrors } from '@/lib/leads'
+import { budgetOptions, companyFromEmail, ENQUIRY_KEY, validateLead, type LeadErrors } from '@/lib/leads'
 
 const DRAFT_KEY = 'gp-contact-draft'
 const initial: LeadState = { status: 'idle' }
@@ -41,14 +42,21 @@ export function ContactForm() {
   const [blurErrors, setBlurErrors] = useState<LeadErrors>({})
   const [detailsOpen, setDetailsOpen] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
+  const router = useRouter()
 
   // Restore the draft (rule 08) — also after a failed send, because React resets a form after its action runs —
   // then pre-select the service if the visitor has not chosen one.
   useEffect(() => {
     if (state.status === 'sent') {
+      // Figma "Thank-you — Desktop 1440": the page greets the visitor by first name. The name stays in this tab's
+      // sessionStorage (never in the URL), and the page falls back to a plain "Thanks." without it.
       try {
+        const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? '{}') as Record<string, string>
+        const firstName = (draft.name ?? '').trim().split(/\s+/)[0]
+        sessionStorage.setItem(ENQUIRY_KEY, JSON.stringify({ firstName, service: draft.service ?? '' }))
         sessionStorage.removeItem(DRAFT_KEY)
       } catch {}
+      router.push('/contact/thank-you')
       return
     }
     const form = formRef.current
@@ -66,7 +74,7 @@ export function ContactForm() {
       const guess = serviceFromContext()
       if (guess) service.value = guess
     }
-  }, [state])
+  }, [state, router])
 
   const saveDraft = () => {
     const form = formRef.current
