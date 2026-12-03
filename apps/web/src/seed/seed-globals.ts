@@ -3,14 +3,14 @@
  * Safe to re-run: a global that already has content is left alone unless you pass --force.
  *
  *   npm run seed            # fill empty globals only
- *   npm run seed -- --force # overwrite with the defaults
+ *   npm run seed:force      # overwrite with the defaults (sets SEED_FORCE=1; `payload run` drops extra CLI args)
  */
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
 import { company, contactLink, footerColumns, headerCta, primaryNav } from '../content/navigation'
 
-const force = process.argv.includes('--force')
+const force = process.env.SEED_FORCE === '1' || process.argv.includes('--force')
 const payload = await getPayload({ config })
 const context = { disableRevalidate: true }
 
