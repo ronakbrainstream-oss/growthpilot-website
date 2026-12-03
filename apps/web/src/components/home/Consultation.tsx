@@ -13,8 +13,11 @@ const trustIcons: Record<(typeof consultation.trust)[number]['icon'], LucideIcon
   shield: ShieldCheck,
 }
 
-/** Figma: "<section> Free consultation — contact form (final CTA)" (17:2363). */
-export function Consultation() {
+/**
+ * Figma: "<section> Free consultation — contact form (final CTA)" (17:2363). Also the final section of
+ * Service detail (26:4551), which only changes the eyebrow number; `sourcePage` is stored on the lead.
+ */
+export function Consultation({ eyebrow, sourcePage = '/' }: { eyebrow?: string; sourcePage?: string } = {}) {
   const c = consultation
   return (
     <section
@@ -24,7 +27,7 @@ export function Consultation() {
     >
       <div className="container-site flex flex-col gap-48 py-72 lg:flex-row lg:items-center lg:gap-64">
         <div data-reveal className="flex flex-col gap-[28px] lg:flex-1">
-          <Eyebrow tone="lime">{c.eyebrow}</Eyebrow>
+          <Eyebrow tone="lime">{eyebrow ?? c.eyebrow}</Eyebrow>
           <h2
             id="consultation-title"
             className="type-mobile-display lg:text-[64px] lg:leading-[1.02]"
@@ -88,7 +91,7 @@ export function Consultation() {
         </div>
 
         <div data-reveal style={revealDelay(1)}>
-          <ConsultationForm sourcePage="/" />
+          <ConsultationForm sourcePage={sourcePage} />
         </div>
       </div>
     </section>

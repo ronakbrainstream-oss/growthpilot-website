@@ -1,0 +1,99 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import { Consultation } from '@/components/home/Consultation'
+import { TrustedBy } from '@/components/home/TrustedBy'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { CaseResults } from '@/components/service/CaseResults'
+import { Deliverables } from '@/components/service/Deliverables'
+import { Delivery } from '@/components/service/Delivery'
+import { Engagements } from '@/components/service/Engagements'
+import { FitCheck } from '@/components/service/FitCheck'
+import { RelatedServices } from '@/components/service/RelatedServices'
+import { ReviewCards } from '@/components/service/ReviewCards'
+import { ServiceFaq } from '@/components/service/ServiceFaq'
+import { ServiceHero } from '@/components/service/ServiceHero'
+import { TechStack } from '@/components/service/TechStack'
+import { UseCases } from '@/components/service/UseCases'
+import { WhyCompare } from '@/components/service/WhyCompare'
+import { servicesMenu } from '@/content/navigation'
+import { engines, serviceHref } from '@/content/service-catalogue'
+import { serviceDetails } from '@/content/service-details'
+import { absoluteUrl } from '@/lib/site'
+
+type Props = { params: Promise<{ engine: string; service: string }> }
+
+// Only the 36 catalogue services exist; anything else is a 404.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return engines.flatMap((e) => e.services.map((s) => ({ engine: e.key, service: s.slug })))
+}
+
+function find(engineKey: string, slug: string) {
+  const engine = engines.find((e) => e.key === engineKey)
+  const service = engine?.services.find((s) => s.slug === slug)
+  const detail = engine && service ? serviceDetails[`${engine.key}/${service.slug}`] : undefined
+  return engine && service && detail ? { engine, service, detail } : null
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { engine: e, service: s } = await params
+  const found = find(e, s)
+  if (!found) return {}
+  const { engine, service, detail } = found
+  return {
+    // Service name first in the title tag; the H1 is the promise.
+    title: `${service.name} | ${engine.name}`,
+    description: detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer,
+    alternates: { canonical: serviceHref(engine.key, service.slug) },
+  }
+}
+
+/** Service detail — Figma template 04 (26:4053, shown with AI agent development), one page per service (36). */
+export default async function ServiceDetailPage({ params }: Props) {
+  const { engine: e, service: s } = await params
+  const found = find(e, s)
+  if (!found) notFound()
+  const { engine, service, detail } = found
+  const url = absoluteUrl(serviceHref(engine.key, service.slug))
+  const trending = servicesMenu.columns.some((c) => c.engine === engine.key && c.trending.includes(service.slug))
+
+  return (
+    <>
+      <ServiceHero engine={engine} service={service} detail={detail} trending={trending} />
+      <TrustedBy />
+      <Deliverables detail={detail} />
+      <UseCases useCases={detail.useCases} />
+      <Delivery process={detail.process} />
+      <CaseResults results={detail.results} />
+      <WhyCompare />
+      <ReviewCards title={detail.reviewsTitle} />
+      <TechStack stack={detail.stack} />
+      <Engagements cost={detail.cost} />
+      <FitCheck fit={detail.fit} />
+      <ServiceFaq faq={detail.faq} />
+      <RelatedServices related={detail.related} />
+      <Consultation eyebrow="11 — Free consultation" sourcePage={serviceHref(engine.key, service.slug)} />
+      {/* BreadcrumbList comes from <Breadcrumb> in the hero; FAQPage from <ServiceFaq>. No Review/AggregateRating (self-serving). */}
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service.name,
+          serviceType: service.name,
+          description: detail.quickAnswer.answer,
+          url,
+          category: `${engine.name} — ${detail.category}`,
+          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          areaServed: ['IN', 'AE', 'GB'],
+          isRelatedTo: detail.related.services.map((r) => ({
+            '@type': 'Service',
+            name: engines.find((x) => x.key === r.engine)?.services.find((x) => x.slug === r.slug)?.name,
+            url: absoluteUrl(serviceHref(r.engine, r.slug)),
+          })),
+        }}
+      />
+    </>
+  )
+}
