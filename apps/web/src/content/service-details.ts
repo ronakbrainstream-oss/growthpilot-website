@@ -149,7 +149,7 @@ export const caseResults: {
       { value: '−41%', label: 'cost per qualified lead' },
     ],
     title: 'B2B lead generation and CRM automation for an industrial exporter',
-    href: '/work/atlas-export',
+    href: '/work' /* LAUNCH CHECK: no atlas-export case page yet */,
     image: { src: '/images/cases/industrial-exporter.jpg', alt: 'Close-up of industrial steel machinery', width: 1800, height: 1200 },
   },
 ]
@@ -326,7 +326,7 @@ const aiAgentDevelopment: ServiceDetail = {
       title: 'See a free demo built on your own FAQs.',
       text: 'Send us 20 real customer questions. In 7 days you test a working agent — free, no commitment.',
       label: 'Get my free 7-day demo',
-      href: '/contact?topic=ai-agent-demo#consultation',
+      href: '/contact?topic=ai-agent-demo#contact-form',
     },
   },
   reviewsTitle: 'Clients on our AI agents.',
@@ -411,9 +411,9 @@ const aiAgentDevelopment: ServiceDetail = {
     ],
     // LAUNCH CHECK: Insights articles are not built yet — these 404 until they exist (Figma links /blog/*).
     guides: [
-      { minutes: 6, title: 'AI agents vs chatbots: what’s the difference?', href: '/insights/ai-agents-vs-chatbots' },
-      { minutes: 8, title: 'How much does an AI agent cost?', href: '/insights/ai-agent-cost' },
-      { minutes: 5, title: 'WhatsApp AI setup checklist', href: '/insights/whatsapp-ai-checklist' },
+      { minutes: 9, title: 'Chatbot, workflow or agent? A decision guide', href: '/insights/chatbot-workflow-or-agent' },
+      { minutes: 12, title: 'What a WhatsApp AI agent costs for a year', href: '/insights/whatsapp-ai-agent-cost-per-year' },
+      { minutes: 11, title: 'UK GDPR, DPDP and PDPL for chat assistants', href: '/insights/chat-assistant-privacy-map' },
     ],
   },
 }
@@ -486,7 +486,7 @@ const packs: Record<EngineKey, EnginePack> = {
       title: 'Get a free review of your current site or app.',
       text: 'Share a link. In 3 days you get the top fixes for speed, UX and conversion — free, no commitment.',
       label: 'Get my free review',
-      href: '/contact?topic=website-review#consultation',
+      href: '/contact?topic=website-review#contact-form',
     },
   },
   grow: {
@@ -538,7 +538,7 @@ const packs: Record<EngineKey, EnginePack> = {
       title: 'Get a free audit of your funnel.',
       text: 'Share your ad and analytics access. In 5 days you get the three biggest leaks — free, no commitment.',
       label: 'Get my free funnel audit',
-      href: '/contact?topic=funnel-audit#consultation',
+      href: '/contact?topic=funnel-audit#contact-form',
     },
   },
   automate: {
@@ -603,7 +603,7 @@ const packs: Record<EngineKey, EnginePack> = {
       title: 'Get a free health check of your cloud.',
       text: 'Give us read-only access. In 5 days you get the top risks and savings — free, no commitment.',
       label: 'Get my free health check',
-      href: '/contact?topic=cloud-health-check#consultation',
+      href: '/contact?topic=cloud-health-check#contact-form',
     },
   },
 }

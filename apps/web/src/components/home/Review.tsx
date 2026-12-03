@@ -42,7 +42,7 @@ export function Review() {
         </dl>
         <div data-reveal style={revealDelay(3)} className="flex flex-wrap justify-center gap-24">
           {review.links.map((l) => (
-            <TextLink key={l.href} href={l.href} tone="plainLight">
+            <TextLink key={l.label} href={l.href} tone="plainLight">
               {l.label}
             </TextLink>
           ))}

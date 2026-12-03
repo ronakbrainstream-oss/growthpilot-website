@@ -165,14 +165,14 @@ export const work = {
       title: 'An AI booking assistant and reminders for a multi-location clinic group',
       result: '−62% no-shows',
       detail: '2,400 bookings a month, automated',
-      href: '/work/haven-clinics',
+      href: '/work' /* LAUNCH CHECK: no haven-clinics case page yet */,
     },
     {
       tag: 'Manufacturing · Italy',
       title: 'B2B lead generation and CRM automation for an industrial exporter',
       result: '$1.2M pipeline in 6 months',
       detail: '−41% cost per qualified lead',
-      href: '/work/atlas-export',
+      href: '/work' /* LAUNCH CHECK: no atlas-export case page yet */,
     },
   ],
   industriesLabel: 'Industries we serve',
@@ -196,7 +196,7 @@ export const review = {
   ],
   links: [
     { label: 'Watch James’s story (1:42)', href: '/work#stories' },
-    { label: 'Read all 12 reviews', href: '/reviews' },
+    { label: 'Read all 12 reviews', href: '/work#stories' /* LAUNCH CHECK: no /reviews page in Figma */ },
   ],
 }
 
@@ -204,7 +204,7 @@ export const whyUs = {
   eyebrow: '04 — Why us',
   title: 'What changes when you switch to us.',
   intro: 'Six places agency projects usually go wrong — and how we run each one instead.',
-  link: { label: 'See all six promises we put in every contract', href: '/about#promises' },
+  link: { label: 'See all six promises we put in every contract', href: '/about#how-we-work' },
   columns: { typical: 'Typical agency', us: 'growthpilot.ai' },
   rows: [
     { topic: 'Price', typical: 'The estimate grows after kick-off', us: 'Written scope and a fixed price within 5 business days' },
@@ -258,7 +258,7 @@ export const waysToWork = {
         'Scale up or down monthly',
         'Within 7 days',
       ],
-      cta: { label: 'Discuss this option', href: '/services/dedicated-teams' },
+      cta: { label: 'Discuss this option', href: '/dedicated-teams' },
     },
   ],
 }

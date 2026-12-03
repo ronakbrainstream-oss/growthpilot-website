@@ -21,7 +21,7 @@ export function CaseResults({ results }: { results: ServiceDetail['results'] }) 
         <ul className="grid gap-16 lg:grid-cols-3">
           {caseResults.map((c, i) => (
             <li
-              key={c.href}
+              key={c.title}
               data-reveal
               style={revealDelay(i)}
               className="on-dark flex flex-col items-start gap-20 rounded-md bg-ink2 p-32 text-paper"

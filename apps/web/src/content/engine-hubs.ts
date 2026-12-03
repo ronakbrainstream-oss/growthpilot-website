@@ -337,7 +337,7 @@ export const engineHubs: Record<EngineKey, EngineHub> = {
     results: [
       { metric: '78%', label: 'faster client onboarding (9 → 2 days)', client: 'Meridian Capital · UK', service: 'Custom software development', href: '/work/meridian-capital' },
       { metric: '3.4×', label: 'more listing visits in 60 days', client: 'Northpeak Realty · UAE', service: 'Website development', href: '/work/northpeak-realty' },
-      { metric: '11 wks', label: 'from idea to paying customers', client: 'Kairo Labs · UK', service: 'SaaS product development', href: '/work/kairo-labs' },
+      { metric: '11 wks', label: 'from idea to paying customers', client: 'Kairo Labs · UK', service: 'SaaS product development', href: '/work' /* LAUNCH CHECK: no kairo-labs case page yet */ },
     ],
     standards: {
       eyebrow: 'Quality standard',
@@ -479,8 +479,8 @@ export const engineHubs: Record<EngineKey, EngineHub> = {
     },
     results: [
       { metric: '3.2×', label: 'return on ad spend', client: 'Lumora Skincare · UAE', service: 'Google & Meta ads', href: '/work/lumora-skincare' },
-      { metric: '$1.2M', label: 'pipeline in 6 months', client: 'Atlas Export · Italy', service: 'Performance marketing', href: '/work/atlas-export' },
-      { metric: '2.6×', label: 'organic demo requests', client: 'Orbitly · UK', service: 'SEO + GEO / AI search', href: '/work/orbitly' },
+      { metric: '$1.2M', label: 'pipeline in 6 months', client: 'Atlas Export · Italy', service: 'Performance marketing', href: '/work' /* LAUNCH CHECK: no atlas-export case page yet */ },
+      { metric: '2.6×', label: 'organic demo requests', client: 'Orbitly · UK', service: 'SEO + GEO / AI search', href: '/work' /* LAUNCH CHECK: no orbitly case page yet */ },
     ],
     standards: {
       eyebrow: 'Quality standard',
@@ -627,7 +627,7 @@ export const engineHubs: Record<EngineKey, EngineHub> = {
     },
     results: [
       { metric: '99.98%', label: 'uptime in exam week', client: 'Brightside Academy · India', service: 'Managed cloud & support', href: '/work/brightside-academy' },
-      { metric: '−38%', label: 'monthly cloud bill', client: 'Haven Clinics · India', service: 'Cloud engineering & migration', href: '/work/haven-clinics' },
+      { metric: '−38%', label: 'monthly cloud bill', client: 'Haven Clinics · India', service: 'Cloud engineering & migration', href: '/work' /* LAUNCH CHECK: no haven-clinics case page yet */ },
       { metric: '18×', label: 'faster daily report (6 h → 20 min)', client: 'Kestrel Logistics · UK', service: 'Data engineering', href: '/work/kestrel-logistics' },
     ],
     standards: {

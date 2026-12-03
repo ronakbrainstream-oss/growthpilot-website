@@ -60,7 +60,7 @@ export function WorkProof() {
 
         <ul className="border-b border-white">
           {work.more.map((c, i) => (
-            <li key={c.href} data-reveal style={revealDelay(i)} className="border-t border-white">
+            <li key={c.title} data-reveal style={revealDelay(i)} className="border-t border-white">
               <Link
                 href={c.href}
                 className="group grid gap-12 py-[28px] transition-colors duration-[var(--duration-fast)] hover:bg-white/4

@@ -10,6 +10,13 @@
 }
 
 @layer base {
+  /* Tailwind 4 resets buttons to the default cursor; restore the pointer on every clickable control (menu triggers, chips, toggles). */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

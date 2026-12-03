@@ -75,7 +75,7 @@ export function RelatedServices({ related }: { related: ServiceDetail['related']
               )
             })}
           </ul>
-          <Button href="/contact?topic=combo#consultation" variant="lime" className="self-start lg:self-auto">
+          <Button href="/contact?topic=combo#contact-form" variant="lime" className="self-start lg:self-auto">
             Plan my combo
           </Button>
         </div>

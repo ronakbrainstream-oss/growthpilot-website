@@ -35,16 +35,16 @@ export const servicesMenu = {
     { engine: 'grow', heading: 'Grow — Marketing', trending: ['geo-ai-search'] },
     { engine: 'scale', heading: 'Scale — Cloud & data', trending: [] },
   ],
-  // LAUNCH CHECK: /hire/* pages are not designed yet — Figma links them; they 404 until built.
+  // /hire/* pages are not designed (Dedicated teams is one page, no hire-X page farm) — each role opens the roles list.
   teams: {
     label: 'Dedicated teams',
     links: [
-      { label: 'AI engineers', href: '/hire/ai-engineers' },
-      { label: 'Full-stack engineers', href: '/hire/full-stack-engineers' },
-      { label: 'Cloud & DevOps engineers', href: '/hire/cloud-devops-engineers' },
-      { label: 'Data engineers', href: '/hire/data-engineers' },
-      { label: 'Mobile engineers', href: '/hire/mobile-engineers' },
-      { label: 'QA engineers', href: '/hire/qa-engineers' },
+      { label: 'AI engineers', href: '/dedicated-teams?role=ai-engineers#roles' },
+      { label: 'Full-stack engineers', href: '/dedicated-teams?role=full-stack-engineers#roles' },
+      { label: 'Cloud & DevOps engineers', href: '/dedicated-teams?role=cloud-devops-engineers#roles' },
+      { label: 'Data engineers', href: '/dedicated-teams?role=data-engineers#roles' },
+      { label: 'Mobile engineers', href: '/dedicated-teams?role=mobile-engineers#roles' },
+      { label: 'QA engineers', href: '/dedicated-teams?role=qa-engineers#roles' },
     ],
   },
   // DUMMY case (Northpeak Realty) — same figure as Home and the Build hub.
