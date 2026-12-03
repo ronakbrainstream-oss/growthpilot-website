@@ -16,6 +16,7 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 | **Playbooks** | title, summary, file, pages | Insights |
 | **Offices** | country, address, phone, hours, timezone | Contact, footer |
 | **Partners** | name, tier, verified, logo (permission) | Partner badges |
+| **Leads** (built ✅) | name, email, service, timeline, budget, message, company, nda, status (new · contacted · qualified · closed · spam), sourcePage, createdAt | Admin only — filled by the website forms through the `sendLead` server action; the public API cannot create or read leads |
 
 ## Globals
 - **FactSheet** (`fact-sheet`, built ✅) — entity description, tagline, founded, team, projects, markets, contact + reply time, socials, ratings, trust points, proof totals, offer promises, `isDummy` flag (single source of truth; feeds footer now, Organization JSON-LD later). Tabs: Company · Contact · Proof · Offers.

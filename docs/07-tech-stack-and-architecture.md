@@ -26,23 +26,25 @@ Decision record: [ADR-0001](decisions/ADR-0001-tech-stack.md), [ADR-0002](decisi
 - Tokens are generated: `npm run tokens` → `apps/web/src/styles/tokens.css` (`@theme`).
 - Type utilities `type-display` … `type-label`; colours `bg-ink`, `text-lime` …
 
-## App structure (target — partly built, see apps/web/README.md)
+## App structure (✅ built · ⏳ planned — details in apps/web/README.md)
 ```
 apps/web/
-├── src/app/(site)/           ← public pages (route groups per template)
-│   ├── page.tsx              ← Home
-│   ├── services/[engine]/[service]/page.tsx
-│   ├── industries/[slug]/page.tsx
-│   ├── solutions/[slug]/page.tsx
-│   ├── work/[slug]/page.tsx
-│   ├── insights/[slug]/page.tsx
-│   └── contact/{thank-you,booked}/page.tsx
+├── src/app/(frontend)/       ← public pages
+│   ├── page.tsx                              ✅ Home
+│   ├── services/page.tsx                     ✅ Services overview
+│   ├── services/[engine]/page.tsx            ✅ Engine hub × 4
+│   ├── services/[engine]/[service]/page.tsx  ✅ Service detail × 36
+│   ├── contact/page.tsx                      ✅ Contact · contact/{thank-you,booked} ⏳
+│   ├── actions/lead.ts                       ✅ form server action → Leads
+│   └── industries/[slug], solutions/[slug], work/[slug], insights/[slug], about …  ⏳
 ├── src/app/(payload)/admin/  ← CMS admin
-├── src/collections/          ← Payload collections (see 08-content-model)
-├── src/components/           ← one folder per shared component (from Figma)
-├── src/lib/seo/              ← metadata, JSON-LD builders, sitemap, llms.txt
+├── src/collections/          ← Users, Media, Leads ✅ · content collections ⏳ (see 08-content-model)
+├── src/globals/              ← FactSheet, Navigation ✅
+├── src/components/           ← one folder per Figma component / page family; seo/ = JSON-LD
+├── src/content/              ← page copy until the CMS collections exist (moves to Payload in DEV2)
+├── src/lib/                  ← cms.ts, leads.ts, site.ts ✅ · sitemap + llms.txt ⏳ (DEV3)
 ├── src/styles/tokens.css     ← generated from design/tokens
-└── tests/                    ← Playwright + axe
+└── tests/                    ← Playwright + Vitest (template) · axe ⏳
 ```
 
 ## Environments

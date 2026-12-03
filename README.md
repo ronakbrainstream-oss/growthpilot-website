@@ -2,7 +2,7 @@
 
 > Marketing website for **growthpilot.ai** (placeholder brand name): a software, marketing and AI automation partner for SMEs and mid-market companies in **India, the UAE and the UK**.
 
-**Status (1 Dec 2026):** 16 desktop templates done in Figma. Development **foundation started** on branch `feature/foundation-header-footer`: Next.js 16 + Payload 3.94 + Tailwind 4, Figma tokens/fonts/type scale, Header, Footer.
+**Status (3 Dec 2026):** 16 desktop templates done in Figma. Development is on branch `feature/home-desktop` (not merged into `develop`/`main` yet): Next.js 16 + Payload 3.94 + Tailwind 4 foundation, Header + Footer + mega menus (from CMS globals), and desktop pages **Home, Services overview, 4 Engine hubs, 36 Service details and Contact**, with the consultation form saving to a **Leads** collection. Copy lives in `apps/web/src/content/*.ts` until the CMS collections are built; much of it is DUMMY (see the [dummy register](docs/generated/dummy-data-register.md)). Mobile and tablet come after all desktop pages.
 
 | | |
 |---|---|

@@ -1,5 +1,7 @@
 # 09 — Integrations
 
+**Built now (3 Dec 2026):** the Consultation and Contact forms save to the Payload **Leads** collection through the `sendLead` server action (server-side validation, honeypot, rate limit of 5 per IP per 10 min). Nothing is sent to a CRM or by email yet, and the form shows its own success state instead of redirecting to `/contact/thank-you` (page not built). The rows below are the DEV3 target; HubSpot sync will read from Leads.
+
 | Integration | Purpose | Flow | Notes |
 |---|---|---|---|
 | **HubSpot CRM** (free) | Store enquiries, Free AI plan requests, profile requests | Next.js route handler → HubSpot Forms API → redirect to `/contact/thank-you` | Honeypot + rate limit; no CAPTCHA puzzle (Turnstile invisible only if spam) |
