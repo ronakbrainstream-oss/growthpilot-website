@@ -30,23 +30,38 @@ src/
 │   ├── services/page.tsx            Services overview
 │   ├── services/[engine]/           Engine hub × 4 (static)
 │   ├── services/[engine]/[service]/ Service detail × 36 (static, dynamicParams = false)
+│   ├── dedicated-teams/page.tsx     Dedicated teams
+│   ├── industries/page.tsx          Industries hub
+│   ├── industries/[slug]/           Industry detail × 10 (static, dynamicParams = false)
+│   ├── solutions/[slug]/            Solution detail × 5 (static, dynamicParams = false)
+│   ├── work/page.tsx                Work listing (client-side filter synced to ?service=&industry=)
+│   ├── work/[slug]/                 Case study detail × 7 (static)
+│   ├── insights/page.tsx            Insights listing (search ?q=, topics ?topic=, playbooks, newsletter UI)
+│   ├── insights/[slug]/             Insights article × 9 (static)
+│   ├── about/page.tsx               About (menu anchors #story #how-we-work #leadership #offices #careers)
+│   ├── contact/thank-you/           Thank-you (noindex; contact form redirects here)
+│   ├── contact/booked/              Call booked (noindex; sample booking until a booking tool exists)
 │   ├── contact/page.tsx             Contact
 │   ├── actions/lead.ts              sendLead server action: validate → honeypot → rate limit → save Lead
 │   └── not-found.tsx                404
+├── app/sitemap.ts                   /sitemap.xml (all indexable pages)
 ├── app/(payload)/                   CMS admin + API (from the Payload template — do not edit by hand)
 ├── components/                      one folder per Figma component or page family
 │   ├── aeo · breadcrumb · button · chip · faq · link · logo · motion · section · seo   shared building blocks
 │   ├── header (+ mega-menu panels) · footer · forms (ConsultationForm) · platforms
-│   └── home · services · engine · service · contact · not-found                        page sections
+│   └── home · services · engine · service · teams · industries · industry · solution · work · case · insights · article · about · next-steps · contact · not-found   page sections
 ├── content/                         page copy until the CMS collections exist (DEV2) — DUMMY where marked
 │   ├── service-catalogue.ts         the 36 services + URLs (single source for menus, hubs and service pages)
 │   ├── home.ts · services-page.ts · engine-hubs.ts · service-details.ts · contact.ts · platforms.ts
+│   ├── dedicated-teams.ts · industries.ts (hub + 10 details) · solutions.ts (5) · work.ts (7 cases)
+│   ├── case-studies.ts (7) · insights.ts (9 articles) · about.ts · next-steps.ts (thank-you + call booked)
 │   └── navigation.ts                seed + fallback for the Navigation / Fact sheet globals
 ├── collections/                     Payload: Users, Media, Leads (website enquiries)
 ├── globals/                         Payload globals (admin → Settings): FactSheet, Navigation
 ├── lib/cms.ts                       getNavigation() / getFactSheet() — cached reads with fallback
 ├── lib/leads.ts                     form options + validation shared by the forms and the server action
 ├── lib/revalidate.ts                afterChange hook → revalidateTag('site-globals') so saves show at once
+├── lib/use-query-params.ts         URL query state for static pages (Work filter, Insights search/topics)
 ├── lib/site.ts                      site URL + absoluteUrl() for canonical links and JSON-LD
 ├── seed/seed-globals.ts             npm run seed
 └── styles/tokens.css                GENERATED from Figma tokens — do not edit
@@ -56,8 +71,8 @@ Each component's doc comment names its Figma node, e.g. `Figma: "<section> Resul
 
 ## Pages and SEO
 - Every page sets `title`, `description` and a canonical URL (`metadata` / `generateMetadata`).
-- JSON-LD through `components/seo/JsonLd` (+ `FaqJsonLd`; `Breadcrumb` emits BreadcrumbList). Engine hub = Service + OfferCatalog. Service detail = Service (provider, areaServed IN/AE/GB, no price) + FAQPage + BreadcrumbList. No self-serving Review/AggregateRating.
-- Links to pages that are not built yet (`/work/*`, `/industries/*`, `/insights/*`, `/hire/*`) 404 for now — marked `LAUNCH CHECK` in the code.
+- JSON-LD through `components/seo/JsonLd` (+ `FaqJsonLd`; `Breadcrumb` emits BreadcrumbList). Engine hub = Service + OfferCatalog. Service detail, Dedicated teams, Industry detail and Solution detail = Service (provider, areaServed IN/AE/GB, no price) + FAQPage + BreadcrumbList. Industries hub and Work = CollectionPage + ItemList. No self-serving Review/AggregateRating.
+- Links to pages that are not built yet (`/careers`, `/privacy`, `/terms`, `/cookies` — no Figma design yet) 404 for now — marked `LAUNCH CHECK` in the code.
 
 ## Leads
 - The Consultation form (Home, Service detail) and the Contact form post to the `sendLead` server action, which saves to the `leads` collection (admin → **Leads**). `sourcePage` records the page the form was sent from.
