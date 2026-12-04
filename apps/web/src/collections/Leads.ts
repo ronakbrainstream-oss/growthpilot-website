@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { notifyNewLead } from '@/hooks/notifyNewLead'
 import { budgetOptions, serviceOptions, timelineOptions } from '@/lib/leads'
 
 const toOptions = (list: readonly { value: string; label: string }[]) => list.map(({ value, label }) => ({ value, label }))
@@ -24,6 +25,7 @@ export const Leads: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
   timestamps: true,
+  hooks: { afterChange: [notifyNewLead] },
   fields: [
     {
       type: 'row',

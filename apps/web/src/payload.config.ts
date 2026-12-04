@@ -34,5 +34,7 @@ export default buildConfig({
     },
   }),
   sharp,
+  // Largest file the admin accepts (10 MB) — larger photos should be resized before upload.
+  upload: { limits: { fileSize: 10_000_000 } },
   plugins: [],
 })
