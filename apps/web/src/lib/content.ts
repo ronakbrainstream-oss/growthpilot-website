@@ -36,7 +36,7 @@ export const toDay = (value: string) => {
 /** "2026-11-18" → stored date value (noon UTC). */
 export const fromDay = (iso: string) => `${iso}T12:00:00.000Z`
 
-type ImageValue = {
+export type ImageValue = {
   upload?: number | Media | null
   src: string
   alt: string
@@ -44,7 +44,7 @@ type ImageValue = {
   height: number
 }
 
-const toImg = (v: ImageValue): Img => {
+export const toImg = (v: ImageValue): Img => {
   const m = v.upload
   if (m && typeof m === 'object' && m.url && m.width && m.height)
     return { src: m.url, alt: m.alt || v.alt, width: m.width, height: m.height }

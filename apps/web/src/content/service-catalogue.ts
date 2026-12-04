@@ -1,11 +1,11 @@
 /**
- * The 36 services, grouped by engine — one source for the Services overview, the Services mega menu
- * and (later) the service CMS. Figma dev note: lists must match the mega menu exactly.
+ * The 36 services, grouped by engine — seed and fallback for the CMS (admin → Content → Services). Pages, menus and the
+ * sitemap read the live list through lib/services.ts. Figma dev note: lists must match the mega menu exactly.
  * Service detail URL: /services/{engine}/{slug} · Engine hub: /services/{engine}
  */
 export type EngineKey = 'build' | 'grow' | 'automate' | 'scale'
 
-export type Service = { name: string; slug: string }
+export type Service = { name: string; slug: string; /** "Trending" tag in the menu and on the page. */ trending?: boolean }
 
 export type Engine = {
   key: EngineKey

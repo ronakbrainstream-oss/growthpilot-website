@@ -14,8 +14,9 @@ import { Standards } from '@/components/engine/Standards'
 import { revealDelay } from '@/components/motion/reveal'
 import { PlatformsRow } from '@/components/platforms/PlatformsRow'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { engineHubMeta, engineHubs } from '@/content/engine-hubs'
-import { engineHref, engines, serviceHref, type EngineKey } from '@/content/service-catalogue'
+import { engineHubMeta } from '@/content/engine-hubs'
+import { engineHref, serviceHref, type EngineKey } from '@/content/service-catalogue'
+import { getCatalogue, getEngineHub } from '@/lib/services'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 import { pageKeywords } from '@/content/seo-keywords'
@@ -25,31 +26,35 @@ type Props = { params: Promise<{ engine: string }> }
 // Only the four engines exist; anything else is a 404.
 export const dynamicParams = false
 
-export function generateStaticParams() {
-  return engines.map((e) => ({ engine: e.key }))
+export async function generateStaticParams() {
+  return (await getCatalogue()).map((e) => ({ engine: e.key }))
 }
 
-const findEngine = (key: string) => engines.find((e) => e.key === key)
+async function findEngine(key: string) {
+  const engine = (await getCatalogue()).find((e) => e.key === key)
+  const found = engine ? await getEngineHub(engine.key as EngineKey) : undefined
+  return engine && found ? { engine, ...found } : null
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const engine = findEngine((await params).engine)
-  if (!engine) return {}
-  const hub = engineHubs[engine.key]
+  const found = await findEngine((await params).engine)
+  if (!found) return {}
+  const { engine, hub, seo } = found
   return pageMetadata({
     // Engine name in the title tag; the H1 is the promise (dev note 07).
-    title: pageKeywords[engineHref(engine.key)].title,
+    title: seo.title ?? pageKeywords[engineHref(engine.key)].title,
     cardTitle: `${engine.name}: ${engine.summary}`,
     kicker: 'Services',
-    description: pageKeywords[engineHref(engine.key)].description ?? hub.shortAnswer.answer,
+    description: seo.description ?? pageKeywords[engineHref(engine.key)].description ?? hub.shortAnswer.answer,
     path: engineHref(engine.key),
   })
 }
 
 /** Engine hub — Figma template 70:8098 (shown with Automate), one page per engine. */
 export default async function EngineHubPage({ params }: Props) {
-  const engine = findEngine((await params).engine)
-  if (!engine) notFound()
-  const hub = engineHubs[engine.key as EngineKey]
+  const found = await findEngine((await params).engine)
+  if (!found) notFound()
+  const { engine, hub } = found
 
   return (
     <>

@@ -10,6 +10,8 @@ export const SITE_TAG = 'site-globals'
 /** Tags for cached collection reads (lib/content.ts). */
 export const ARTICLES_TAG = 'cms-articles'
 export const CASES_TAG = 'cms-cases'
+/** Services and service areas: the service pages, area hubs, Services hub, menus, industry pages. */
+export const SERVICES_TAG = 'cms-services'
 
 const expire = (tag: string) => {
   try {

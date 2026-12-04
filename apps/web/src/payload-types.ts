@@ -67,6 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    services: Service;
+    engines: Engine;
     articles: Article;
     cases: Case;
     leads: Lead;
@@ -79,6 +81,8 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    engines: EnginesSelect<false> | EnginesSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     cases: CasesSelect<false> | CasesSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
@@ -128,6 +132,525 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * One page per service. Name and order also drive the Services menu and hub.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  /**
+   * Part of the page address. Lowercase, hyphens only. Changing it breaks old links.
+   */
+  slug: string;
+  /**
+   * Part of the page address: /services/{area}/{slug}.
+   */
+  engine: 'build' | 'grow' | 'automate' | 'scale';
+  /**
+   * Lower numbers come first within the service area.
+   */
+  sortOrder?: number | null;
+  /**
+   * Shows a "Trending" tag in the menu and on the page.
+   */
+  trending?: boolean | null;
+  /**
+   * Untick only when every claim and number is approved.
+   */
+  isDummy?: boolean | null;
+  /**
+   * Short name used in menus, breadcrumbs and cards, e.g. "Voice AI agents".
+   */
+  name: string;
+  /**
+   * Label above the headline, e.g. AI solutions
+   */
+  category: string;
+  title: string;
+  intro: string;
+  heroImage: {
+    /**
+     * Optional. When set, this photo replaces the path below.
+     */
+    upload?: (number | null) | Media;
+    /**
+     * e.g. /images/insights/cover.jpg
+     */
+    src: string;
+    width: number;
+    height: number;
+    /**
+     * Describe what the photo shows.
+     */
+    alt: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The short answer AI assistants quote. 2–3 sentences.
+   */
+  quickAnswer: {
+    question: string;
+    answer: string;
+    facts?:
+      | {
+          icon: 'clock' | 'blocks' | 'shield';
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  deliverables: {
+    title: string;
+    intro: string;
+    items?:
+      | {
+          icon:
+            'target' | 'support' | 'phone' | 'clipboard' | 'blocks' | 'shield' | 'code' | 'chart' | 'rocket' | 'search';
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  useCases: {
+    title: string;
+    intro: string;
+    /**
+     * Word in the card link, e.g. "agents" → "See real estate agents"
+     */
+    linkNoun: string;
+    items: {
+      realEstate: string[];
+      healthcare: string[];
+      ecommerce: string[];
+      education: string[];
+      manufacturing: string[];
+      professional: string[];
+    };
+  };
+  stack: {
+    title: string;
+    intro: string;
+    items: string[];
+  };
+  process: {
+    title: string;
+    intro: string;
+    steps?:
+      | {
+          when: string;
+          title: string;
+          icon: 'search' | 'settings' | 'rocket' | 'trending';
+          signOff: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Shown only when the title is filled in.
+     */
+    proof?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      callouts?:
+        | {
+            title: string;
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      header?: {
+        name?: string | null;
+        status?: string | null;
+      };
+      messages?:
+        | {
+            from: 'customer' | 'agent';
+            text: string;
+            meta: string;
+            id?: string | null;
+          }[]
+        | null;
+      events?: string[] | null;
+    };
+  };
+  results: {
+    title: string;
+    intro: string;
+    cta: {
+      title: string;
+      text: string;
+      label: string;
+      href: string;
+    };
+  };
+  reviewsTitle: string;
+  cost: {
+    drivers?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    note: string;
+  };
+  fit: {
+    good: string[];
+    notFit: string[];
+  };
+  faq: {
+    title: string;
+    items?:
+      | {
+          q: string;
+          a: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  related: {
+    title: string;
+    intro: string;
+    combo: {
+      title: string;
+      text: string;
+      pills?:
+        | {
+            icon: 'bot' | 'message' | 'blocks' | 'phone' | 'megaphone' | 'code' | 'chart';
+            label: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    services?:
+      | {
+          service: number | Service;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    guides?:
+      | {
+          minutes: number;
+          title: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Search-result title (" | growthpilot.ai" is added). Empty = "Name | Area".
+   */
+  seoTitle?: string | null;
+  /**
+   * Search-result description. Empty = the quick answer.
+   */
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * The four service-area pages: Build, Grow, Automate, Scale.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "engines".
+ */
+export interface Engine {
+  id: number;
+  /**
+   * Fixed: the page address /services/{area}.
+   */
+  key: 'build' | 'grow' | 'automate' | 'scale';
+  /**
+   * Untick only when every number is approved.
+   */
+  isDummy?: boolean | null;
+  /**
+   * One line on menus and cards, e.g. "AI agents and workflows that do the repetitive work".
+   */
+  summary: string;
+  /**
+   * e.g. Engine 03 — Automate · AI
+   */
+  label: string;
+  title: string;
+  intro: string;
+  heroImage: {
+    /**
+     * Optional. When set, this photo replaces the path below.
+     */
+    upload?: (number | null) | Media;
+    /**
+     * e.g. /images/insights/cover.jpg
+     */
+    src: string;
+    width: number;
+    height: number;
+    /**
+     * Describe what the photo shows.
+     */
+    alt: string;
+  };
+  /**
+   * How the hero frames the photo.
+   */
+  heroLayout: 'split' | 'band' | 'portrait' | 'fullBleed';
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  shortAnswer: {
+    question: string;
+    answer: string;
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  compare: {
+    title: string;
+    intro: string;
+    options?:
+      | {
+          name: string;
+          title: string;
+          text: string;
+          example: string;
+          chooseWhen: string;
+          typicalBuild: string;
+          mostAsked?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    groups?:
+      | {
+          name: string;
+          items?:
+            | {
+                service: number | Service;
+                firstVersion: string;
+                mostAsked?: boolean | null;
+                does: string;
+                youGet: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  signature: (
+    | {
+        eyebrow: string;
+        title: string;
+        intro: string;
+        example: string;
+        steps?:
+          | {
+              actor: 'Customer' | 'Agent' | 'Your team' | 'System';
+              title: string;
+              checkpoint?: boolean | null;
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        before: {
+          value: string;
+          label: string;
+        };
+        after: {
+          value: string;
+          label: string;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'workflow';
+      }
+    | {
+        eyebrow: string;
+        title: string;
+        intro: string;
+        layers?:
+          | {
+              name: string;
+              items: string[];
+              why: string;
+              id?: string | null;
+            }[]
+          | null;
+        handover: string[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'stack';
+      }
+    | {
+        eyebrow: string;
+        title: string;
+        intro: string;
+        period: string;
+        kpis?:
+          | {
+              label: string;
+              value: string;
+              delta: string;
+              id?: string | null;
+            }[]
+          | null;
+        channels?:
+          | {
+              name: string;
+              leads: number;
+              id?: string | null;
+            }[]
+          | null;
+        notes?:
+          | {
+              title: string;
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'report';
+      }
+    | {
+        eyebrow: string;
+        title: string;
+        intro: string;
+        metrics?:
+          | {
+              value: string;
+              label: string;
+              note: string;
+              id?: string | null;
+            }[]
+          | null;
+        cost: {
+          before: string;
+          after: string;
+          label: string;
+        };
+        stages?:
+          | {
+              title: string;
+              text: string;
+              rollback: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'reliability';
+      }
+  )[];
+  results?:
+    | {
+        metric: string;
+        label: string;
+        client: string;
+        service: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  standards: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    items?:
+      | {
+          icon: 'users' | 'check' | 'shield' | 'chart' | 'code' | 'handover' | 'target' | 'gauge';
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  ninetyDays?:
+    | {
+        when: string;
+        title: string;
+        model: string;
+        text: string;
+        signOff: string;
+        id?: string | null;
+      }[]
+    | null;
+  faq: {
+    title: string;
+    items?:
+      | {
+          q: string;
+          a: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  cta: {
+    title: string;
+    intro: string;
+  };
+  /**
+   * Search-result title (" | growthpilot.ai" is added).
+   */
+  seoTitle?: string | null;
+  /**
+   * Search-result description. Empty = the short answer.
+   */
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Insights articles. Every number needs a source; every article is reviewed by an engineer who built the thing.
@@ -290,25 +813,6 @@ export interface Article {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * Client results. Every number shows where the client started, the time window and its source — and is approved by the client.
@@ -557,6 +1061,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'engines';
+        value: number | Engine;
+      } | null)
+    | ({
         relationTo: 'articles';
         value: number | Article;
       } | null)
@@ -617,6 +1129,486 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  slug?: T;
+  engine?: T;
+  sortOrder?: T;
+  trending?: T;
+  isDummy?: T;
+  name?: T;
+  category?: T;
+  title?: T;
+  intro?: T;
+  heroImage?:
+    | T
+    | {
+        upload?: T;
+        src?: T;
+        width?: T;
+        height?: T;
+        alt?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  quickAnswer?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        facts?:
+          | T
+          | {
+              icon?: T;
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  deliverables?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  useCases?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        linkNoun?: T;
+        items?:
+          | T
+          | {
+              realEstate?: T;
+              healthcare?: T;
+              ecommerce?: T;
+              education?: T;
+              manufacturing?: T;
+              professional?: T;
+            };
+      };
+  stack?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        items?: T;
+      };
+  process?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        steps?:
+          | T
+          | {
+              when?: T;
+              title?: T;
+              icon?: T;
+              signOff?: T;
+              text?: T;
+              id?: T;
+            };
+        proof?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              callouts?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              header?:
+                | T
+                | {
+                    name?: T;
+                    status?: T;
+                  };
+              messages?:
+                | T
+                | {
+                    from?: T;
+                    text?: T;
+                    meta?: T;
+                    id?: T;
+                  };
+              events?: T;
+            };
+      };
+  results?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        cta?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+            };
+      };
+  reviewsTitle?: T;
+  cost?:
+    | T
+    | {
+        drivers?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        note?: T;
+      };
+  fit?:
+    | T
+    | {
+        good?: T;
+        notFit?: T;
+      };
+  faq?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              q?: T;
+              a?: T;
+              id?: T;
+            };
+      };
+  related?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        combo?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              pills?:
+                | T
+                | {
+                    icon?: T;
+                    label?: T;
+                    id?: T;
+                  };
+            };
+        services?:
+          | T
+          | {
+              service?: T;
+              text?: T;
+              id?: T;
+            };
+        guides?:
+          | T
+          | {
+              minutes?: T;
+              title?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  seoTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "engines_select".
+ */
+export interface EnginesSelect<T extends boolean = true> {
+  key?: T;
+  isDummy?: T;
+  summary?: T;
+  label?: T;
+  title?: T;
+  intro?: T;
+  heroImage?:
+    | T
+    | {
+        upload?: T;
+        src?: T;
+        width?: T;
+        height?: T;
+        alt?: T;
+      };
+  heroLayout?: T;
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  shortAnswer?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  compare?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        options?:
+          | T
+          | {
+              name?: T;
+              title?: T;
+              text?: T;
+              example?: T;
+              chooseWhen?: T;
+              typicalBuild?: T;
+              mostAsked?: T;
+              id?: T;
+            };
+      };
+  services?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        groups?:
+          | T
+          | {
+              name?: T;
+              items?:
+                | T
+                | {
+                    service?: T;
+                    firstVersion?: T;
+                    mostAsked?: T;
+                    does?: T;
+                    youGet?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  signature?:
+    | T
+    | {
+        workflow?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              example?: T;
+              steps?:
+                | T
+                | {
+                    actor?: T;
+                    title?: T;
+                    checkpoint?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              before?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                  };
+              after?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        stack?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              layers?:
+                | T
+                | {
+                    name?: T;
+                    items?: T;
+                    why?: T;
+                    id?: T;
+                  };
+              handover?: T;
+              id?: T;
+              blockName?: T;
+            };
+        report?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              period?: T;
+              kpis?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    delta?: T;
+                    id?: T;
+                  };
+              channels?:
+                | T
+                | {
+                    name?: T;
+                    leads?: T;
+                    id?: T;
+                  };
+              notes?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        reliability?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              metrics?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    id?: T;
+                  };
+              cost?:
+                | T
+                | {
+                    before?: T;
+                    after?: T;
+                    label?: T;
+                  };
+              stages?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    rollback?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  results?:
+    | T
+    | {
+        metric?: T;
+        label?: T;
+        client?: T;
+        service?: T;
+        href?: T;
+        id?: T;
+      };
+  standards?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  ninetyDays?:
+    | T
+    | {
+        when?: T;
+        title?: T;
+        model?: T;
+        text?: T;
+        signOff?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              q?: T;
+              a?: T;
+              id?: T;
+            };
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+      };
+  seoTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

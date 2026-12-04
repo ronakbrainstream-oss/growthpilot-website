@@ -5,8 +5,8 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 ## Collections
 | Collection | Key fields | Template |
 |---|---|---|
-| **Engines** (4) | name, promise, intro, heroImage, stats[3], comparison[3], guardrails[4], path90[4], faqs | Engine hub |
-| **Services** (36) | engine →, name, slug, quickAnswer, deliverables[], useCases[], process[] (who · how long · you get · **you sign off**), fitCheck (good[3], notFit[3]+alternative), faqs, related → | Service detail |
+| **Engines** (`engines`, built ✅ — admin **Content → Service areas**; today: key (fixed), summary, eyebrow, H1, intro, hero photo + layout, second button, stats, short answer, compare options, service table (groups → rows linked to Services), signature section (one block: workflow · stack · report · reliability), results, standards, first 90 days, FAQ, CTA, seoTitle, metaDescription. Area numbers and names stay in code — they are the URLs and the design. Planned below.) | name, promise, intro, heroImage, stats[3], comparison[3], guardrails[4], path90[4], faqs | Engine hub |
+| **Services** (`services`, built ✅ — admin **Content → Services**; today: slug, area, menu order, trending, isDummy, name, category, H1, intro, hero photo, second button, stats, quick answer (+3 facts), deliverables, use cases × 6 industries, tools, process (+ optional example chat), results offer, reviews heading, cost drivers + note, fit, FAQ, related (combo, services linked by id, guides), seoTitle, metaDescription. Planned below.) | engine →, name, slug, quickAnswer, deliverables[], useCases[], process[] (who · how long · you get · **you sign off**), fitCheck (good[3], notFit[3]+alternative), faqs, related → | Service detail |
 | **Industries** (10) | name, segments, whatWeBuild[3], result → case, starterOffer, marketRules (IN/AE/UK), solutions →, faqs | Industries hub, Industry detail |
 | **Solutions** (5) | industry →, service →, offerFacts[3], problemStats[3], swimlane[5] (customer, business), demoNumber, qr, included/addOns/notIncluded, integrations, launchPlan[4], case →, faqs | Solution detail |
 | **Cases** (`cases`, built ✅ — admin **Content → Case studies**; today: slug, order, featured, isDummy · card: client (empty = NDA), country, service, industry, card title, 2 card metrics, photo · story: headline, intro, caption, tags, facts[], short answer · results: metrics[] (value, label, before, window, source), what did not move · problem · what we built · timeline · tools + team · quote · CTA · seoTitle. Planned below.) | client or ndaFlag, industry →, services →, country, headline, metrics[] (**receipt**: result, baseline, after, window, source, excluded, signedOffBy, date), quote →, photo, featured | Work listing, Case study |
@@ -23,6 +23,13 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 - **Navigation** (`navigation`, built ✅) — main menu (label, href, has dropdown), contact link, header button (+ mobile short label), footer columns (links + optional tag), legal links. Mega-menu contents come from the Services/Industries collections later.
 - Both: public read, admin group **Settings**, `afterChange` → `revalidateTag('site-globals')`. Seeded by `npm run seed`; code fallback in `apps/web/src/content/navigation.ts`.
 - **Offers** — Free AI plan bar text, dedicated-team commitments.
+
+## Services and Service areas (built)
+- Read through `apps/web/src/lib/services.ts`: `getCatalogue()` (areas + services in menu order, for menus, hubs, sitemap, llms.txt, industry pages), `getEngineHub(key)`, `getServiceDetail(area, slug)` — each cached and tagged `cms-services`.
+- Saving or deleting a service or area refreshes every page that shows it, including the menus on all pages. Pages stay pre-rendered; visitors never wait for the database.
+- Fallback: while either collection has no published documents, or the database cannot be reached, the code content (`service-catalogue.ts`, `service-details.ts`, `engine-hubs.ts`) is used.
+- SEO: `seoTitle` / `metaDescription` seeded from `content/seo-keywords.ts`; empty falls back to the keyword map, then the quick answer.
+- Still in code (same on every service page): industry cards, case results, comparison table, reviews, engagement models; the Services hub copy (`services-page.ts`); the mega-menu headings and featured case (`navigation.ts`).
 
 ## Articles and Cases (built)
 - Drafts and versions on: editors save drafts, pages show **published** documents only (the public API too).

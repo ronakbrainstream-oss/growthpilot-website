@@ -3,11 +3,13 @@ import Link from 'next/link'
 
 import { engineIcons } from '@/components/services/engine-icons'
 import { servicesMenu } from '@/content/navigation'
-import { engineHref, engines, serviceHref } from '@/content/service-catalogue'
+import { engineHref, serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { MenuBottomBar, MenuColumn } from './menu-parts'
 
 /** Services mega menu — Figma "Header — Services mega menu (open state)" (7:2123). Names from the service catalogue. */
-export function ServicesPanel() {
+export async function ServicesPanel() {
+  const engines = await getCatalogue()
   return (
     <>
       <div className="grid grid-cols-4 gap-32">
@@ -22,7 +24,7 @@ export function ServicesPanel() {
               links={engine.services.map((s) => ({
                 label: s.name,
                 href: serviceHref(engine.key, s.slug),
-                tag: col.trending.includes(s.slug) ? 'Trending' : undefined,
+                tag: s.trending ? 'Trending' : undefined,
               }))}
             />
           )

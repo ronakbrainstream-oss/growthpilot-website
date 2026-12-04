@@ -15,7 +15,8 @@ import { Button } from '@/components/button/Button'
 import { revealDelay } from '@/components/motion/reveal'
 import { SectionHead } from '@/components/section/SectionHead'
 import { engineIcons } from '@/components/services/engine-icons'
-import { engines, serviceHref } from '@/content/service-catalogue'
+import { serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { inSentence, type ServiceDetail } from '@/content/service-details'
 
 type PillIcon = ServiceDetail['related']['combo']['pills'][number]['icon']
@@ -37,7 +38,8 @@ const serviceIcons: Record<string, LucideIcon> = {
 }
 
 /** Figma: "<section> Related services (internal links)" (26:4524) — combo banner, 4 related service cards, related guides. */
-export function RelatedServices({ related }: { related: ServiceDetail['related'] }) {
+export async function RelatedServices({ related }: { related: ServiceDetail['related'] }) {
+  const engines = await getCatalogue()
   const cards = related.services.flatMap((r) => {
     const engine = engines.find((e) => e.key === r.engine)
     const service = engine?.services.find((s) => s.slug === r.slug)
