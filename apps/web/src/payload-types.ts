@@ -67,9 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
+    articles: Article;
+    cases: Case;
     leads: Lead;
+    media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -77,9 +79,11 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    cases: CasesSelect<false> | CasesSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -126,30 +130,166 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Insights articles. Every number needs a source; every article is reviewed by an engineer who built the thing.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "articles".
  */
-export interface User {
+export interface Article {
   id: number;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  /**
+   * Part of the page address. Lowercase, hyphens only. Changing it breaks old links.
+   */
+  slug: string;
+  /**
+   * Shown large at the top of /insights. Tick one article only.
+   */
+  featured?: boolean | null;
+  /**
+   * Untick only when every number, name and source is real.
+   */
+  isDummy?: boolean | null;
+  title: string;
+  /**
+   * Shorter title for "Most read". Optional.
+   */
+  shortTitle?: string | null;
+  topic: 'ai-automation' | 'growth' | 'build' | 'cloud-data' | 'playbooks';
+  /**
+   * Label after the topic, e.g. Cost teardown
+   */
+  kind: string;
+  /**
+   * Card text and meta description. 1–2 sentences.
+   */
+  excerpt: string;
+  /**
+   * The answer in 2–3 sentences, shown first (AI answers quote this).
+   */
+  shortAnswer: string;
+  image: {
+    /**
+     * Optional. When set, this photo replaces the path below.
+     */
+    upload?: (number | null) | Media;
+    /**
+     * e.g. /images/insights/cover.jpg
+     */
+    src: string;
+    width: number;
+    height: number;
+    /**
+     * Describe what the photo shows.
+     */
+    alt: string;
+  };
+  /**
+   * Line under the cover photo.
+   */
+  caption: string;
+  body: (
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        text: string;
+        /**
+         * Link target for the table of contents, e.g. the-maths
+         */
+        anchor: string;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heading';
+      }
+    | {
+        text: string;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'paragraph';
+      }
+    | {
+        head: string[];
+        rows: {
+          cells: string[];
+          id?: string | null;
+        }[];
+        note?: string | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'table';
+      }
+    | {
+        text: string;
+        source: string;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'quote';
+      }
+    | {
+        image: {
+          /**
+           * Optional. When set, this photo replaces the path below.
+           */
+          upload?: (number | null) | Media;
+          /**
+           * e.g. /images/insights/cover.jpg
+           */
+          src: string;
+          width: number;
+          height: number;
+          /**
+           * Describe what the photo shows.
+           */
+          alt: string;
+        };
+        caption: string;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'figure';
+      }
+    | {
+        label: string;
+        items: string[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'note';
+      }
+    | {
+        items: string[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'steps';
+      }
+  )[];
+  author: {
+    name: string;
+    role: string;
+    initials: string;
+    bio: string;
+  };
+  publishedAt: string;
+  /**
+   * Only after a real content change.
+   */
+  updatedOn?: string | null;
+  readMinutes: number;
+  faq?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  sources?: string[] | null;
+  tags?: string[] | null;
+  /**
+   * Slug of the related solution in the right rail, e.g. clinic-booking-assistant
+   */
+  solution: string;
+  /**
+   * Search-result title when the headline is too long (max 43 characters; " | growthpilot.ai" is added).
+   */
+  seoTitle?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -169,6 +309,178 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Client results. Every number shows where the client started, the time window and its source — and is approved by the client.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases".
+ */
+export interface Case {
+  id: number;
+  /**
+   * Part of the page address. Lowercase, hyphens only. Changing it breaks old links.
+   */
+  slug: string;
+  /**
+   * Lower numbers come first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Marks the featured case.
+   */
+  featured?: boolean | null;
+  /**
+   * Untick only when the client has approved every number and the quote.
+   */
+  isDummy?: boolean | null;
+  /**
+   * Leave empty when the case is under NDA.
+   */
+  client?: string | null;
+  country: string;
+  engine: 'build' | 'grow' | 'automate' | 'scale';
+  industry: 'real-estate' | 'healthcare' | 'logistics' | 'finance' | 'retail' | 'education' | 'saas';
+  title: string;
+  metrics: {
+    value: string;
+    label: string;
+    id?: string | null;
+  }[];
+  image: {
+    /**
+     * Optional. When set, this photo replaces the path below.
+     */
+    upload?: (number | null) | Media;
+    /**
+     * e.g. /images/insights/cover.jpg
+     */
+    src: string;
+    width: number;
+    height: number;
+    /**
+     * Describe what the photo shows.
+     */
+    alt: string;
+  };
+  /**
+   * H1 of the case page.
+   */
+  headline: string;
+  intro: string;
+  /**
+   * Line under the photo.
+   */
+  caption: string;
+  industryLabel: string;
+  engineTag: string;
+  engagementTag: string;
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  shortAnswer: {
+    question: string;
+    answer: string;
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  results: {
+    metrics?:
+      | {
+          value: string;
+          label: string;
+          before: string;
+          window: string;
+          source: string;
+          id?: string | null;
+        }[]
+      | null;
+    didNotMove: string;
+  };
+  problem: {
+    title: string;
+    intro: string;
+    points?:
+      | {
+          value: string;
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  built: {
+    title: string;
+    columns?:
+      | {
+          label: string;
+          items: string[];
+          id?: string | null;
+        }[]
+      | null;
+    rule: string;
+  };
+  timeline: {
+    title: string;
+    steps?:
+      | {
+          when: string;
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    changes?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  stack?: {
+    groups?:
+      | {
+          label: string;
+          items: string[];
+          id?: string | null;
+        }[]
+      | null;
+    team?:
+      | {
+          role: string;
+          text: string;
+          time: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  quote: {
+    text: string;
+    author: string;
+    initials: string;
+    note: string;
+  };
+  cta: {
+    title: string;
+    intro: string;
+  };
+  /**
+   * Search-result title (max 43 characters; " | growthpilot.ai" is added).
+   */
+  seoTitle: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Enquiries sent from the website. Reply within one business day.
@@ -196,6 +508,32 @@ export interface Lead {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -219,16 +557,24 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'articles';
+        value: number | Article;
+      } | null)
+    | ({
+        relationTo: 'cases';
+        value: number | Case;
+      } | null)
+    | ({
+        relationTo: 'leads';
+        value: number | Lead;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'leads';
-        value: number | Lead;
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -274,26 +620,299 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "articles_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ArticlesSelect<T extends boolean = true> {
+  slug?: T;
+  featured?: T;
+  isDummy?: T;
+  title?: T;
+  shortTitle?: T;
+  topic?: T;
+  kind?: T;
+  excerpt?: T;
+  shortAnswer?: T;
+  image?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        upload?: T;
+        src?: T;
+        width?: T;
+        height?: T;
+        alt?: T;
       };
+  caption?: T;
+  body?:
+    | T
+    | {
+        heading?:
+          | T
+          | {
+              text?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        paragraph?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        table?:
+          | T
+          | {
+              head?: T;
+              rows?:
+                | T
+                | {
+                    cells?: T;
+                    id?: T;
+                  };
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              text?: T;
+              source?: T;
+              id?: T;
+              blockName?: T;
+            };
+        figure?:
+          | T
+          | {
+              image?:
+                | T
+                | {
+                    upload?: T;
+                    src?: T;
+                    width?: T;
+                    height?: T;
+                    alt?: T;
+                  };
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        note?:
+          | T
+          | {
+              label?: T;
+              items?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              items?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  author?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        initials?: T;
+        bio?: T;
+      };
+  publishedAt?: T;
+  updatedOn?: T;
+  readMinutes?: T;
+  faq?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  sources?: T;
+  tags?: T;
+  solution?: T;
+  seoTitle?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases_select".
+ */
+export interface CasesSelect<T extends boolean = true> {
+  slug?: T;
+  sortOrder?: T;
+  featured?: T;
+  isDummy?: T;
+  client?: T;
+  country?: T;
+  engine?: T;
+  industry?: T;
+  title?: T;
+  metrics?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  image?:
+    | T
+    | {
+        upload?: T;
+        src?: T;
+        width?: T;
+        height?: T;
+        alt?: T;
+      };
+  headline?: T;
+  intro?: T;
+  caption?: T;
+  industryLabel?: T;
+  engineTag?: T;
+  engagementTag?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  shortAnswer?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  results?:
+    | T
+    | {
+        metrics?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              before?: T;
+              window?: T;
+              source?: T;
+              id?: T;
+            };
+        didNotMove?: T;
+      };
+  problem?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        points?:
+          | T
+          | {
+              value?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  built?:
+    | T
+    | {
+        title?: T;
+        columns?:
+          | T
+          | {
+              label?: T;
+              items?: T;
+              id?: T;
+            };
+        rule?: T;
+      };
+  timeline?:
+    | T
+    | {
+        title?: T;
+        steps?:
+          | T
+          | {
+              when?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        changes?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  stack?:
+    | T
+    | {
+        groups?:
+          | T
+          | {
+              label?: T;
+              items?: T;
+              id?: T;
+            };
+        team?:
+          | T
+          | {
+              role?: T;
+              text?: T;
+              time?: T;
+              id?: T;
+            };
+      };
+  quote?:
+    | T
+    | {
+        text?: T;
+        author?: T;
+        initials?: T;
+        note?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+      };
+  seoTitle?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  service?: T;
+  timeline?: T;
+  budget?: T;
+  message?: T;
+  company?: T;
+  nda?: T;
+  status?: T;
+  sourcePage?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -315,21 +934,26 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "leads_select".
+ * via the `definition` "users_select".
  */
-export interface LeadsSelect<T extends boolean = true> {
-  name?: T;
-  email?: T;
-  service?: T;
-  timeline?: T;
-  budget?: T;
-  message?: T;
-  company?: T;
-  nda?: T;
-  status?: T;
-  sourcePage?: T;
+export interface UsersSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

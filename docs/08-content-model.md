@@ -9,9 +9,9 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 | **Services** (36) | engine →, name, slug, quickAnswer, deliverables[], useCases[], process[] (who · how long · you get · **you sign off**), fitCheck (good[3], notFit[3]+alternative), faqs, related → | Service detail |
 | **Industries** (10) | name, segments, whatWeBuild[3], result → case, starterOffer, marketRules (IN/AE/UK), solutions →, faqs | Industries hub, Industry detail |
 | **Solutions** (5) | industry →, service →, offerFacts[3], problemStats[3], swimlane[5] (customer, business), demoNumber, qr, included/addOns/notIncluded, integrations, launchPlan[4], case →, faqs | Solution detail |
-| **Cases** | client or ndaFlag, industry →, services →, country, headline, metrics[] (**receipt**: result, baseline, after, window, source, excluded, signedOffBy, date), quote →, photo, featured | Work listing, Case study |
+| **Cases** (`cases`, built ✅ — admin **Content → Case studies**; today: slug, order, featured, isDummy · card: client (empty = NDA), country, service, industry, card title, 2 card metrics, photo · story: headline, intro, caption, tags, facts[], short answer · results: metrics[] (value, label, before, window, source), what did not move · problem · what we built · timeline · tools + team · quote · CTA · seoTitle. Planned below.) | client or ndaFlag, industry →, services →, country, headline, metrics[] (**receipt**: result, baseline, after, window, source, excluded, signedOffBy, date), quote →, photo, featured | Work listing, Case study |
 | **Quotes** | text, person, role, company, photo (consent), case → | Home, Work, Case |
-| **Articles** | title, dek, category, author →, reviewer →, publishedAt, updatedAt, readTime (auto), cover, shortAnswer, body (blocks: table, pullQuote, callout, image), faqs, sources[] (title, url, checkedAt), relatedSolution → | Insights |
+| **Articles** (`articles`, built ✅ — admin **Content → Articles**; today: slug, featured, isDummy, title, shortTitle, topic, kind, excerpt, shortAnswer, cover photo + caption, body blocks (heading, paragraph, table, quote, photo, note box, numbered steps), author (name, role, initials, bio), publishedAt, updated, readMinutes, faq[], sources[], tags[], related solution slug, seoTitle. Planned below.) | title, dek, category, author →, reviewer →, publishedAt, updatedAt, readTime (auto), cover, shortAnswer, body (blocks: table, pullQuote, callout, image), faqs, sources[] (title, url, checkedAt), relatedSolution → | Insights |
 | **People** | name, role, bio, photo (consent), sameAs | Bylines, About |
 | **Playbooks** | title, summary, file, pages | Insights |
 | **Offices** | country, address, phone, hours, timezone | Contact, footer |
@@ -23,6 +23,14 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 - **Navigation** (`navigation`, built ✅) — main menu (label, href, has dropdown), contact link, header button (+ mobile short label), footer columns (links + optional tag), legal links. Mega-menu contents come from the Services/Industries collections later.
 - Both: public read, admin group **Settings**, `afterChange` → `revalidateTag('site-globals')`. Seeded by `npm run seed`; code fallback in `apps/web/src/content/navigation.ts`.
 - **Offers** — Free AI plan bar text, dedicated-team commitments.
+
+## Articles and Cases (built)
+- Drafts and versions on: editors save drafts, pages show **published** documents only (the public API too).
+- Read through `apps/web/src/lib/content.ts` (`getArticles`, `getArticle`, `getCases`, `getCase`), mapped to the same types as `src/content`, so the templates did not change. While a collection has no published documents, or the database cannot be reached, the code content in `insights.ts`, `work.ts` and `case-studies.ts` is used.
+- `afterChange` / `afterDelete` → `revalidateTag('cms-articles' | 'cms-cases')`: /insights, /work, the detail pages, sitemap.xml and llms.txt update on the next request. New slugs render on first visit (`dynamicParams = true`).
+- Photos: an optional Media upload replaces the stock path (`/images/...`), so seeded photos keep working.
+- Still in code: listing copy (hero, featured-case panel, filters, playbooks, newsletter, "Most read" order), `caseMeta` (updated date + reviewer).
+- Not yet as planned: authors and reviewers as a **People** relation, quotes as **Quotes**, industry and services as relations, `checkedAt` on sources, auto read time.
 
 ## Rules
 - A Case cannot be published without at least one complete metric receipt and client approval.

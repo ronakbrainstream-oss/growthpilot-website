@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { articles, featuredSlug, listing, topics, type TopicKey } from '@/content/insights'
+import { listing, topics, type Article, type TopicKey } from '@/content/insights'
 import { setQueryParams, useQueryParams } from '@/lib/use-query-params'
 
 import { ArticleCard } from './ArticleCard'
@@ -12,7 +12,9 @@ import { ArticleCard } from './ArticleCard'
  * sort, 3-column grid of 9 then "Load more". Search (?q=) matches title, excerpt and tags. Without a filter or search
  * the featured article (shown in the hero) is left out of the grid.
  */
-export function ArticleGrid() {
+export function ArticleGrid({ articles }: { articles: Article[] }) {
+  // The featured article comes first (lib/content) and is shown in the hero.
+  const featuredSlug = articles[0]?.slug
   const params = useQueryParams()
   const topic = (topics.find((t) => t.key === params.get('topic'))?.key ?? null) as TopicKey | null
   const q = (params.get('q') ?? '').trim().toLowerCase()
