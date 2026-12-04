@@ -2,7 +2,7 @@
 
 > Marketing website for **growthpilot.ai** (placeholder brand name): a software, marketing and AI automation partner for SMEs and mid-market companies in **India, the UAE and the UK**.
 
-**Status (3 Dec 2026):** 16 desktop templates done in Figma. Development is on branch `feature/home-desktop` (not merged into `develop`/`main` yet): Next.js 16 + Payload 3.94 + Tailwind 4 foundation, Header + Footer + mega menus (from CMS globals), and desktop pages **Home, Services overview, 4 Engine hubs, 36 Service details and Contact**, with the consultation form saving to a **Leads** collection. Copy lives in `apps/web/src/content/*.ts` until the CMS collections are built; much of it is DUMMY (see the [dummy register](docs/generated/dummy-data-register.md)). Mobile and tablet come after all desktop pages.
+**Status (4 Dec 2026):** All 17 Figma desktop templates are built on branch `feature/home-desktop` (not merged into `develop`/`main` yet): Next.js 16 + Payload 3.94 + Tailwind 4, Header + Footer + mega menus (from CMS globals), Home, Services, 4 Engine hubs, 36 Service details, Dedicated teams, Industries + 10 industry pages, 5 Solutions, Work + 7 case studies, Insights + 9 articles, About, Contact, Thank-you and Call booked. Forms save to a **Leads** collection with a new-lead email hook (email provider still to choose). Every page has been checked for no sideways scroll from 375 to 1440px; security headers, `robots.txt`, sitemap and favicon are in. Copy lives in `apps/web/src/content/*.ts` until the CMS collections are built; much of it is DUMMY (see the [dummy register](docs/generated/dummy-data-register.md)). Mobile and tablet **designs** (Figma) are still to come; the current small-screen layouts are code-only.
 
 | | |
 |---|---|

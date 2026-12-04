@@ -7,7 +7,7 @@ Next.js **16.4** + Payload CMS **3.94** + Tailwind CSS **4.3** + React 19. Node 
 nvm use 22.23.5          # or any Node matching package.json "engines"
 cd apps/web
 npm install
-cp .env.example .env     # then set PAYLOAD_SECRET (any long random string)
+cp .env.example .env     # then set PAYLOAD_SECRET (random, 32+ characters), NEXT_PUBLIC_SITE_URL, LEAD_NOTIFY_TO
 npm run dev              # http://localhost:3000  ·  CMS admin: /admin
 ```
 Local database = SQLite file (`DATABASE_URL=file:./web.db`, git-ignored). Staging/production use Postgres (switch the adapter in `src/payload.config.ts` before DEV2).
@@ -20,7 +20,8 @@ Local database = SQLite file (`DATABASE_URL=file:./web.db`, git-ignored). Stagin
 | `npm run lint` · `typecheck` | ESLint (Next flat config) · TypeScript |
 | `npm run tokens` | Regenerate `src/styles/tokens.css` from `design/tokens/tokens.json` |
 | `npm run generate:types` | Payload types after changing collections/globals |
-| `npm run seed` | Fill empty **Navigation** + **Fact sheet** globals from `src/content/navigation.ts` (`-- --force` overwrites) |
+| `npm run seed` | Fill empty **Navigation** + **Fact sheet** globals from `src/content/navigation.ts` |
+| `npm run seed:force` | Overwrite both globals with those defaults (wipes admin edits; `payload run` drops `--force`, so this sets `SEED_FORCE=1`) |
 
 ## Structure
 ```
@@ -45,6 +46,8 @@ src/
 │   ├── actions/lead.ts              sendLead server action: validate → honeypot → rate limit → save Lead
 │   └── not-found.tsx                404
 ├── app/sitemap.ts                   /sitemap.xml (all indexable pages)
+├── app/robots.ts                    /robots.txt (blocks /admin, /api, thank-you, booked)
+├── app/favicon.ico · icon.svg · apple-icon.png   icons from the logo mark
 ├── app/(payload)/                   CMS admin + API (from the Payload template — do not edit by hand)
 ├── components/                      one folder per Figma component or page family
 │   ├── aeo · breadcrumb · button · chip · faq · link · logo · motion · section · seo   shared building blocks
@@ -56,7 +59,8 @@ src/
 │   ├── dedicated-teams.ts · industries.ts (hub + 10 details) · solutions.ts (5) · work.ts (7 cases)
 │   ├── case-studies.ts (7) · insights.ts (9 articles) · about.ts · next-steps.ts (thank-you + call booked)
 │   └── navigation.ts                seed + fallback for the Navigation / Fact sheet globals
-├── collections/                     Payload: Users, Media, Leads (website enquiries)
+├── collections/                     Payload: Users, Media (JPEG/PNG/WebP/AVIF only, ≤10 MB), Leads (website enquiries)
+├── hooks/notifyNewLead.ts           emails LEAD_NOTIFY_TO when a lead is saved
 ├── globals/                         Payload globals (admin → Settings): FactSheet, Navigation
 ├── lib/cms.ts                       getNavigation() / getFactSheet() — cached reads with fallback
 ├── lib/leads.ts                     form options + validation shared by the forms and the server action
@@ -78,7 +82,18 @@ Each component's doc comment names its Figma node, e.g. `Figma: "<section> Resul
 - The Consultation form (Home, Service detail) and the Contact form post to the `sendLead` server action, which saves to the `leads` collection (admin → **Leads**). `sourcePage` records the page the form was sent from.
 - The public API cannot create or read leads (`access.create = false`; logged-in staff only for read/update/delete).
 - Spam: hidden honeypot field + in-memory rate limit (5 per IP per 10 min). No CAPTCHA.
-- CRM sync and email alerts are not wired yet (DEV3 — see docs/09-integrations.md).
+- New-lead alert: `hooks/notifyNewLead.ts` emails `LEAD_NOTIFY_TO` (plain text, reply-to the visitor, admin link). **No email adapter yet**, so Payload prints the email to the server log; add Resend or SMTP in `payload.config.ts` (`email:`) to send for real. A failed email never blocks saving the lead.
+- CRM sync is not wired yet (DEV3 — see docs/09-integrations.md).
+
+## Security
+- `next.config.ts` sends security headers on every response (site, API, admin): `X-Frame-Options: SAMEORIGIN` + `frame-ancestors 'self'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS. `X-Powered-By` is off. No script CSP yet (the Payload admin needs inline scripts).
+- Public API: Leads and Users return 403 without login; nobody can create leads or users through REST/GraphQL; the GraphQL playground is off in production.
+- `metadataBase` comes from `NEXT_PUBLIC_SITE_URL`, so canonical and Open Graph URLs use the real domain.
+
+## Responsive
+- Built desktop-first from the 1440 Figma frames; checked with no sideways scroll at 375, 768, 1024, 1100, 1200, 1280, 1366 and 1440 (all pages, 4 Dec 2026).
+- 1024–1279: header shows the short CTA (`shortLabel`) and hides the Contact link; Contact and article layouts stack or narrow; two-column grids use `minmax(0,Npx)` + `minmax(320px,1fr)` so 1440 keeps the Figma widths.
+- Mobile and tablet designs (D1/D2) are not in Figma yet — current small-screen layouts are code-only.
 
 ## Content (CMS)
 - Admin: `http://localhost:3010/admin` (or `:3000` with `npm run dev`) → **Settings → Navigation / Fact sheet**.

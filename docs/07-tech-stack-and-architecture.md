@@ -55,5 +55,8 @@ apps/web/
 | Staging | `develop` | staging.<domain> (noindex) |
 | Production | `main` | <domain> |
 
+## Security (built 4 Dec 2026)
+Security headers on every response from `next.config.ts` (framing limited to same origin, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS); `X-Powered-By` off. Media uploads: raster images only, 10 MB max. Still open: admin roles (every admin user has full rights), a shared rate-limit store when running more than one instance, a fresh 32+ character `PAYLOAD_SECRET` per environment.
+
 ## Rendering
 Static generation + ISR (revalidate on CMS publish). Filters and search run client-side on pre-rendered data. No content behind client-only rendering.
