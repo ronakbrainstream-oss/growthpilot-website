@@ -20,6 +20,7 @@ import { industryBySlug, industryHref } from '@/content/industries'
 import { callCta, demoCta, solutionBySlug, solutionHref, solutions } from '@/content/solutions'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
+import { pageKeywords } from '@/content/seo-keywords'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -34,10 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = solutionBySlug((await params).slug)
   if (!s) return {}
   return pageMetadata({
-    title: `${s.name} — ${s.plan.title.replace('Live', 'live')}`,
+    title: pageKeywords[solutionHref(s.slug)]?.title ?? `${s.name} — ${s.plan.title.replace('Live', 'live')}`,
     cardTitle: `${s.name} — ${s.plan.title.replace('Live', 'live')}, fixed scope`,
     kicker: 'Solution',
-    description: s.hero.intro,
+    description: pageKeywords[solutionHref(s.slug)]?.description ?? s.hero.intro,
     path: solutionHref(s.slug),
   })
 }

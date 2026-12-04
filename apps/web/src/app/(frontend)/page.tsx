@@ -13,14 +13,14 @@ import { WhyUs } from '@/components/home/WhyUs'
 import { WorkProof } from '@/components/home/WorkProof'
 import { shortAnswer } from '@/content/home'
 import { pageMetadata } from '@/lib/seo'
+import { pageKeywords } from '@/content/seo-keywords'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Websites, marketing and AI automation | growthpilot.ai',
+  title: pageKeywords['/'].title,
   absoluteTitle: true,
   cardTitle: 'Websites, marketing and AI automation for growing businesses',
   kicker: 'One senior team',
-  description:
-    'One senior team for your website, software, marketing, AI automation and cloud. For SMEs in India, the UAE and the UK. Book a free 15-min call.',
+  description: pageKeywords['/'].description!,
   path: '/',
 })
 

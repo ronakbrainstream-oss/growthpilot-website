@@ -275,7 +275,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'geo-ai-answers-2026',
-    seoTitle: 'GEO in 2026: get your brand in AI answers',
+    seoTitle: 'AI SEO and GEO in 2026: what actually works',
     topic: 'growth',
     kind: 'Guide',
     title: 'GEO in 2026: getting your brand into AI answers — what actually works',

@@ -18,6 +18,7 @@ import { engineHubMeta, engineHubs } from '@/content/engine-hubs'
 import { engineHref, engines, serviceHref, type EngineKey } from '@/content/service-catalogue'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
+import { pageKeywords } from '@/content/seo-keywords'
 
 type Props = { params: Promise<{ engine: string }> }
 
@@ -30,24 +31,16 @@ export function generateStaticParams() {
 
 const findEngine = (key: string) => engines.find((e) => e.key === key)
 
-/** Short engine promise for the <title> tag (page part ≤ 43 characters); the full summary stays on the share card. */
-const engineTitle: Record<EngineKey, string> = {
-  build: 'Websites, apps and software',
-  grow: 'Ads, SEO and content marketing',
-  automate: 'AI agents and workflow automation',
-  scale: 'Cloud, data and security',
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const engine = findEngine((await params).engine)
   if (!engine) return {}
   const hub = engineHubs[engine.key]
   return pageMetadata({
     // Engine name in the title tag; the H1 is the promise (dev note 07).
-    title: `${engine.name}: ${engineTitle[engine.key]}`,
+    title: pageKeywords[engineHref(engine.key)].title,
     cardTitle: `${engine.name}: ${engine.summary}`,
     kicker: 'Services',
-    description: hub.shortAnswer.answer,
+    description: pageKeywords[engineHref(engine.key)].description ?? hub.shortAnswer.answer,
     path: engineHref(engine.key),
   })
 }

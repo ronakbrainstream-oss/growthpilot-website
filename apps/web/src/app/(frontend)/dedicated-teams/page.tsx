@@ -17,12 +17,12 @@ import { WorkingModel } from '@/components/teams/WorkingModel'
 import { callCta, cta, faq, podCase, profilesCta, related, roles, shortAnswer } from '@/content/dedicated-teams'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
+import { pageKeywords } from '@/content/seo-keywords'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Dedicated dev teams, profiles in 2 days',
+  title: pageKeywords['/dedicated-teams'].title,
   kicker: 'Dedicated teams',
-  description:
-    'Vetted engineers who work only on your product, managed by us and directed by you. Named profiles in 2 days, first merged PR in week one, 30-day notice.',
+  description: pageKeywords['/dedicated-teams'].description!,
   path: '/dedicated-teams',
 })
 

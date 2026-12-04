@@ -21,6 +21,7 @@ import { engines, serviceHref } from '@/content/service-catalogue'
 import { serviceDetails } from '@/content/service-details'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
+import { pageKeywords } from '@/content/seo-keywords'
 
 type Props = { params: Promise<{ engine: string; service: string }> }
 
@@ -43,12 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find(e, s)
   if (!found) return {}
   const { engine, service, detail } = found
+  const kw = pageKeywords[serviceHref(engine.key, service.slug)]
   return pageMetadata({
     // Service name first in the title tag; the H1 is the promise.
-    title: `${service.name} | ${engine.name}`,
+    title: kw?.title ?? `${service.name} | ${engine.name}`,
     cardTitle: service.name,
     kicker: `Service · ${engine.name}`,
-    description: detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer,
+    description:
+      kw?.description ?? (detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer),
     path: serviceHref(engine.key, service.slug),
   })
 }
