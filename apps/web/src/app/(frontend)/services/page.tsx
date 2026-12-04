@@ -11,13 +11,15 @@ import { ServicesCta } from '@/components/services/ServicesCta'
 import { ServicesFaq } from '@/components/services/ServicesFaq'
 import { ServicesHero } from '@/components/services/ServicesHero'
 import { shortAnswer } from '@/content/services-page'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Services — build, grow, automate and scale',
+  kicker: 'Services',
   description:
-    '36 services in four engines: websites and software, SEO and ads, AI agents and automation, cloud and data. One accountable team for SMEs in India, the UAE and the UK.',
-  alternates: { canonical: '/services' },
-}
+    '36 services in four engines: websites and software, SEO and ads, AI agents and automation, cloud and data. One accountable team for growing businesses.',
+  path: '/services',
+})
 
 /** Services overview — Figma "Services overview — Desktop 1440 (/services)" (69:4256). Section order matches the design. */
 export default function ServicesPage() {

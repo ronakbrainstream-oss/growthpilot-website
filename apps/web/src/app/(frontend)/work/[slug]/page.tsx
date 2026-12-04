@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { caseDetailBySlug, caseMeta } from '@/content/case-studies'
 import { auditCta, callCta, caseHref, cases } from '@/content/work'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -28,11 +29,13 @@ function find(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).slug)
   if (!found) return {}
-  return {
-    title: found.detail.title.replace(/\.$/, ''),
+  return pageMetadata({
+    title: found.item.seoTitle,
+    cardTitle: found.detail.title.replace(/\.$/, ''),
+    kicker: 'Case study',
     description: found.detail.shortAnswer.answer.length > 160 ? found.detail.intro : found.detail.shortAnswer.answer,
-    alternates: { canonical: caseHref(found.item.slug) },
-  }
+    path: caseHref(found.item.slug),
+  })
 }
 
 /** Case study detail — Figma template (shown with Northpeak Realty), one page per case on /work (7). */
@@ -67,8 +70,8 @@ export default async function CaseStudyPage({ params }: Props) {
           url: absoluteUrl(caseHref(item.slug)),
           image: absoluteUrl(item.image.src),
           dateModified: caseMeta.updated.iso,
-          author: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
-          publisher: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          author: orgRef,
+          publisher: orgRef,
           about: item.client ? { '@type': 'Organization', name: item.client } : undefined,
         }}
       />

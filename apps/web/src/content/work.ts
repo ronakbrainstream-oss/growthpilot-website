@@ -53,6 +53,8 @@ export type CaseStudy = {
   industry: CaseIndustry
   country: string
   title: string
+  /** <title> tag for the case page (≤ 43 characters). */
+  seoTitle: string
   metrics: [{ value: string; label: string }, { value: string; label: string }]
   image: Img
   featured?: boolean
@@ -65,6 +67,7 @@ const img = (src: string, alt: string, height = 1200): Img => ({ src, alt, width
 export const cases: CaseStudy[] = [
   {
     slug: 'northpeak-realty',
+    seoTitle: 'Northpeak Realty: every lead answered in 5s',
     client: 'Northpeak Realty',
     engine: 'automate',
     industry: 'real-estate',
@@ -79,6 +82,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'kestrel-logistics',
+    seoTitle: 'Kestrel Logistics: AI agent resolves 68%',
     client: 'Kestrel Logistics',
     engine: 'automate',
     industry: 'logistics',
@@ -92,6 +96,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'helix-health',
+    seoTitle: 'Helix Health: 2.1× bookings via WhatsApp',
     client: 'Helix Health',
     engine: 'automate',
     industry: 'healthcare',
@@ -105,6 +110,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'meridian-capital',
+    seoTitle: 'Meridian Capital: onboarding in 2 days',
     client: 'Meridian Capital',
     engine: 'build',
     industry: 'finance',
@@ -118,6 +124,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'lumora-skincare',
+    seoTitle: 'Lumora Skincare: 3.2× return on ad spend',
     client: 'Lumora Skincare',
     engine: 'grow',
     industry: 'retail',
@@ -131,6 +138,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'brightside-academy',
+    seoTitle: 'Brightside Academy: 99.98% exam-week uptime',
     client: 'Brightside Academy',
     engine: 'scale',
     industry: 'education',
@@ -144,6 +152,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'saas-billing-platform',
+    seoTitle: 'Billing platform rebuilt with zero downtime',
     client: null,
     engine: 'build',
     industry: 'saas',

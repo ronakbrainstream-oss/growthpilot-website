@@ -20,12 +20,14 @@ import { FaqSection } from '@/components/faq/FaqSection'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { faq, leaders, offices, shortAnswer } from '@/content/about'
 import { absoluteUrl } from '@/lib/site'
+import { ORG_ID, pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About us — a senior team for web, growth, AI and cloud',
-  description: shortAnswer.answer.slice(0, 158).replace(/\s+\S*$/, '') + '…',
-  alternates: { canonical: '/about' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'About us — one senior team, four engines',
+  kicker: 'About',
+  description: shortAnswer.answer,
+  path: '/about',
+})
 
 /** About — Figma "About — Desktop 1440 (/about)". Menu anchors: #story, #how-we-work, #leadership, #offices. */
 export default function AboutPage() {
@@ -53,6 +55,7 @@ export default function AboutPage() {
           '@type': 'AboutPage',
           url: absoluteUrl('/about'),
           mainEntity: {
+            '@id': ORG_ID,
             '@type': 'Organization',
             name: 'growthpilot.ai',
             url: absoluteUrl('/'),

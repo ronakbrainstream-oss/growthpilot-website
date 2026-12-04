@@ -11,13 +11,15 @@ import { Voices } from '@/components/work/Voices'
 import { WorkHero } from '@/components/work/WorkHero'
 import { auditCta, callCta, caseHref, cases, cta, faq, shortAnswer } from '@/content/work'
 import { absoluteUrl } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Work — client results with their receipts',
+  kicker: 'Case studies',
   description:
-    'Case studies with client-approved numbers: where each client started, the time window and the system the number came from. AI agents, websites, marketing and cloud.',
-  alternates: { canonical: '/work' },
-}
+    'Case studies with client-approved numbers: where each client started, the time window and the system each number came from.',
+  path: '/work',
+})
 
 /** Work listing — Figma "Work — Desktop 1440 (/work)" (69:3402). LAUNCH RULE: publish only with 3+ real cases. */
 export default function WorkPage() {

@@ -11,6 +11,7 @@ import { SectionHead } from '@/components/section/SectionHead'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { articleBySlug, articleCta, articleHref, articles, reviewer, topicLabel } from '@/content/insights'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,12 +24,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = articleBySlug((await params).slug)
   if (!a) return {}
-  return {
-    title: a.title,
+  return pageMetadata({
+    title: a.seoTitle ?? a.title,
+    cardTitle: a.title,
+    kicker: `Insights · ${topicLabel(a.topic)}`,
     description: a.excerpt,
-    alternates: { canonical: articleHref(a.slug) },
-    openGraph: { type: 'article', publishedTime: a.published.iso, modifiedTime: a.updated?.iso, images: [a.image.src] },
-  }
+    path: articleHref(a.slug),
+    type: 'article',
+    publishedTime: a.published.iso,
+    modifiedTime: a.updated?.iso,
+  })
 }
 
 /** Insights article — Figma template "Insights article — Desktop 1440 (/insights/[slug])", shown with the cost teardown. */
@@ -82,7 +87,7 @@ export default async function ArticlePage({ params }: Props) {
           dateModified: (a.updated ?? a.published).iso,
           author: { '@type': 'Person', name: a.author.name, jobTitle: a.author.role },
           reviewedBy: { '@type': 'Person', name: reviewer.split(',')[0] },
-          publisher: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          publisher: orgRef,
         }}
       />
     </>

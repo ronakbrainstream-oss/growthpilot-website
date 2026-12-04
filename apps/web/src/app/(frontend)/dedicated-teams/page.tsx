@@ -16,13 +16,15 @@ import { Vetting } from '@/components/teams/Vetting'
 import { WorkingModel } from '@/components/teams/WorkingModel'
 import { callCta, cta, faq, podCase, profilesCta, related, roles, shortAnswer } from '@/content/dedicated-teams'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Dedicated development teams — named profiles in 2 days',
+export const metadata: Metadata = pageMetadata({
+  title: 'Dedicated dev teams, profiles in 2 days',
+  kicker: 'Dedicated teams',
   description:
     'Vetted engineers who work only on your product, managed by us and directed by you. Named profiles in 2 days, first merged PR in week one, 30-day notice.',
-  alternates: { canonical: '/dedicated-teams' },
-}
+  path: '/dedicated-teams',
+})
 
 /** Dedicated teams — Figma "Dedicated teams — Desktop 1440 (/dedicated-teams)" (71:9931). One page only (no "hire-X" page farm). */
 export default function DedicatedTeamsPage() {
@@ -55,7 +57,7 @@ export default function DedicatedTeamsPage() {
           serviceType: 'Dedicated software development team',
           description: shortAnswer.answer,
           url: absoluteUrl('/dedicated-teams'),
-          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           hasOfferCatalog: {
             '@type': 'OfferCatalog',

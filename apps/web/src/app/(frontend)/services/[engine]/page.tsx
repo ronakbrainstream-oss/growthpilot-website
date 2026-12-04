@@ -17,6 +17,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { engineHubMeta, engineHubs } from '@/content/engine-hubs'
 import { engineHref, engines, serviceHref, type EngineKey } from '@/content/service-catalogue'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ engine: string }> }
 
@@ -29,16 +30,26 @@ export function generateStaticParams() {
 
 const findEngine = (key: string) => engines.find((e) => e.key === key)
 
+/** Short engine promise for the <title> tag (page part ≤ 43 characters); the full summary stays on the share card. */
+const engineTitle: Record<EngineKey, string> = {
+  build: 'Websites, apps and software',
+  grow: 'Ads, SEO and content marketing',
+  automate: 'AI agents and workflow automation',
+  scale: 'Cloud, data and security',
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const engine = findEngine((await params).engine)
   if (!engine) return {}
   const hub = engineHubs[engine.key]
-  return {
+  return pageMetadata({
     // Engine name in the title tag; the H1 is the promise (dev note 07).
-    title: `${engine.name}: ${engine.summary}`,
-    description: hub.shortAnswer.answer.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'),
-    alternates: { canonical: engineHref(engine.key) },
-  }
+    title: `${engine.name}: ${engineTitle[engine.key]}`,
+    cardTitle: `${engine.name}: ${engine.summary}`,
+    kicker: 'Services',
+    description: hub.shortAnswer.answer,
+    path: engineHref(engine.key),
+  })
 }
 
 /** Engine hub — Figma template 70:8098 (shown with Automate), one page per engine. */
@@ -71,7 +82,7 @@ export default async function EngineHubPage({ params }: Props) {
           name: `${engine.name} — ${hub.label.split('·').pop()?.trim()}`,
           description: hub.intro,
           url: absoluteUrl(engineHref(engine.key)),
-          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           hasOfferCatalog: {
             '@type': 'OfferCatalog',

@@ -20,6 +20,7 @@ import { servicesMenu } from '@/content/navigation'
 import { engines, serviceHref } from '@/content/service-catalogue'
 import { serviceDetails } from '@/content/service-details'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ engine: string; service: string }> }
 
@@ -42,12 +43,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find(e, s)
   if (!found) return {}
   const { engine, service, detail } = found
-  return {
+  return pageMetadata({
     // Service name first in the title tag; the H1 is the promise.
     title: `${service.name} | ${engine.name}`,
+    cardTitle: service.name,
+    kicker: `Service · ${engine.name}`,
     description: detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer,
-    alternates: { canonical: serviceHref(engine.key, service.slug) },
-  }
+    path: serviceHref(engine.key, service.slug),
+  })
 }
 
 /** Service detail — Figma template 04 (26:4053, shown with AI agent development), one page per service (36). */
@@ -85,7 +88,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           description: detail.quickAnswer.answer,
           url,
           category: `${engine.name} — ${detail.category}`,
-          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           isRelatedTo: detail.related.services.map((r) => ({
             '@type': 'Service',

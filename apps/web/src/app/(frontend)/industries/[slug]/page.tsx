@@ -16,6 +16,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { industries, industryBySlug, industryDetails, industryHref } from '@/content/industries'
 import { engines, serviceHref } from '@/content/service-catalogue'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -35,11 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).slug)
   if (!found) return {}
   const { industry, detail } = found
-  return {
-    title: `${industry.name} — websites, AI agents and automation`,
+  return pageMetadata({
+    title: `${industry.name}: web, growth and AI`,
+    cardTitle: `${industry.name}: websites, AI agents and automation`,
+    kicker: 'Industry',
     description: detail.shortAnswer.answer.length > 155 ? detail.hero.intro : detail.shortAnswer.answer,
-    alternates: { canonical: industryHref(industry.slug) },
-  }
+    path: industryHref(industry.slug),
+  })
 }
 
 /** Industry detail — Figma template (63:5123, shown with Real estate), one page per industry (10). */
@@ -69,7 +72,7 @@ export default async function IndustryPage({ params }: Props) {
           description: detail.shortAnswer.answer,
           url: absoluteUrl(industryHref(industry.slug)),
           audience: { '@type': 'BusinessAudience', audienceType: detail.segments.items.map((s) => s.name).join(', ') },
-          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           isRelatedTo: detail.services.links.map((l) => ({
             '@type': 'Service',

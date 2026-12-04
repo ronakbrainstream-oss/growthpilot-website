@@ -12,13 +12,17 @@ import { WaysToWork } from '@/components/home/WaysToWork'
 import { WhyUs } from '@/components/home/WhyUs'
 import { WorkProof } from '@/components/home/WorkProof'
 import { shortAnswer } from '@/content/home'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: { absolute: 'growthpilot.ai — websites, marketing and AI automation for growing businesses' },
+export const metadata: Metadata = pageMetadata({
+  title: 'Websites, marketing and AI automation | growthpilot.ai',
+  absoluteTitle: true,
+  cardTitle: 'Websites, marketing and AI automation for growing businesses',
+  kicker: 'One senior team',
   description:
-    'One senior team for your website, software, marketing, AI automation and cloud. For SMEs and mid-market companies in India, the UAE and the UK. Book a free 15-min call.',
-  alternates: { canonical: '/' },
-}
+    'One senior team for your website, software, marketing, AI automation and cloud. For SMEs in India, the UAE and the UK. Book a free 15-min call.',
+  path: '/',
+})
 
 /** Home — Figma "Home — Desktop 1440 (MAIN)" (17:2130). Section order matches the design. */
 export default function HomePage() {

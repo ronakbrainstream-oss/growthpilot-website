@@ -5,13 +5,15 @@ import { Latest, MostRead, Playbooks } from '@/components/insights/InsightsSecti
 import { JsonLd } from '@/components/seo/JsonLd'
 import { articleHref, articles } from '@/content/insights'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Insights — field notes from systems we have shipped',
+export const metadata: Metadata = pageMetadata({
+  title: "Insights: notes from systems we've shipped",
+  kicker: 'Insights',
   description:
-    'Articles, guides and cost teardowns on AI agents, growth, software and cloud — each reviewed by an engineer who built the thing. Free playbooks, no email needed.',
-  alternates: { canonical: '/insights' },
-}
+    'Articles, guides and cost teardowns on AI agents, growth, software and cloud, each reviewed by an engineer who built the thing.',
+  path: '/insights',
+})
 
 /** Insights listing — Figma "Insights listing — Desktop 1440 (/insights)". */
 export default function InsightsPage() {
@@ -28,7 +30,7 @@ export default function InsightsPage() {
           '@type': 'Blog',
           name: 'growthpilot.ai Insights',
           url: absoluteUrl('/insights'),
-          publisher: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          publisher: orgRef,
           blogPost: articles.map((a) => ({
             '@type': 'BlogPosting',
             headline: a.title,

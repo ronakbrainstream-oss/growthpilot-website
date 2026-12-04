@@ -19,6 +19,7 @@ import { WorksWithPlan } from '@/components/solution/WorksWithPlan'
 import { industryBySlug, industryHref } from '@/content/industries'
 import { callCta, demoCta, solutionBySlug, solutionHref, solutions } from '@/content/solutions'
 import { absoluteUrl } from '@/lib/site'
+import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -32,11 +33,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = solutionBySlug((await params).slug)
   if (!s) return {}
-  return {
-    title: `${s.name} — live in ${s.plan.title.replace('Live in ', '')}, fixed scope`,
+  return pageMetadata({
+    title: `${s.name} — ${s.plan.title.replace('Live', 'live')}`,
+    cardTitle: `${s.name} — ${s.plan.title.replace('Live', 'live')}, fixed scope`,
+    kicker: 'Solution',
     description: s.hero.intro,
-    alternates: { canonical: solutionHref(s.slug) },
-  }
+    path: solutionHref(s.slug),
+  })
 }
 
 /** Solution detail — Figma template (70:9298, shown with Clinic booking assistant), one page per solution (5). */
@@ -82,7 +85,7 @@ export default async function SolutionPage({ params }: Props) {
           name: s.name,
           description: s.shortAnswer.answer,
           url: absoluteUrl(solutionHref(s.slug)),
-          provider: { '@type': 'Organization', name: 'growthpilot.ai', url: absoluteUrl('/') },
+          provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           audience: { '@type': 'BusinessAudience', audienceType: industryBySlug(s.industry)?.name },
           isRelatedTo: { '@type': 'Service', name: industryBySlug(s.industry)?.name, url: absoluteUrl(industryHref(s.industry)) },

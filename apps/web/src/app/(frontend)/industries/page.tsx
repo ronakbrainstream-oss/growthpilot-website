@@ -11,13 +11,15 @@ import { CtaBand } from '@/components/section/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { hub, industries, industryHref } from '@/content/industries'
 import { absoluteUrl } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Industries — real estate, healthcare, e-commerce and more',
+export const metadata: Metadata = pageMetadata({
+  title: 'Industries: real estate, healthcare, retail',
+  kicker: 'Industries',
   description:
     'Ten industries, six we know by heart. Websites, AI agents, automation and marketing built for how each industry sells — in India, the UAE and the UK.',
-  alternates: { canonical: '/industries' },
-}
+  path: '/industries',
+})
 
 /** Industries hub — Figma "Industries hub — Desktop 1440 (/industries)" (70:8679). */
 export default function IndustriesPage() {

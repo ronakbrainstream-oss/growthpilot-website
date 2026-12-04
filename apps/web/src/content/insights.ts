@@ -53,6 +53,8 @@ export type Article = {
   title: string
   /** Shorter title for "Most read". */
   shortTitle?: string
+  /** <title> tag when the headline is too long for search results (≤ 43 characters). */
+  seoTitle?: string
   excerpt: string
   author: Author
   published: { iso: string; label: string }
@@ -75,6 +77,7 @@ const img = (src: string, alt: string, height = 1200): Img => ({ src, alt, width
 
 const cost: Article = {
   slug: 'whatsapp-ai-agent-cost-per-year',
+  seoTitle: 'WhatsApp AI agent cost for SMEs, per year',
   topic: 'ai-automation',
   kind: 'Cost teardown',
   title: 'WhatsApp AI agents for SMEs: what it really costs to run one for a year',
@@ -166,6 +169,7 @@ type Draft = Omit<Article, 'body' | 'faq' | 'sources' | 'caption'> & {
 const drafts: Draft[] = [
   {
     slug: 'missed-calls-most-expensive-leak',
+    seoTitle: 'Missed calls: measure your biggest leak',
     topic: 'growth',
     kind: 'Guide',
     title: 'Missed calls are your most expensive leak — how to measure yours in a week',
@@ -192,6 +196,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'chatbot-workflow-or-agent',
+    seoTitle: 'Chatbot, workflow or AI agent? How to pick',
     topic: 'ai-automation',
     kind: 'Decision guide',
     title: 'Chatbot, workflow or agent? A decision guide with real examples',
@@ -218,6 +223,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'clinic-no-shows-whatsapp-reminders',
+    seoTitle: 'Cutting clinic no-shows with WhatsApp',
     topic: 'ai-automation',
     kind: 'Case note',
     title: 'How a clinic group cut no-shows by a third with WhatsApp reminders',
@@ -243,6 +249,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'exam-day-load-test-checklist',
+    seoTitle: 'Exam-day load-test checklist for edtech',
     topic: 'cloud-data',
     kind: 'Checklist',
     title: 'Exam-day traffic: a load-test checklist for education platforms',
@@ -268,6 +275,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'geo-ai-answers-2026',
+    seoTitle: 'GEO in 2026: get your brand in AI answers',
     topic: 'growth',
     kind: 'Guide',
     title: 'GEO in 2026: getting your brand into AI answers — what actually works',
@@ -294,6 +302,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'onboarding-2-days-not-9',
+    seoTitle: 'Client onboarding in 2 days, not 9',
     topic: 'build',
     kind: 'Case note',
     title: 'Onboarding in 2 days, not 9: rebuilding a finance client journey',
@@ -319,6 +328,7 @@ const drafts: Draft[] = [
   },
   {
     slug: 'chat-assistant-privacy-map',
+    seoTitle: 'UK GDPR, DPDP, PDPL for chat assistants',
     topic: 'ai-automation',
     kind: 'Explainer',
     title: 'UK GDPR, DPDP and PDPL for chat assistants — a plain-English map',
