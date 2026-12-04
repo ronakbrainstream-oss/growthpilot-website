@@ -4,10 +4,13 @@ import { Footer } from '@/components/footer/Footer'
 import { Header } from '@/components/header/Header'
 import { NotFoundContent } from '@/components/not-found/NotFoundContent'
 
+import { siteUrl } from '@/lib/site'
+
 import { fontVariables } from './fonts'
 import './(frontend)/styles.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Page not found | growthpilot.ai',
   description: 'This page doesn’t exist. Find services, case studies and ways to contact us.',
   robots: { index: false },

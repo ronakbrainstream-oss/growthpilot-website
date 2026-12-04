@@ -5,10 +5,13 @@ import { Footer } from '@/components/footer/Footer'
 import { Header } from '@/components/header/Header'
 import { RevealObserver } from '@/components/motion/RevealObserver'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
+import { siteUrl } from '@/lib/site'
 import { fontVariables } from '../fonts'
 import './styles.css'
 
 export const metadata: Metadata = {
+  // Resolves relative Open Graph / canonical URLs against the real domain (NEXT_PUBLIC_SITE_URL).
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'growthpilot.ai — software, marketing and AI automation',
     template: '%s | growthpilot.ai',
