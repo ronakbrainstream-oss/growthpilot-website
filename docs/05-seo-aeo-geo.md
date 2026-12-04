@@ -76,6 +76,7 @@ Status after this pass:
 2. **Original, checkable numbers:** baseline → result, time window, source, client approval (the "metric receipt"). AI engines prefer specific, sourced claims.
 3. **Named people:** author pages (`/about/team/{name}`, phase 2) with role, expertise and links. `reviewedBy` on articles.
 4. **Dated sources list** at the end of articles.
+   - *Built (4 Dec 2026):* `/robots.txt` allows all crawlers (AI bots included) and only blocks `/admin`, `/api/`, `/contact/thank-you` and `/contact/booked`; it links `/sitemap.xml`. `/llms.txt` is not built yet.
 5. **`/llms.txt`** listing key pages with one-line summaries (services, engines, industries, solutions, work, insights). Keep `robots.txt` open to GPTBot, Google-Extended, PerplexityBot and ClaudeBot unless legal decides otherwise.
 6. **Mentions off-site:** Clutch, G2, Google Business Profile, partner directories and guest articles, all using the same entity description.
 7. No city names in global copy (brand rule). Use markets: India · UAE · UK.

@@ -86,4 +86,26 @@ Rule: one photo per slot; the same client or industry always uses the same photo
 | N_A / N_B / N_E / N_INL | Insights: missed calls / chatbot vs agent / GEO / article inline | 1422298 / 14314638 / 16094061 / 577210 |
 | S_TRY | Solution "try it" demo | 30479283 |
 
+Website files (apps/web/public/images, originals exported from Figma, 1800px): cases/meridian-capital.jpg = C_ME, cases/lumora-skincare.jpg = C_LU, cases/kestrel-logistics.jpg = C_KE, cases/brightside-academy.jpg = C_BR, services/process-workshop.jpg = H_SO (Services overview, added 2 Dec 2026). The Figma brand grade is not baked in.
+
+Engine hub heroes (apps/web/public/images/engines, originals exported from the Figma library v2 set, Pexels licence, added 2 Dec 2026): automate.jpg = Figma hero (bb311f2054, developer at work), build.jpg = d38674bf10 (engineer at work), grow.jpg = a59f6e5fc0 (analytics tablet, also an Insights cover), scale.jpg = d4aa40e5b7 (dashboard monitors). Hashes are Figma image hashes; Figma only has the Automate hub drawn, so Build/Grow/Scale photos are picks from the same library — replace with real team photos.
+
 Quote faces (Lena T., James O. etc.) remain placeholder stock faces (non-Indian) or monograms — replace with real client photos with consent.
+
+## Third-party brand marks (website, apps/web/public/images/platforms)
+Official files only, unmodified, never the most prominent element, never implying partnership or endorsement.
+| File | Used for | Official source | Terms (checked 1 Dec 2026) |
+|---|---|---|---|
+| platforms/whatsapp.svg | Home → "Platforms we build on" row | WhatsApp Brand Resource Center (whatsappbrand.com → meta.com/brand/resources/whatsapp/whatsapp-brand), kit "WhatsApp-Brand-Resource-Center.zip", file Digital_Inline_Green_RGB_2026.svg | WhatsApp brand guidelines: official assets only, no changes, not most prominent, no implied partnership/sponsorship |
+| platforms/meta.svg | Home → "Platforms we build on" row | meta.com header logo (light-background version), static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg | ⚠ Meta brand page: logo use needs approval via Meta Brand Review |
+| platforms/hubspot.svg | Home → "Platforms we build on" row | HubSpot Newsroom media kit (hubspot.com/newsroom → Logos → HubSpot Logos_2025.zip), HubSpot_Logo_Primary.svg | ⚠ legal.hubspot.com/tm-usage-guidelines: prior written permission needed |
+| platforms/aws.svg | Home → "Platforms we build on" row | aws.amazon.com header logo (wordmark fill currentColor set to #000000 for use as an image file) | ⚠ aws.amazon.com/trademark-guidelines: only "Powered by AWS" is licensed without a written agreement |
+| platforms/google.svg | Home → "Platforms we build on" row | google.com/images/branding/googlelogo/svg/googlelogo_clr_74x24px.svg | ⚠ Google Partner Marketing Hub FAQ: permission needed for website use |
+| ⚠ LAUNCH CHECK | Meta, HubSpot, AWS, Google logos added on the owner's instruction (1 Dec 2026) without the brands' permission | — | Get approval (or remove the four logos) before go-live |
+| home rating row: Google "G" (from Figma) | Home → ratings | Figma export | ⚠ Google requires permission for logo use on websites — replace with the word "Google" or get approval before launch |
+
+Service detail (apps/web/public/images, Pexels licence, downloaded at 1800px from images.pexels.com on 3 Dec 2026, no brand grade baked in): services/ai-agent-development.jpg = H_SVC (30479287 — phone screen shows a third-party AI app, consider replacing), industries/real-estate.jpg = I_RE (6699988), industries/healthcare.jpg = I_HC (8459996), industries/ecommerce.jpg = I_EC (9594420), industries/education.jpg = I_ED (14814060), industries/manufacturing.jpg = I_MF (36756675), industries/professional-services.jpg = I_PS (8112185), cases/helix-health.jpg = C_HE (7108324 — shows a real clinic's signage, consider replacing), cases/industrial-exporter.jpg = C_EX (2760286). Review faces avatars/lena.jpg + avatars/aisha.jpg = CC0 StockSnap placeholders (see Avatars table).
+
+Dedicated teams, Industries, Solution detail, Work (apps/web/public/images, Pexels licence, downloaded at 1800px from images.pexels.com on 3 Dec 2026, JPEG q82, no brand grade baked in): teams/dedicated-hero.jpg (7213190), industries/hub-band.jpg (7550286), industries/real-estate-hero.jpg (39214892, portrait 1200×1800), solutions/clinic-booking-hero.jpg (5407249, portrait 1200×1800), solutions/clinic-booking-try.jpg (30479283 — ⚠ phone screen shows a third-party AI app (DeepSeek); replace before launch), cases/saas-billing.jpg (8636589).
+
+About + Insights (apps/web/public/images, Pexels licence, downloaded at 1800px from images.pexels.com on 3 Dec 2026, JPEG q82): about/team-hero.jpg (7495291), about/careers.jpg (7698712), insights/agent-cost.jpg (8292880), insights/cost-review.jpg (9260568), insights/missed-calls.jpg (7580908), insights/geo-search.jpg (6986455 — search results page on screen, no logo prominent). Reused for articles/cases: cases/*.jpg, services/ai-agent-development.jpg and solutions/clinic-booking-try.jpg (both show third-party AI apps on a phone — replace before launch), services/process-workshop.jpg. Work → “In their words” lead photo reuses avatars/lena.jpg (160px CC0 placeholder shown at 360×400 — soft; replace with a client-approved photo).

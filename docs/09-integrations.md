@@ -1,5 +1,7 @@
 # 09 — Integrations
 
+**Built now (3 Dec 2026):** the Consultation and Contact forms save to the Payload **Leads** collection through the `sendLead` server action (server-side validation, honeypot, rate limit of 5 per IP per 10 min). After a successful send the Contact form redirects to `/contact/thank-you` (first name kept in sessionStorage, never in the URL). **4 Dec 2026:** a new-lead alert hook emails `LEAD_NOTIFY_TO` — but **no email provider is chosen yet** (Resend vs SMTP vs HubSpot workflow, open question), so the alert is printed to the server log until an adapter is added in `payload.config.ts`. Nothing is sent to a CRM yet. The rows below are the DEV3 target; HubSpot sync will read from Leads.
+
 | Integration | Purpose | Flow | Notes |
 |---|---|---|---|
 | **HubSpot CRM** (free) | Store enquiries, Free AI plan requests, profile requests | Next.js route handler → HubSpot Forms API → redirect to `/contact/thank-you` | Honeypot + rate limit; no CAPTCHA puzzle (Turnstile invisible only if spam) |

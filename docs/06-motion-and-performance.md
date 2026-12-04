@@ -38,3 +38,15 @@ Page change (View Transitions; card image → hero) · prefetch on view/hover ·
 | JS per page (gzip) | < 120 KB first load |
 | Hero image | AVIF/WebP, preloaded, width/height set |
 | Third-party scripts | after load (GA4, Clarity, chat) |
+
+### Baseline (4 Dec 2026, production build on localhost, desktop 1440, browser timing API — not Lighthouse)
+| Measure | Result | vs budget |
+|---|---|---|
+| CLS | 0 on all 15 templates | ✅ |
+| Main-thread blocking | 0 ms (desktop CPU) | ✅ |
+| JS first load | ~165 KB compressed | ❌ over 120 KB |
+| Fonts | ~158 KB (Bricolage variable + Geist + Geist Mono + Instrument Serif) | trim |
+| Images | 75–200 KB per page, AVIF/WebP via `next/image` | ✅ |
+| HTML | 25–57 KB compressed (service pages ~450 KB raw — mega menu + RSC payload) | watch |
+
+Still to do: Lighthouse / PageSpeed mobile scores on staging (Lighthouse is not installed locally), then a JS and font trim pass.
