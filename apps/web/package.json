@@ -2,7 +2,7 @@
   "name": "growthpilot-web",
   "version": "1.0.0",
   "description": "growthpilot.ai website — Next.js + Payload CMS + Tailwind",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
