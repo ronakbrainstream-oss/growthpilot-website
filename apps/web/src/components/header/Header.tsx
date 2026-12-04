@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/button/Button'
 import { Logo } from '@/components/logo/Logo'
 import { getNavigation } from '@/lib/cms'
+import { getCatalogue } from '@/lib/services'
 import { MobileMenu } from './MobileMenu'
 import { CompanyPanel } from './CompanyPanel'
 import { IndustriesPanel } from './IndustriesPanel'
@@ -12,7 +13,7 @@ import { ResourcesPanel } from './ResourcesPanel'
 import { ServicesPanel } from './ServicesPanel'
 
 /** Nav href → mega-menu panel. Items without a panel stay plain links. */
-const panels: Record<string, () => React.JSX.Element> = {
+const panels: Record<string, () => React.JSX.Element | Promise<React.JSX.Element>> = {
   '/services': ServicesPanel,
   '/industries': IndustriesPanel,
   '/insights': ResourcesPanel,
@@ -30,7 +31,7 @@ type HeaderProps = {
  * 1024–1279px: the CTA uses its short label and the Contact link is hidden (it is in the footer), so the row fits.
  */
 export async function Header({ theme = 'dark' }: HeaderProps) {
-  const { primary, contact, cta } = await getNavigation()
+  const [{ primary, contact, cta }, catalogue] = await Promise.all([getNavigation(), getCatalogue()])
   const dark = theme === 'dark'
   return (
     <header
@@ -91,7 +92,7 @@ export async function Header({ theme = 'dark' }: HeaderProps) {
               <span className="hidden xl:inline">{cta.label}</span>
             </Button>
           </div>
-          <MobileMenu dark={dark} items={primary} contact={contact} cta={cta} />
+          <MobileMenu dark={dark} items={primary} contact={contact} cta={cta} catalogue={catalogue} />
         </div>
       </div>
     </header>

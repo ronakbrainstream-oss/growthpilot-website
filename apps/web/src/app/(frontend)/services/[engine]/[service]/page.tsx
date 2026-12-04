@@ -16,42 +16,42 @@ import { ServiceHero } from '@/components/service/ServiceHero'
 import { TechStack } from '@/components/service/TechStack'
 import { UseCases } from '@/components/service/UseCases'
 import { WhyCompare } from '@/components/service/WhyCompare'
-import { servicesMenu } from '@/content/navigation'
-import { engines, serviceHref } from '@/content/service-catalogue'
-import { serviceDetails } from '@/content/service-details'
+import { serviceHref, type EngineKey } from '@/content/service-catalogue'
+import { getCatalogue, getServiceDetail } from '@/lib/services'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 import { pageKeywords } from '@/content/seo-keywords'
 
 type Props = { params: Promise<{ engine: string; service: string }> }
 
-// Only the 36 catalogue services exist; anything else is a 404.
-export const dynamicParams = false
+// Services published in the CMS after the build render on first visit; anything not in the catalogue is a 404.
+export const dynamicParams = true
 
-export function generateStaticParams() {
-  return engines.flatMap((e) => e.services.map((s) => ({ engine: e.key, service: s.slug })))
+export async function generateStaticParams() {
+  return (await getCatalogue()).flatMap((e) => e.services.map((s) => ({ engine: e.key, service: s.slug })))
 }
 
-function find(engineKey: string, slug: string) {
+async function find(engineKey: string, slug: string) {
+  const engines = await getCatalogue()
   const engine = engines.find((e) => e.key === engineKey)
   const service = engine?.services.find((s) => s.slug === slug)
-  const detail = engine && service ? serviceDetails[`${engine.key}/${service.slug}`] : undefined
-  return engine && service && detail ? { engine, service, detail } : null
+  const found = engine && service ? await getServiceDetail(engine.key as EngineKey, service.slug) : undefined
+  return engine && service && found ? { engines, engine, service, ...found } : null
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { engine: e, service: s } = await params
-  const found = find(e, s)
+  const found = await find(e, s)
   if (!found) return {}
-  const { engine, service, detail } = found
+  const { engine, service, detail, seo } = found
   const kw = pageKeywords[serviceHref(engine.key, service.slug)]
   return pageMetadata({
     // Service name first in the title tag; the H1 is the promise.
-    title: kw?.title ?? `${service.name} | ${engine.name}`,
+    title: seo.title ?? kw?.title ?? `${service.name} | ${engine.name}`,
     cardTitle: service.name,
     kicker: `Service · ${engine.name}`,
     description:
-      kw?.description ?? (detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer),
+      seo.description ?? kw?.description ?? (detail.quickAnswer.answer.length > 155 ? detail.intro : detail.quickAnswer.answer),
     path: serviceHref(engine.key, service.slug),
   })
 }
@@ -59,11 +59,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Service detail — Figma template 04 (26:4053, shown with AI agent development), one page per service (36). */
 export default async function ServiceDetailPage({ params }: Props) {
   const { engine: e, service: s } = await params
-  const found = find(e, s)
+  const found = await find(e, s)
   if (!found) notFound()
-  const { engine, service, detail } = found
+  const { engines, engine, service, detail } = found
   const url = absoluteUrl(serviceHref(engine.key, service.slug))
-  const trending = servicesMenu.columns.some((c) => c.engine === engine.key && c.trending.includes(service.slug))
+  const trending = Boolean(service.trending)
 
   return (
     <>

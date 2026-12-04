@@ -3,12 +3,14 @@ import Link from 'next/link'
 
 import { Button } from '@/components/button/Button'
 import { revealDelay } from '@/components/motion/reveal'
-import { engineHref, engines, type Engine } from '@/content/service-catalogue'
+import { engineHref, type Engine } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import type { EngineHub } from '@/content/engine-hubs'
 import { engineSections } from '@/content/services-page'
 
 /** Figma: "<section> Other engines + CTA" — links to the other three hubs, then the final call to action. */
-export function OtherEngines({ engine, hub }: { engine: Engine; hub: EngineHub }) {
+export async function OtherEngines({ engine, hub }: { engine: Engine; hub: EngineHub }) {
+  const engines = await getCatalogue()
   const others = engines.filter((e) => e.key !== engine.key)
   return (
     <section aria-labelledby="engine-cta-title" className="on-dark bg-ink text-white">

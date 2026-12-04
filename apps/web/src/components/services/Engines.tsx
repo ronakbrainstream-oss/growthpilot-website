@@ -6,7 +6,8 @@ import { Button } from '@/components/button/Button'
 import { revealDelay } from '@/components/motion/reveal'
 import { Eyebrow } from '@/components/section/Eyebrow'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { engineHref, engines, serviceHref } from '@/content/service-catalogue'
+import { engineHref, serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { engineSections } from '@/content/services-page'
 import { absoluteUrl } from '@/lib/site'
 
@@ -14,7 +15,8 @@ import { absoluteUrl } from '@/lib/site'
  * Figma: "<section> The four engines" (69:4349) — one row per engine (id = anchor), alternating
  * copy/proof sides, service links in two columns. Also outputs the ItemList of all services.
  */
-export function Engines() {
+export async function Engines() {
+  const engines = await getCatalogue()
   return (
     <section aria-label="The four engines" className="bg-paper text-ink">
       <div className="container-site py-96 lg:py-[112px]">

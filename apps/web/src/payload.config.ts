@@ -12,6 +12,8 @@ import { Media } from './collections/Media'
 import { Leads } from './collections/Leads'
 import { Articles } from './collections/Articles'
 import { Cases } from './collections/Cases'
+import { Engines } from './collections/Engines'
+import { Services } from './collections/Services'
 import { FactSheet } from './globals/FactSheet'
 import { Navigation } from './globals/Navigation'
 import { migrations } from './migrations'
@@ -30,7 +32,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Articles, Cases, Leads, Media, Users],
+  collections: [Services, Engines, Articles, Cases, Leads, Media, Users],
   globals: [FactSheet, Navigation],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

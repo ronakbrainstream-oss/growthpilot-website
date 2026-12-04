@@ -2,7 +2,8 @@ import { caseHref } from '@/content/work'
 import { industries, industryHref } from '@/content/industries'
 import { articleHref } from '@/content/insights'
 import { getArticles, getCases } from '@/lib/content'
-import { engineHref, engines, serviceHref } from '@/content/service-catalogue'
+import { engineHref, serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { solutionHref, solutions } from '@/content/solutions'
 import { getFactSheet } from '@/lib/cms'
 import { absoluteUrl } from '@/lib/site'
@@ -12,7 +13,7 @@ import { absoluteUrl } from '@/lib/site'
  * then every key page with a one-line summary. Built from the same content files as the pages and the sitemap.
  */
 export async function GET() {
-  const [facts, articles, cases] = await Promise.all([getFactSheet(), getArticles(), getCases()])
+  const [facts, articles, cases, engines] = await Promise.all([getFactSheet(), getArticles(), getCases(), getCatalogue()])
   const link = (label: string, path: string, note?: string) => `- [${label}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`
   const body = [
     `# ${facts.name}`,

@@ -2,12 +2,13 @@ import { ArrowUpRight } from 'lucide-react'
 
 import { Breadcrumb } from '@/components/breadcrumb/Breadcrumb'
 import { Eyebrow } from '@/components/section/Eyebrow'
-import { engines } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { hero } from '@/content/services-page'
 import { engineIcons } from './engine-icons'
 
 /** Figma: "<section> Services hero + engine jump links" (69:4288). Jump cards are in-page anchors. */
-export function ServicesHero() {
+export async function ServicesHero() {
+  const engines = await getCatalogue()
   return (
     <section aria-labelledby="services-title" className="on-dark bg-ink text-white">
       <div className="container-site hero-fade flex flex-col gap-40 pt-40 pb-64 lg:gap-56">
