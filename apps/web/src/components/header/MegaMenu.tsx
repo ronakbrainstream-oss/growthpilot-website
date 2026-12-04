@@ -78,6 +78,8 @@ export function MegaMenu({
       <div
         id={panelId}
         hidden={!open}
+        // Lenis smooth scroll captures the mouse wheel page-wide; this lets a tall panel scroll on its own.
+        data-lenis-prevent
         onClick={(e) => {
           if ((e.target as Element).closest('a')) setOpen(false)
         }}

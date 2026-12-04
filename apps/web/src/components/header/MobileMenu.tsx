@@ -52,7 +52,9 @@ export function MobileMenu({ dark = true, items, contact, cta: headerCta }: Mobi
       <div
         id={panelId}
         hidden={!open}
-        className={`fixed inset-x-0 top-[64px] bottom-0 overflow-y-auto ${dark ? 'bg-ink text-white' : 'bg-paper text-ink'}`}
+        // Lenis smooth scroll captures the mouse wheel page-wide; this lets the open panel scroll on its own.
+        data-lenis-prevent
+        className={`fixed inset-x-0 top-[64px] bottom-0 overflow-y-auto overscroll-contain ${dark ? 'bg-ink text-white' : 'bg-paper text-ink'}`}
       >
         <nav aria-label="Mobile" className="container-site flex flex-col gap-32 py-32">
           <ul className="flex flex-col">
