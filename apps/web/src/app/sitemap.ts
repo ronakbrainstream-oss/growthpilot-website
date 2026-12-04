@@ -4,7 +4,8 @@ import { caseHref } from '@/content/work'
 import { industries, industryHref } from '@/content/industries'
 import { articleHref } from '@/content/insights'
 import { getArticles, getCases } from '@/lib/content'
-import { engines, serviceHref } from '@/content/service-catalogue'
+import { serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { solutionHref, solutions } from '@/content/solutions'
 import { absoluteUrl } from '@/lib/site'
 
@@ -13,7 +14,7 @@ import { absoluteUrl } from '@/lib/site'
  * are noindex and left out. LAUNCH CHECK: add /careers, /privacy, /terms and /cookies once those pages exist.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, cases] = await Promise.all([getArticles(), getCases()])
+  const [articles, cases, engines] = await Promise.all([getArticles(), getCases(), getCatalogue()])
   const paths = [
     '/',
     '/services',

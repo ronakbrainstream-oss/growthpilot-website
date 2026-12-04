@@ -14,7 +14,8 @@ import { Segments } from '@/components/industry/Segments'
 import { Stages } from '@/components/industry/Stages'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { industries, industryBySlug, industryDetails, industryHref } from '@/content/industries'
-import { engines, serviceHref } from '@/content/service-catalogue'
+import { serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Industry detail — Figma template (63:5123, shown with Real estate), one page per industry (10). */
 export default async function IndustryPage({ params }: Props) {
+  const engines = await getCatalogue()
   const found = find((await params).slug)
   if (!found) notFound()
   const { industry, detail } = found

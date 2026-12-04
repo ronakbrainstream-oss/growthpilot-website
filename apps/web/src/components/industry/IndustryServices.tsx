@@ -2,11 +2,13 @@ import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 
 import { SectionHead } from '@/components/section/SectionHead'
-import { engines, serviceHref } from '@/content/service-catalogue'
+import { serviceHref } from '@/content/service-catalogue'
+import { getCatalogue } from '@/lib/services'
 import type { IndustryDetail } from '@/content/industries'
 
 /** Figma: "<section> Services used in real estate" (63:5505) — five service links in one outlined grid (nav). */
-export function IndustryServices({ data }: { data: IndustryDetail['services'] }) {
+export async function IndustryServices({ data }: { data: IndustryDetail['services'] }) {
+  const engines = await getCatalogue()
   const links = data.links.flatMap((l) => {
     const engine = engines.find((e) => e.key === l.engine)
     const service = engine?.services.find((s) => s.slug === l.slug)

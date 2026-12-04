@@ -17,12 +17,12 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 
 import { Button } from '@/components/button/Button'
 import { engineIcons } from '@/components/services/engine-icons'
 import { companyMenu, industriesMenu, resourcesMenu, servicesMenu } from '@/content/navigation'
-import { engineHref, engines, serviceHref } from '@/content/service-catalogue'
+import { engineHref, serviceHref, type Engine } from '@/content/service-catalogue'
 import type { SiteNavigation } from '@/lib/cms'
 
 type Group = {
@@ -39,7 +39,7 @@ const industryIcons = { chart: ChartColumn, search: Search, bot: Bot }
  * Same groups and links as the desktop mega menus (Services, Industries, Resources, Company), keyed by the nav
  * item's href like Header's `panels`. One source: content/navigation and the service catalogue.
  */
-const sections: Record<string, Section> = {
+const buildSections = (engines: Engine[]): Record<string, Section> => ({
   '/services': {
     groups: [
       ...servicesMenu.columns.map((col) => {
@@ -51,7 +51,7 @@ const sections: Record<string, Section> = {
           links: engine.services.map((s) => ({
             label: s.name,
             href: serviceHref(engine.key, s.slug),
-            tag: (col.trending as readonly string[]).includes(s.slug) ? 'Trending' : undefined,
+            tag: s.trending ? 'Trending' : undefined,
           })),
         }
       }),
@@ -82,7 +82,7 @@ const sections: Record<string, Section> = {
     ],
     all: { label: 'About growthpilot.ai', href: companyMenu.about.href },
   },
-}
+})
 
 /**
  * Figma: Header — Mobile ("Book a call" + menu). Full-screen panel below the header on < lg screens.
@@ -94,9 +94,12 @@ type MobileMenuProps = {
   items: SiteNavigation['primary']
   contact: SiteNavigation['contact']
   cta: SiteNavigation['cta']
+  /** Service areas and services from the CMS (lib/services). */
+  catalogue: Engine[]
 }
 
-export function MobileMenu({ dark = true, items, contact, cta: headerCta }: MobileMenuProps) {
+export function MobileMenu({ dark = true, items, contact, cta: headerCta, catalogue }: MobileMenuProps) {
+  const sections = useMemo(() => buildSections(catalogue), [catalogue])
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null)
   const panelId = useId()
