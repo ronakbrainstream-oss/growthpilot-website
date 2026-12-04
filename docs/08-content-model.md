@@ -16,10 +16,12 @@ Every template is driven by CMS data. Shared SEO fields on every collection: `se
 | **Playbooks** | title, summary, file, pages | Insights |
 | **Offices** | country, address, phone, hours, timezone | Contact, footer |
 | **Partners** | name, tier, verified, logo (permission) | Partner badges |
+| **Leads** (built ✅) | name, email, service, timeline, budget, message, company, nda, status (new · contacted · qualified · closed · spam), sourcePage, createdAt | Admin only — filled by the website forms through the `sendLead` server action; the public API cannot create or read leads |
 
 ## Globals
-- **FactSheet** — entity description, founded, team, projects, markets, reply time, ratings, totals (single source of truth; feeds Organization JSON-LD and footer).
-- **Navigation** — header, mega menus, footer.
+- **FactSheet** (`fact-sheet`, built ✅) — entity description, tagline, founded, team, projects, markets, contact + reply time, socials, ratings, trust points, proof totals, offer promises, `isDummy` flag (single source of truth; feeds footer now, Organization JSON-LD later). Tabs: Company · Contact · Proof · Offers.
+- **Navigation** (`navigation`, built ✅) — main menu (label, href, has dropdown), contact link, header button (+ mobile short label), footer columns (links + optional tag), legal links. Mega-menu contents come from the Services/Industries collections later.
+- Both: public read, admin group **Settings**, `afterChange` → `revalidateTag('site-globals')`. Seeded by `npm run seed`; code fallback in `apps/web/src/content/navigation.ts`.
 - **Offers** — Free AI plan bar text, dedicated-team commitments.
 
 ## Rules

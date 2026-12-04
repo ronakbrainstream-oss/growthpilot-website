@@ -1,9 +1,7 @@
 {
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.rulers": [
-    100
-  ],
+  "editor.rulers": [100],
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
@@ -34,9 +32,7 @@
     "**/node_modules": true,
     "design/tokens/figma-export.json": true
   },
-  "git.branchProtection": [
-    "main",
-    "develop"
-  ],
-  "git.allowForcePush": false
+  "git.branchProtection": ["main", "develop"],
+  "git.allowForcePush": false,
+  "python.terminal.useEnvFile": true
 }

@@ -16,6 +16,7 @@ Read in order. Each document has one owner topic. Update the document **in the s
 | 10 | [Git and GitHub workflow](10-git-and-github-workflow.md) | Branches, commits, pull requests, releases |
 | 11 | [Images and licensing](11-images-and-licensing.md) | Image library, licence rules, sizes |
 | 12 | [Roadmap and open questions](12-roadmap-and-open-questions.md) | What is done, what is next, decisions waiting on the business |
+| 13 | [Keyword map](13-keyword-map.md) | Google Trends data, primary and secondary keyword per page, content to write next |
 
 **Decisions:** [decisions/](decisions/) — ADR-0001 tech stack · ADR-0002 CMS · ADR-0003 hosting · ADR-0004 no public pricing.
 
