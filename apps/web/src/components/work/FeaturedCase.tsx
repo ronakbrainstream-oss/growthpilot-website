@@ -3,14 +3,15 @@ import Image from 'next/image'
 import { Button } from '@/components/button/Button'
 import { revealDelay } from '@/components/motion/reveal'
 import { Eyebrow } from '@/components/section/Eyebrow'
-import { caseHref, cases, featured } from '@/content/work'
+import { caseHref, featured, type CaseStudy } from '@/content/work'
 
 /**
  * Figma: "<section> Featured case — Northpeak" (69:3470) — photo (760 × 507) left, story right (528): tags, title (32),
  * problem / built / result rows, three metrics (32), quote line and the case button.
  */
-export function FeaturedCase() {
-  const c = cases.find((x) => x.slug === featured.slug)!
+export function FeaturedCase({ cases }: { cases: CaseStudy[] }) {
+  const c = cases.find((x) => x.slug === featured.slug)
+  if (!c) return null
   return (
     <section aria-labelledby="featured-title" className="bg-paper text-ink">
       <div className="container-site flex flex-col gap-40 py-96 lg:py-[112px]">

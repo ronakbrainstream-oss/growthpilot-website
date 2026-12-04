@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Breadcrumb } from '@/components/breadcrumb/Breadcrumb'
 import { Button } from '@/components/button/Button'
 import { Eyebrow } from '@/components/section/Eyebrow'
-import { articleBySlug, articleHref, featuredSlug, listing, reviewer, topicLabel } from '@/content/insights'
+import { articleHref, listing, reviewer, topicLabel, type Article } from '@/content/insights'
 
 import { SearchBox } from './SearchBox'
 
@@ -11,8 +11,7 @@ import { SearchBox } from './SearchBox'
  * Figma: "<section> Insights hero — search + featured article" — breadcrumb, H1 (72), search with reviewer note,
  * then the featured article (photo 760 × 503 + copy, byline, read button).
  */
-export function InsightsHero() {
-  const a = articleBySlug(featuredSlug)!
+export function InsightsHero({ featured: a }: { featured: Article }) {
   return (
     <section aria-labelledby="insights-title" className="on-dark bg-ink text-white">
       <div className="container-site hero-fade flex flex-col gap-56 pt-40 pb-96">

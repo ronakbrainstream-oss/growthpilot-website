@@ -4,17 +4,17 @@ import Link from 'next/link'
 import { revealDelay } from '@/components/motion/reveal'
 import { Eyebrow } from '@/components/section/Eyebrow'
 import { SectionHead } from '@/components/section/SectionHead'
-import { articleBySlug, articleHref, mostRead, newsletter, playbooks } from '@/content/insights'
+import { articleHref, mostRead, newsletter, playbooks, type Article } from '@/content/insights'
 
 import { ArticleGrid } from './ArticleGrid'
 import { NewsletterForm } from './NewsletterForm'
 
 /** Figma: "<section> Latest — topic tabs + grid". */
-export function Latest() {
+export function Latest({ articles }: { articles: Article[] }) {
   return (
     <section id="latest" aria-label="Latest articles" className="scroll-mt-[100px] bg-white text-ink">
       <div className="container-site py-96 lg:py-[112px]">
-        <ArticleGrid />
+        <ArticleGrid articles={articles} />
       </div>
     </section>
   )
@@ -50,7 +50,9 @@ export function Playbooks() {
 }
 
 /** Figma: "<section> Most read + newsletter" — numbered list left, monthly-note sign-up right (ink card). */
-export function MostRead() {
+export function MostRead({ articles }: { articles: Article[] }) {
+  // Slugs an editor has unpublished drop out of the list.
+  const top = mostRead.flatMap((slug) => articles.filter((a) => a.slug === slug))
   return (
     <section aria-labelledby="most-read-title" className="bg-white text-ink">
       <div className="container-site grid gap-48 py-96 lg:grid-cols-[minmax(320px,1fr)_minmax(0,560px)] lg:gap-80 lg:py-[112px]">
@@ -59,18 +61,15 @@ export function MostRead() {
             Most read this month
           </h2>
           <ol className="flex flex-col">
-            {mostRead.map((slug, i) => {
-              const a = articleBySlug(slug)!
-              return (
-                <li key={slug} className="flex items-baseline gap-24 border-t border-ink py-16">
-                  <span className="type-h3 w-[48px] shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
-                  <Link href={articleHref(slug)} className="type-title flex-1 hover:underline hover:underline-offset-4">
-                    {a.shortTitle ?? a.title}
-                  </Link>
-                  <span className="type-body-s shrink-0 text-muted">{a.readMinutes} min</span>
-                </li>
-              )
-            })}
+            {top.map((a, i) => (
+              <li key={a.slug} className="flex items-baseline gap-24 border-t border-ink py-16">
+                <span className="type-h3 w-[48px] shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <Link href={articleHref(a.slug)} className="type-title flex-1 hover:underline hover:underline-offset-4">
+                  {a.shortTitle ?? a.title}
+                </Link>
+                <span className="type-body-s shrink-0 text-muted">{a.readMinutes} min</span>
+              </li>
+            ))}
           </ol>
         </div>
         <div id="newsletter" data-reveal style={revealDelay(1)} className="on-dark flex scroll-mt-[120px] flex-col gap-20 self-start rounded-md bg-ink p-40 text-white">

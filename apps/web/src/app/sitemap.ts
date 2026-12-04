@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
 
-import { caseHref, cases } from '@/content/work'
+import { caseHref } from '@/content/work'
 import { industries, industryHref } from '@/content/industries'
-import { articleHref, articles } from '@/content/insights'
+import { articleHref } from '@/content/insights'
+import { getArticles, getCases } from '@/lib/content'
 import { engines, serviceHref } from '@/content/service-catalogue'
 import { solutionHref, solutions } from '@/content/solutions'
 import { absoluteUrl } from '@/lib/site'
@@ -11,7 +12,8 @@ import { absoluteUrl } from '@/lib/site'
  * /sitemap.xml (linked from the footer). Every public, indexable page; the thank-you and call-booked confirmations
  * are noindex and left out. LAUNCH CHECK: add /careers, /privacy, /terms and /cookies once those pages exist.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, cases] = await Promise.all([getArticles(), getCases()])
   const paths = [
     '/',
     '/services',

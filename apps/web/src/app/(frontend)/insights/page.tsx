@@ -3,7 +3,8 @@ import type { Metadata } from 'next'
 import { InsightsHero } from '@/components/insights/InsightsHero'
 import { Latest, MostRead, Playbooks } from '@/components/insights/InsightsSections'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { articleHref, articles } from '@/content/insights'
+import { articleHref } from '@/content/insights'
+import { getArticles } from '@/lib/content'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 
@@ -16,13 +17,14 @@ export const metadata: Metadata = pageMetadata({
 })
 
 /** Insights listing — Figma "Insights listing — Desktop 1440 (/insights)". */
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const articles = await getArticles()
   return (
     <>
-      <InsightsHero />
-      <Latest />
+      <InsightsHero featured={articles[0]} />
+      <Latest articles={articles} />
       <Playbooks />
-      <MostRead />
+      <MostRead articles={articles} />
       {/* BreadcrumbList from the hero. Dev note 05: Blog + ItemList. */}
       <JsonLd
         data={{

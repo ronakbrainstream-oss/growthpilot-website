@@ -10,6 +10,8 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Leads } from './collections/Leads'
+import { Articles } from './collections/Articles'
+import { Cases } from './collections/Cases'
 import { FactSheet } from './globals/FactSheet'
 import { Navigation } from './globals/Navigation'
 import { migrations } from './migrations'
@@ -28,7 +30,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Leads],
+  collections: [Articles, Cases, Leads, Media, Users],
   globals: [FactSheet, Navigation],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
