@@ -55,7 +55,7 @@ export function CaseResults({ data }: { data: CaseDetail['results'] }) {
 export function CaseProblem({ data }: { data: CaseDetail['problem'] }) {
   return (
     <section aria-labelledby="problem-title" className="bg-paper text-ink">
-      <div className="container-site grid gap-48 py-96 lg:grid-cols-[520px_1fr] lg:gap-80 lg:py-[112px]">
+      <div className="container-site grid gap-48 py-96 lg:grid-cols-[minmax(0,520px)_minmax(320px,1fr)] lg:gap-80 lg:py-[112px]">
         <div data-reveal className="flex flex-col gap-16">
           <Eyebrow tone="ember">02 — The problem</Eyebrow>
           <h2 id="problem-title" className="type-mobile-h2 lg:type-h2">
@@ -67,7 +67,7 @@ export function CaseProblem({ data }: { data: CaseDetail['problem'] }) {
           {data.points.map((p, i) => (
             <li key={p.title} data-reveal style={revealDelay(i)} className="flex flex-col gap-12 border-t border-ink py-24 sm:flex-row sm:gap-32">
               <p className="type-mobile-h2 lg:type-h2 shrink-0 sm:w-[200px]">{p.value}</p>
-              <div className="flex flex-col gap-8">
+              <div className="flex min-w-0 flex-col gap-8">
                 <h3 className="type-title">{p.title}</h3>
                 <p className="type-body text-muted">{p.text}</p>
               </div>
@@ -172,7 +172,7 @@ export function CaseStack({ data }: { data: CaseDetail['stack'] }) {
     <section aria-labelledby="stack-title" className="bg-white text-ink">
       <div className="container-site flex flex-col gap-48 py-96 lg:py-[112px]">
         <SectionHead id="stack-title" eyebrow="06 — Stack and team" eyebrowTone="ember" title="Built on tools they already paid for." />
-        <div className="grid gap-48 lg:grid-cols-2 lg:gap-64">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-48 lg:grid-cols-2 lg:gap-64">
           <dl data-reveal className="flex flex-col">
             {data.groups.map((g) => (
               <div key={g.label} className="flex flex-col gap-12 border-t border-ink py-20 sm:flex-row sm:gap-24">
@@ -197,7 +197,7 @@ export function CaseStack({ data }: { data: CaseDetail['stack'] }) {
                       {t.role}
                     </th>
                     <td className="type-body-s py-16 pr-16 align-top text-muted">{t.text}</td>
-                    <td className="type-label py-16 text-right align-top whitespace-nowrap">{t.time}</td>
+                    <td className="type-label py-16 text-right align-top sm:whitespace-nowrap">{t.time}</td>
                   </tr>
                 ))}
               </tbody>

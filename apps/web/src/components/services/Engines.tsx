@@ -27,7 +27,7 @@ export function Engines() {
               id={e.key}
               aria-labelledby={`${e.key}-title`}
               className={`grid scroll-mt-[112px] items-center gap-40 border-t border-ink py-48 lg:gap-64 lg:py-56 ${
-                flip ? 'lg:grid-cols-[520px_1fr]' : 'lg:grid-cols-[1fr_520px]'
+                flip ? 'lg:grid-cols-[minmax(0,520px)_minmax(320px,1fr)]' : 'lg:grid-cols-[minmax(320px,1fr)_minmax(0,520px)]'
               }`}
             >
               <div data-reveal className={`flex flex-col gap-24 ${flip ? 'lg:order-2' : ''}`}>

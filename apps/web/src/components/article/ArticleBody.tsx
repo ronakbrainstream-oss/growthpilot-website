@@ -109,8 +109,8 @@ export function ArticleBody({ article: a }: { article: Article }) {
   const solution = solutionBySlug(a.solution)
   return (
     <section aria-label="Article" className="bg-white text-ink">
-      <div className="container-site grid gap-48 py-64 lg:grid-cols-[200px_720px_1fr] lg:gap-40 xl:gap-64 lg:py-96">
-        <div className="hidden lg:block">
+      <div className="container-site grid gap-48 py-64 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-40 xl:grid-cols-[200px_minmax(0,720px)_minmax(240px,1fr)] xl:gap-64 lg:py-96">
+        <div className="hidden xl:block">
           <ArticleToc items={toc} />
         </div>
 

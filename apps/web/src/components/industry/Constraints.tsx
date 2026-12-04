@@ -18,7 +18,7 @@ export function Constraints({ industry, data }: { industry: Industry; data: Indu
           aside={<p className="type-body text-muted">{data.intro}</p>}
         />
         <div data-reveal className="overflow-hidden rounded-md border border-ink bg-white">
-          <div className="hidden border-b border-ink px-[28px] py-16 lg:grid lg:grid-cols-[520px_1fr]">
+          <div className="hidden border-b border-ink px-[28px] py-16 lg:grid lg:grid-cols-[minmax(0,520px)_minmax(320px,1fr)]">
             <p className="type-label text-muted">The reality</p>
             <p className="type-label text-ember-text">What it means for the build</p>
           </div>
@@ -27,7 +27,7 @@ export function Constraints({ industry, data }: { industry: Industry; data: Indu
               <li
                 key={reality}
                 style={revealDelay(i)}
-                className="grid gap-12 border-t border-ink px-[28px] py-24 first:border-t-0 lg:grid-cols-[520px_1fr] lg:gap-0"
+                className="grid gap-12 border-t border-ink px-[28px] py-24 first:border-t-0 lg:grid-cols-[minmax(0,520px)_minmax(320px,1fr)] lg:gap-0"
               >
                 <h3 className="type-title lg:pr-40">{reality}</h3>
                 <p className="type-body flex gap-12 text-muted">

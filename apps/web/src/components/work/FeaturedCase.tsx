@@ -15,7 +15,7 @@ export function FeaturedCase() {
     <section aria-labelledby="featured-title" className="bg-paper text-ink">
       <div className="container-site flex flex-col gap-40 py-96 lg:py-[112px]">
         <Eyebrow tone="ember">{featured.eyebrow}</Eyebrow>
-        <div className="grid items-start gap-40 lg:grid-cols-[760px_1fr] lg:gap-56">
+        <div className="grid items-start gap-40 lg:grid-cols-[minmax(0,760px)_minmax(320px,1fr)] lg:gap-56">
           <Image
             data-reveal
             src={c.image.src}

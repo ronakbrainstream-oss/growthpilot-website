@@ -19,13 +19,13 @@ export function ServicesHero() {
           ]}
         />
         <div className="flex flex-col gap-24 lg:flex-row lg:items-end lg:justify-between lg:gap-80">
-          <div className="flex flex-col gap-24 lg:w-[880px] lg:shrink-0">
+          <div className="flex min-w-0 flex-col gap-24 lg:flex-[0_1_880px]">
             <Eyebrow tone="lime">{hero.eyebrow}</Eyebrow>
             <h1 id="services-title" className="type-mobile-display lg:type-display">
               {hero.title}
             </h1>
           </div>
-          <p className="type-body-l text-paper-muted lg:mb-24 lg:max-w-[384px] lg:flex-1">
+          <p className="type-body-l text-paper-muted lg:mb-24 lg:min-w-[240px] lg:flex-[0_1_384px]">
             {hero.intro}
           </p>
         </div>

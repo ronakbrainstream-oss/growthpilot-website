@@ -42,7 +42,7 @@ function Facts({ items }: { items: { label: string; value: string }[] }) {
 export function ThankYouHero() {
   return (
     <section aria-labelledby="thanks-title" className="on-dark bg-ink text-white">
-      <div className="container-site hero-fade grid items-start gap-48 py-64 lg:grid-cols-[1fr_520px] lg:gap-80 lg:py-[112px]">
+      <div className="container-site hero-fade grid items-start gap-48 py-64 lg:grid-cols-[minmax(320px,1fr)_minmax(0,520px)] lg:gap-80 lg:py-[112px]">
         <div className="flex flex-col gap-32">
           <div className="flex flex-col gap-24">
             <Eyebrow tone="lime">{thankYou.eyebrow}</Eyebrow>
@@ -92,7 +92,7 @@ export function BookedHero() {
   const c = booked.call
   return (
     <section aria-labelledby="booked-title" className="on-dark bg-ink text-white">
-      <div className="container-site hero-fade grid items-start gap-48 py-64 lg:grid-cols-[1fr_520px] lg:gap-80 lg:py-[112px]">
+      <div className="container-site hero-fade grid items-start gap-48 py-64 lg:grid-cols-[minmax(320px,1fr)_minmax(0,520px)] lg:gap-80 lg:py-[112px]">
         <div className="flex flex-col gap-32">
           <div className="flex flex-col gap-24">
             <Eyebrow tone="lime">{booked.eyebrow}</Eyebrow>

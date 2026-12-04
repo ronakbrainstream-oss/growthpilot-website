@@ -22,7 +22,7 @@ export function TeamsHero() {
             { label: 'Dedicated teams', href: '/dedicated-teams' },
           ]}
         />
-        <div className="grid items-center gap-40 lg:grid-cols-[712px_1fr] lg:gap-72">
+        <div className="grid items-center gap-40 lg:grid-cols-[minmax(0,712px)_minmax(320px,1fr)] lg:gap-72">
           <div className="flex flex-col gap-[28px]">
             <Eyebrow tone="lime">{hero.eyebrow}</Eyebrow>
             <h1 id="teams-title" className="type-mobile-display lg:type-h1">

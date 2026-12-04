@@ -8,7 +8,7 @@ import { process } from '@/content/services-page'
 export function Process() {
   return (
     <section aria-labelledby="process-title" className="bg-paper text-ink">
-      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[600px_1fr] lg:gap-64 lg:py-[112px]">
+      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[minmax(0,600px)_minmax(320px,1fr)] lg:gap-64 lg:py-[112px]">
         <div data-reveal className="overflow-hidden rounded-md">
           <Image
             src={process.image.src}

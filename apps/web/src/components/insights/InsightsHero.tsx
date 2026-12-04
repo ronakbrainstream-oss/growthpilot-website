@@ -24,7 +24,7 @@ export function InsightsHero() {
             { label: 'Insights', href: '/insights' },
           ]}
         />
-        <div className="grid gap-32 lg:grid-cols-[1fr_520px] lg:items-end lg:gap-64">
+        <div className="grid gap-32 lg:grid-cols-[minmax(320px,1fr)_minmax(0,520px)] lg:items-end lg:gap-64">
           <div className="flex flex-col gap-24">
             <Eyebrow tone="lime">Insights</Eyebrow>
             <h1 id="insights-title" className="type-mobile-display lg:type-h1">
@@ -36,7 +36,7 @@ export function InsightsHero() {
             <p className="type-body-s text-paper-muted">{listing.searchNote}</p>
           </div>
         </div>
-        <article className="grid items-center gap-32 rounded-md bg-ink2 p-24 lg:grid-cols-[760px_1fr] lg:gap-48">
+        <article className="grid items-center gap-32 rounded-md bg-ink2 p-24 lg:grid-cols-[minmax(0,760px)_minmax(320px,1fr)] lg:gap-48">
           <Image
             src={a.image.src}
             alt={a.image.alt}

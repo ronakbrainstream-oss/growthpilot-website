@@ -6,7 +6,7 @@ import type { Solution } from '@/content/solutions'
 export function Problem({ data }: { data: Solution['problem'] }) {
   return (
     <section aria-labelledby="problem-title" className="bg-paper text-ink">
-      <div className="container-site grid gap-48 py-96 lg:grid-cols-[460px_1fr] lg:gap-80 lg:py-[112px]">
+      <div className="container-site grid gap-48 py-96 lg:grid-cols-[minmax(0,460px)_minmax(320px,1fr)] lg:gap-80 lg:py-[112px]">
         <div data-reveal className="flex flex-col gap-16">
           <Eyebrow tone="ember">The problem</Eyebrow>
           <h2 id="problem-title" className="type-mobile-h2 lg:type-h2">

@@ -116,7 +116,7 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-start gap-16 rounded-md bg-white p-24 text-ink lg:w-[664px] lg:shrink-0 lg:p-[28px]"
+        className="flex flex-col items-start gap-16 rounded-md bg-white p-24 text-ink lg:w-[664px] lg:max-w-full xl:w-auto xl:min-w-0 xl:flex-[0_1_664px] lg:p-[28px]"
       >
         <span className="grid size-44 place-items-center rounded-full bg-lime">
           <Check aria-hidden="true" size={22} strokeWidth={2.5} />
@@ -152,7 +152,7 @@ export function ContactForm() {
       onInput={saveDraft}
       noValidate
       aria-labelledby="contact-form-title"
-      className="flex scroll-mt-[120px] flex-col gap-[14px] rounded-md bg-white p-20 text-ink lg:w-[664px] lg:shrink-0 lg:p-[28px]"
+      className="flex scroll-mt-[120px] flex-col gap-[14px] rounded-md bg-white p-20 text-ink lg:w-[664px] lg:max-w-full xl:w-auto xl:min-w-0 xl:flex-[0_1_664px] lg:p-[28px]"
     >
       <div className="flex flex-col gap-4">
         <h2 id="contact-form-title" className="type-h3">

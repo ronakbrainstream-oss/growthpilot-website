@@ -20,8 +20,8 @@ export function ContactHero() {
             { label: 'Contact', href: '/contact' },
           ]}
         />
-        <div className="flex flex-col gap-48 lg:flex-row lg:items-start lg:gap-80">
-          <div className="flex flex-col gap-[28px] lg:w-[600px] lg:shrink-0">
+        <div className="flex flex-col gap-48 xl:flex-row xl:items-start xl:gap-80">
+          <div className="flex flex-col gap-[28px] lg:max-w-[600px] xl:min-w-0 xl:flex-[0_1_600px]">
             <p className="type-label text-lime uppercase">{h.label}</p>
             <h1 id="contact-title" className="type-mobile-display lg:type-h2">
               {h.title}

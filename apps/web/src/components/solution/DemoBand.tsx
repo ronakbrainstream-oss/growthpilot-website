@@ -12,7 +12,7 @@ import { demoNumber, type Solution } from '@/content/solutions'
 export function DemoBand({ data }: { data: Solution['demo'] }) {
   return (
     <section id="demo" aria-labelledby="demo-title" className="on-dark scroll-mt-80 bg-ink text-white">
-      <div className="container-site grid items-center gap-40 py-96 lg:grid-cols-[420px_1fr_200px] lg:gap-64">
+      <div className="container-site grid grid-cols-[minmax(0,1fr)] items-center gap-40 py-96 lg:grid-cols-[420px_1fr_200px] lg:gap-64">
         <Image
           data-reveal
           src={data.image.src}

@@ -81,7 +81,7 @@ export function MegaMenu({
         onClick={(e) => {
           if ((e.target as Element).closest('a')) setOpen(false)
         }}
-        className="absolute inset-x-0 top-full border-b border-ink/12 bg-white text-ink shadow-[0_24px_48px_-24px_rgb(13_15_12/0.25)]"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-97px)] overflow-y-auto overscroll-contain border-b border-ink/12 bg-white text-ink shadow-[0_24px_48px_-24px_rgb(13_15_12/0.25)]"
       >
         <div className="container-site flex flex-col gap-[28px] pt-[36px] pb-32">{children}</div>
       </div>

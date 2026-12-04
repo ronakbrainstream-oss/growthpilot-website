@@ -21,7 +21,7 @@ export function CaseHero({ item, detail }: { item: CaseStudy; detail: CaseDetail
             { label: item.client ?? 'Under NDA', href: caseHref(item.slug) },
           ]}
         />
-        <div className="grid gap-32 lg:grid-cols-[1fr_440px] lg:items-end lg:gap-64">
+        <div className="grid gap-32 lg:grid-cols-[minmax(320px,1fr)_minmax(0,440px)] lg:items-end lg:gap-64">
           <div className="flex flex-col gap-24">
             <ul className="flex flex-wrap gap-8" aria-label="Tags">
               {[detail.industryLabel, detail.engineTag, detail.engagementTag].map((t, i) => (

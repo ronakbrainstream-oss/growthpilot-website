@@ -9,7 +9,7 @@ import type { Solution } from '@/content/solutions'
 export function WorksWithPlan({ tools, plan }: { tools: Solution['worksWith']; plan: Solution['plan'] }) {
   return (
     <section aria-labelledby="tools-title" className="bg-white text-ink">
-      <div className="container-site grid items-start gap-64 py-96 lg:grid-cols-[680px_1fr] lg:py-[112px]">
+      <div className="container-site grid items-start gap-64 py-96 lg:grid-cols-[minmax(0,680px)_minmax(320px,1fr)] lg:py-[112px]">
         <div data-reveal className="flex flex-col gap-32">
           <div className="flex flex-col gap-16">
             <Eyebrow tone="ember">Works with your tools</Eyebrow>

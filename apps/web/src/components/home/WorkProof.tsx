@@ -29,7 +29,7 @@ export function WorkProof() {
 
         <article
           data-reveal
-          className="group/case grid items-center gap-32 lg:grid-cols-[680px_1fr] lg:gap-56"
+          className="group/case grid items-center gap-32 lg:grid-cols-[minmax(0,680px)_minmax(320px,1fr)] lg:gap-56"
         >
           <div className="overflow-hidden rounded-lg">
             <Image
@@ -64,7 +64,7 @@ export function WorkProof() {
               <Link
                 href={c.href}
                 className="group grid gap-12 py-[28px] transition-colors duration-[var(--duration-fast)] hover:bg-white/4
-                  lg:grid-cols-[240px_520px_1fr_24px] lg:items-center lg:gap-40"
+                  lg:grid-cols-[minmax(0,240px)_minmax(0,520px)_minmax(0,1fr)_24px] lg:items-center lg:gap-40"
               >
                 <span className="type-label text-lime">{c.tag}</span>
                 <h3 className="type-title">{c.title}</h3>

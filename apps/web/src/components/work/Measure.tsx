@@ -12,7 +12,7 @@ export function Measure() {
   const r = measure.receipt
   return (
     <section aria-labelledby="measure-title" className="on-dark bg-ink text-white">
-      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[1fr_560px] lg:gap-96 lg:py-[128px]">
+      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[minmax(320px,1fr)_minmax(0,560px)] lg:gap-96 lg:py-[128px]">
         <div data-reveal className="flex flex-col gap-24">
           <Eyebrow tone="lime">{measure.eyebrow}</Eyebrow>
           <h2 id="measure-title" className="type-mobile-h2 lg:type-h2">

@@ -53,7 +53,7 @@ export function Playbooks() {
 export function MostRead() {
   return (
     <section aria-labelledby="most-read-title" className="bg-white text-ink">
-      <div className="container-site grid gap-48 py-96 lg:grid-cols-[1fr_560px] lg:gap-80 lg:py-[112px]">
+      <div className="container-site grid gap-48 py-96 lg:grid-cols-[minmax(320px,1fr)_minmax(0,560px)] lg:gap-80 lg:py-[112px]">
         <div data-reveal className="flex flex-col gap-24">
           <h2 id="most-read-title" className="type-label text-ember-text">
             Most read this month

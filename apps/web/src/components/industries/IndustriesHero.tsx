@@ -20,7 +20,7 @@ export function IndustriesHero() {
             { label: 'Industries', href: '/industries' },
           ]}
         />
-        <div className="grid gap-48 lg:grid-cols-[720px_1fr] lg:gap-96">
+        <div className="grid gap-48 lg:grid-cols-[minmax(0,720px)_minmax(320px,1fr)] lg:gap-96">
           <div className="flex flex-col gap-24">
             <Eyebrow tone="lime">{h.eyebrow}</Eyebrow>
             <h1 id="industries-title" className="type-mobile-display lg:type-h1">

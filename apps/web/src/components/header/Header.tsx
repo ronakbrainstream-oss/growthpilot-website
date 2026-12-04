@@ -27,6 +27,7 @@ type HeaderProps = {
 /**
  * Site header — 97px desktop (20px vertical padding), 48px side padding, bottom border 12% white (dark) / 12% ink (light).
  * Services, Industries, Resources and Company open mega menus (MegaMenu + one panel each); Work is a plain link.
+ * 1024–1279px: the CTA uses its short label and the Contact link is hidden (it is in the footer), so the row fits.
  */
 export async function Header({ theme = 'dark' }: HeaderProps) {
   const { primary, contact, cta } = await getNavigation()
@@ -79,14 +80,15 @@ export async function Header({ theme = 'dark' }: HeaderProps) {
         <div className="flex items-center gap-16">
           <Link
             href={contact.href}
-            className={`type-ui hidden rounded-sm px-12 py-8 transition-colors duration-[var(--duration-fast)] lg:inline-flex
+            className={`type-ui hidden rounded-sm px-12 py-8 transition-colors duration-[var(--duration-fast)] xl:inline-flex
               ${dark ? 'hover:bg-white/8' : 'hover:bg-ink/6'}`}
           >
             {contact.label}
           </Link>
           <div className="hidden lg:block">
             <Button href={cta.href} variant="lime">
-              {cta.label}
+              <span className="xl:hidden">{cta.shortLabel}</span>
+              <span className="hidden xl:inline">{cta.label}</span>
             </Button>
           </div>
           <MobileMenu dark={dark} items={primary} contact={contact} cta={cta} />

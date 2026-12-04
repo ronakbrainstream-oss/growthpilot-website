@@ -64,7 +64,7 @@ function LiveConversation({ proof }: { proof: ChatProof }) {
   return (
     <div
       data-reveal
-      className="on-dark grid items-center gap-40 rounded-md bg-ink p-24 text-white lg:grid-cols-[1fr_480px] lg:gap-64 lg:p-48"
+      className="on-dark grid items-center gap-40 rounded-md bg-ink p-24 text-white lg:grid-cols-[minmax(320px,1fr)_minmax(0,480px)] lg:gap-64 lg:p-48"
     >
       <div className="flex flex-col">
         <p className="type-label text-lime">{proof.eyebrow}</p>

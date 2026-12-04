@@ -26,7 +26,7 @@ export function ServiceHero({ engine, service, detail, trending }: Props) {
             { label: service.name, href: serviceHref(engine.key, service.slug) },
           ]}
         />
-        <div className="grid items-center gap-40 lg:grid-cols-[1fr_580px] lg:gap-64">
+        <div className="grid items-center gap-40 lg:grid-cols-[minmax(320px,1fr)_minmax(0,580px)] lg:gap-64">
           <div className="flex flex-col gap-24">
             <p className="flex flex-wrap items-center gap-8">
               <span className="type-label rounded-pill border border-white px-12 py-[6px]">{detail.category}</span>

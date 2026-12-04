@@ -92,7 +92,7 @@ function Workflow({ s }: { s: Of<'workflow'> }) {
 /* ---------- Build: stack blueprint ---------- */
 function Stack({ s }: { s: Of<'stack'> }) {
   return (
-    <div className="grid gap-48 lg:grid-cols-[440px_1fr] lg:gap-80">
+    <div className="grid gap-48 lg:grid-cols-[minmax(0,440px)_minmax(320px,1fr)] lg:gap-80">
       <div className="flex flex-col gap-40">
         <Head s={s} />
         <div data-reveal style={revealDelay(1)} className="flex flex-col gap-16 rounded-md bg-paper p-[28px]">
@@ -153,7 +153,7 @@ function Report({ s }: { s: Of<'report'> }) {
   return (
     <>
       <Head s={s} className="lg:max-w-[880px]" />
-      <div className="grid gap-48 lg:grid-cols-[1fr_400px] lg:gap-64">
+      <div className="grid gap-48 lg:grid-cols-[minmax(320px,1fr)_minmax(0,400px)] lg:gap-64">
         <figure
           data-reveal
           style={revealDelay(1)}

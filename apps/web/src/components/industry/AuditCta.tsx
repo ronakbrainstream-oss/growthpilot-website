@@ -8,7 +8,7 @@ import type { IndustryDetail } from '@/content/industries'
 export function AuditCta({ cta }: { cta: IndustryDetail['cta'] }) {
   return (
     <section aria-labelledby="audit-title" className="on-dark bg-ink text-white">
-      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[720px_1fr] lg:gap-96 lg:py-[128px]">
+      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[minmax(0,720px)_minmax(320px,1fr)] lg:gap-96 lg:py-[128px]">
         <div data-reveal className="flex flex-col gap-20">
           <Eyebrow tone="lime">{cta.eyebrow}</Eyebrow>
           <h2 id="audit-title" className="type-mobile-h2 lg:type-h2">

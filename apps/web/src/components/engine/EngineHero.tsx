@@ -81,7 +81,7 @@ export function EngineHero({ engine, hub }: Props) {
       <div className="container-site hero-fade flex flex-col gap-40 pt-40 pb-64 lg:gap-48 lg:pb-96">
         {crumbs}
         <div
-          className={`grid items-center gap-40 ${portrait ? 'lg:grid-cols-[1fr_520px] lg:gap-80' : 'lg:grid-cols-[560px_1fr] lg:gap-72'}`}
+          className={`grid items-center gap-40 ${portrait ? 'lg:grid-cols-[minmax(320px,1fr)_minmax(0,520px)] lg:gap-80' : 'lg:grid-cols-[minmax(0,560px)_minmax(320px,1fr)] lg:gap-72'}`}
         >
           <Image
             src={img.src}

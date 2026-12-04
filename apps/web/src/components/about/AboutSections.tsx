@@ -25,7 +25,7 @@ export function AboutHero() {
             { label: 'About us', href: '/about' },
           ]}
         />
-        <div className="grid items-center gap-40 lg:grid-cols-[1fr_632px] lg:gap-64">
+        <div className="grid items-center gap-40 lg:grid-cols-[minmax(320px,1fr)_minmax(0,632px)] lg:gap-64">
           <div className="flex flex-col gap-24">
             <Eyebrow tone="lime">About us</Eyebrow>
             <h1 id="about-title" className="type-mobile-display lg:type-h2">
@@ -101,7 +101,7 @@ export function Purpose() {
 export function Story() {
   return (
     <section id="story" aria-labelledby="story-title" className="scroll-mt-[100px] bg-white text-ink">
-      <div className="container-site grid gap-48 py-96 lg:grid-cols-[520px_1fr] lg:gap-96 lg:py-[128px]">
+      <div className="container-site grid gap-48 py-96 lg:grid-cols-[minmax(0,520px)_minmax(320px,1fr)] lg:gap-96 lg:py-[128px]">
         <div data-reveal className="flex flex-col gap-20 lg:sticky lg:top-[120px] lg:self-start">
           <Eyebrow tone="ember">Our story</Eyebrow>
           <h2 id="story-title" className="type-h3">
@@ -282,9 +282,10 @@ export function Offices() {
     <section id="offices" aria-labelledby="offices-title" className="scroll-mt-[100px] bg-paper text-ink">
       <div className="container-site flex flex-col gap-48 py-96 lg:py-[128px]">
         <SectionHead id="offices-title" eyebrow="Where we work" eyebrowTone="ember" title={offices.title} aside={<p className="type-body text-muted">{offices.intro}</p>} />
-        <div data-reveal className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-left">
-            <thead>
+        <div data-reveal className="md:overflow-x-auto">
+          {/* Below 768px each office stacks (labels shown inline); from 768px it is the Figma table. */}
+          <table className="w-full border-collapse text-left md:min-w-[760px]">
+            <thead className="max-md:sr-only">
               <tr className="border-b border-ink">
                 {['Location', 'Role', 'Hours (local)', 'Contact'].map((h) => (
                   <th key={h} scope="col" className="type-label py-12 pr-24 font-normal text-muted">
@@ -295,13 +296,16 @@ export function Offices() {
             </thead>
             <tbody>
               {offices.rows.map((r) => (
-                <tr key={r.location} className="border-b border-ink/20">
-                  <th scope="row" className="type-title py-20 pr-24 font-medium">
+                <tr key={r.location} className="border-b border-ink/20 max-md:flex max-md:flex-col max-md:gap-8 max-md:py-20">
+                  <th scope="row" className="type-title py-20 pr-24 font-medium max-md:py-0">
                     {r.location}
                   </th>
-                  <td className="type-body py-20 pr-24 text-muted">{r.role}</td>
-                  <td className="type-body py-20 pr-24">{r.hours}</td>
-                  <td className="type-body py-20">
+                  <td className="type-body py-20 pr-24 text-muted max-md:py-0">{r.role}</td>
+                  <td className="type-body py-20 pr-24 max-md:py-0">
+                    <span className="type-label mr-8 text-muted md:hidden">Hours</span>
+                    {r.hours}
+                  </td>
+                  <td className="type-body py-20 max-md:py-0">
                     <a href={`mailto:${r.email}`} className="underline underline-offset-4 hover:text-ember-text">
                       {r.email}
                     </a>
@@ -353,7 +357,7 @@ export function GivingBack() {
 export function Careers() {
   return (
     <section id="careers" aria-labelledby="careers-title" className="scroll-mt-[100px] bg-paper text-ink">
-      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[560px_1fr] lg:gap-80 lg:py-[128px]">
+      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[minmax(0,560px)_minmax(320px,1fr)] lg:gap-80 lg:py-[128px]">
         <Image
           data-reveal
           src={careers.image.src}
@@ -394,7 +398,7 @@ export function Careers() {
 export function AboutCta() {
   return (
     <section aria-labelledby="about-cta-title" className="on-dark bg-ink text-white">
-      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[720px_1fr] lg:gap-96 lg:py-[128px]">
+      <div className="container-site grid items-center gap-48 py-96 lg:grid-cols-[minmax(0,720px)_minmax(320px,1fr)] lg:gap-96 lg:py-[128px]">
         <div data-reveal className="flex flex-col gap-20">
           <Eyebrow tone="lime">{cta.eyebrow}</Eyebrow>
           <h2 id="about-cta-title" className="type-mobile-h2 lg:type-h2">

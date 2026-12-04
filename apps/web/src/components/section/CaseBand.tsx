@@ -23,7 +23,7 @@ type CaseBandProps = {
 export function CaseBand({ id, eyebrow, client, metrics, note, noteTone = 'ink', children, tone = 'white' }: CaseBandProps) {
   return (
     <section aria-labelledby={id} className={`${tone === 'white' ? 'bg-white' : 'bg-paper'} text-ink`}>
-      <div className="container-site grid items-center gap-40 py-96 lg:grid-cols-[560px_1fr] lg:gap-64 lg:py-[112px]">
+      <div className="container-site grid grid-cols-[minmax(0,1fr)] items-center gap-40 py-96 lg:grid-cols-[minmax(0,560px)_minmax(320px,1fr)] lg:gap-64 lg:py-[112px]">
         <div data-reveal className="flex flex-col gap-20">
           <div className="flex flex-col gap-8">
             <h2 id={id} className="type-label text-ember-text">
