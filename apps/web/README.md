@@ -20,8 +20,8 @@ Local database = SQLite file (`DATABASE_URL=file:./web.db`, git-ignored). Stagin
 | `npm run lint` · `typecheck` | ESLint (Next flat config) · TypeScript |
 | `npm run tokens` | Regenerate `src/styles/tokens.css` from `design/tokens/tokens.json` |
 | `npm run generate:types` | Payload types after changing collections/globals |
-| `npm run seed` | Fill empty **Navigation** + **Fact sheet** globals from `src/content/navigation.ts` |
-| `npm run seed:force` | Overwrite both globals with those defaults (wipes admin edits; `payload run` drops `--force`, so this sets `SEED_FORCE=1`) |
+| `npm run seed` | Fill empty **Navigation** + **Fact sheet** globals, then add missing **Articles** and **Case studies** (by slug) from `src/content` |
+| `npm run seed:force` | Overwrite the globals, articles and case studies with those defaults (wipes admin edits; `payload run` drops `--force`, so this sets `SEED_FORCE=1`) |
 
 ## Structure
 ```
@@ -53,21 +53,23 @@ src/
 │   ├── aeo · breadcrumb · button · chip · faq · link · logo · motion · section · seo   shared building blocks
 │   ├── header (+ mega-menu panels) · footer · forms (ConsultationForm) · platforms
 │   └── home · services · engine · service · teams · industries · industry · solution · work · case · insights · article · about · next-steps · contact · not-found   page sections
-├── content/                         page copy until the CMS collections exist (DEV2) — DUMMY where marked
+├── content/                         page copy until the CMS collections exist (DEV2); seed + fallback for Articles and Cases — DUMMY where marked
 │   ├── service-catalogue.ts         the 36 services + URLs (single source for menus, hubs and service pages)
 │   ├── home.ts · services-page.ts · engine-hubs.ts · service-details.ts · contact.ts · platforms.ts
 │   ├── dedicated-teams.ts · industries.ts (hub + 10 details) · solutions.ts (5) · work.ts (7 cases)
 │   ├── case-studies.ts (7) · insights.ts (9 articles) · about.ts · next-steps.ts (thank-you + call booked)
 │   └── navigation.ts                seed + fallback for the Navigation / Fact sheet globals
-├── collections/                     Payload: Users, Media (JPEG/PNG/WebP/AVIF only, ≤10 MB), Leads (website enquiries)
+├── collections/                     Payload: Articles, Cases (admin → Content), Leads (website enquiries), Media (JPEG/PNG/WebP/AVIF only, ≤10 MB), Users
+├── fields/image.ts                  shared fields: photo (upload or path), lists of lines, slug
 ├── hooks/notifyNewLead.ts           emails LEAD_NOTIFY_TO when a lead is saved
 ├── globals/                         Payload globals (admin → Settings): FactSheet, Navigation
 ├── lib/cms.ts                       getNavigation() / getFactSheet() — cached reads with fallback
+├── lib/content.ts                   getArticles() / getCases() … — cached reads of Articles and Cases with code fallback
 ├── lib/leads.ts                     form options + validation shared by the forms and the server action
-├── lib/revalidate.ts                afterChange hook → revalidateTag('site-globals') so saves show at once
+├── lib/revalidate.ts                save hooks → revalidateTag('site-globals' · 'cms-articles' · 'cms-cases') so saves show at once
 ├── lib/use-query-params.ts         URL query state for static pages (Work filter, Insights search/topics)
 ├── lib/site.ts                      site URL + absoluteUrl() for canonical links and JSON-LD
-├── seed/seed-globals.ts             npm run seed
+├── seed/seed-globals.ts · seed-content.ts   npm run seed
 └── styles/tokens.css                GENERATED from Figma tokens — do not edit
 ```
 
@@ -117,6 +119,8 @@ and commit the new file in `src/migrations`.
 - Header and Footer read **only** from these globals. If a list is emptied or the CMS can't be reached, the values in `src/content/navigation.ts` are used, so the site never renders blank.
 - Saving a global calls `revalidateTag('site-globals', { expire: 0 })`, so the next page load shows the change. No rebuild needed.
 - Fact sheet values are **DUMMY** (`Contains dummy data` ticked) until the real company facts are confirmed.
+- **Content → Articles / Case studies**: the Insights and Work pages read from here (published only; drafts stay private). Saving or deleting refreshes the listing, the page, the sitemap and llms.txt. While a collection is empty, the code content in `src/content` is shown.
+- Seeded articles and cases have **Contains dummy data** ticked — numbers, people and quotes are DUMMY until approved.
 - New database? Run `npm run seed` once after `npm run dev` has created the tables.
 
 ## Styling rules

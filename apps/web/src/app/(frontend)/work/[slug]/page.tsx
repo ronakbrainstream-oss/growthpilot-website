@@ -6,28 +6,23 @@ import { CaseHero } from '@/components/case/CaseHero'
 import { CaseBuilt, CaseProblem, CaseQuote, CaseRelated, CaseResults, CaseStack, CaseTimeline } from '@/components/case/CaseSections'
 import { CtaBand } from '@/components/section/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { caseDetailBySlug, caseMeta } from '@/content/case-studies'
-import { auditCta, callCta, caseHref, cases } from '@/content/work'
+import { caseMeta } from '@/content/case-studies'
+import { auditCta, callCta, caseHref } from '@/content/work'
+import { getCase, getCases } from '@/lib/content'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// Only the cases on /work exist; anything else is a 404.
-export const dynamicParams = false
+// Cases published in the CMS after the build render on first visit; anything not on /work is a 404.
+export const dynamicParams = true
 
-export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }))
-}
-
-function find(slug: string) {
-  const item = cases.find((c) => c.slug === slug)
-  const detail = caseDetailBySlug(slug)
-  return item && detail ? { item, detail } : null
+export async function generateStaticParams() {
+  return (await getCases()).map((c) => ({ slug: c.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const found = find((await params).slug)
+  const found = await getCase((await params).slug)
   if (!found) return {}
   return pageMetadata({
     title: found.item.seoTitle,
@@ -40,9 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Case study detail — Figma template (shown with Northpeak Realty), one page per case on /work (7). */
 export default async function CaseStudyPage({ params }: Props) {
-  const found = find((await params).slug)
+  const found = await getCase((await params).slug)
   if (!found) notFound()
   const { item, detail } = found
+  const cases = await getCases()
   const related = cases.filter((c) => c.slug !== item.slug && c.industry !== item.industry).slice(0, 3)
   return (
     <>

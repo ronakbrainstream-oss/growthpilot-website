@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 
 import { Button } from '@/components/button/Button'
 import { engines, type EngineKey } from '@/content/service-catalogue'
-import { caseIndustries, cases, featured, listing, type CaseIndustry } from '@/content/work'
+import { caseIndustries, featured, listing, type CaseIndustry, type CaseStudy } from '@/content/work'
 import { setQueryParams, useQueryParams } from '@/lib/use-query-params'
 
 import { CaseCard } from './CaseCard'
@@ -16,7 +16,7 @@ type Filter = { engine: EngineKey | null; industry: CaseIndustry | null }
  * cases that are not featured above; with a filter, the featured case is included when it matches. The filter is
  * kept in ?service=&industry= (lib/use-query-params) so a filtered view can be shared. Buttons use aria-pressed; the result count is announced politely.
  */
-export function CaseGrid() {
+export function CaseGrid({ cases }: { cases: CaseStudy[] }) {
   const params = useQueryParams()
   const filter: Filter = {
     engine: engines.find((e) => e.key === params.get('service'))?.key ?? null,
@@ -38,7 +38,7 @@ export function CaseGrid() {
           (!filter.engine || c.engine === filter.engine) &&
           (!filter.industry || c.industry === filter.industry),
       ),
-    [active, filter.engine, filter.industry],
+    [cases, active, filter.engine, filter.industry],
   )
   const total = active ? results.length : cases.length - 1
 

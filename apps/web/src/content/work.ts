@@ -2,7 +2,7 @@
  * Work listing copy — Figma "Work — Desktop 1440 (/work)" (69:3402). All client cases, numbers, quotes and the metric
  * receipt are DUMMY until clients approve them (docs/generated/dummy-data-register.md).
  * LAUNCH RULE (Figma dev note): do not publish /work with fewer than 3 real, client-approved cases.
- * LAUNCH CHECK: the /work/[slug] case pages are not built yet — every "Read story" link 404s until they are.
+ * Cases are seeded into the CMS (admin → Content → Case studies); this file is the fallback while that collection is empty.
  */
 import type { EngineKey } from './service-catalogue'
 import type { Img } from './service-details'

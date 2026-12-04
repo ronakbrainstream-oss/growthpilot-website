@@ -9,7 +9,8 @@ import { FeaturedCase } from '@/components/work/FeaturedCase'
 import { Measure } from '@/components/work/Measure'
 import { Voices } from '@/components/work/Voices'
 import { WorkHero } from '@/components/work/WorkHero'
-import { auditCta, callCta, caseHref, cases, cta, faq, shortAnswer } from '@/content/work'
+import { auditCta, callCta, caseHref, cta, faq, shortAnswer } from '@/content/work'
+import { getCases } from '@/lib/content'
 import { absoluteUrl } from '@/lib/site'
 import { pageMetadata } from '@/lib/seo'
 
@@ -22,13 +23,14 @@ export const metadata: Metadata = pageMetadata({
 })
 
 /** Work listing — Figma "Work — Desktop 1440 (/work)" (69:3402). LAUNCH RULE: publish only with 3+ real cases. */
-export default function WorkPage() {
+export default async function WorkPage() {
+  const cases = await getCases()
   return (
     <>
       <WorkHero />
       <ShortAnswerSection answer={shortAnswer} />
-      <FeaturedCase />
-      <AllCases />
+      <FeaturedCase cases={cases} />
+      <AllCases cases={cases} />
       <Measure />
       <Voices />
       <FaqSection title={faq.title} items={faq.items} eyebrow="FAQ" />

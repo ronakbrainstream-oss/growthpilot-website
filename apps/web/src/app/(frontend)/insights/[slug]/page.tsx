@@ -9,20 +9,22 @@ import { revealDelay } from '@/components/motion/reveal'
 import { CtaBand } from '@/components/section/CtaBand'
 import { SectionHead } from '@/components/section/SectionHead'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { articleBySlug, articleCta, articleHref, articles, reviewer, topicLabel } from '@/content/insights'
+import { articleCta, articleHref, reviewer, topicLabel } from '@/content/insights'
+import { getArticle, getArticles } from '@/lib/content'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+// Articles published in the CMS after the build render on first visit; unknown slugs are a 404.
+export const dynamicParams = true
 
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }))
+export async function generateStaticParams() {
+  return (await getArticles()).map((a) => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const a = articleBySlug((await params).slug)
+  const a = await getArticle((await params).slug)
   if (!a) return {}
   return pageMetadata({
     title: a.seoTitle ?? a.title,
@@ -38,8 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Insights article — Figma template "Insights article — Desktop 1440 (/insights/[slug])", shown with the cost teardown. */
 export default async function ArticlePage({ params }: Props) {
-  const a = articleBySlug((await params).slug)
+  const a = await getArticle((await params).slug)
   if (!a) notFound()
+  const articles = await getArticles()
   const related = [...articles.filter((x) => x.slug !== a.slug && x.topic === a.topic), ...articles.filter((x) => x.slug !== a.slug && x.topic !== a.topic)].slice(0, 3)
   return (
     <>
