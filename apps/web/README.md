@@ -95,6 +95,23 @@ Each component's doc comment names its Figma node, e.g. `Figma: "<section> Resul
 - 1024–1279: header shows the short CTA (`shortLabel`) and hides the Contact link; Contact and article layouts stack or narrow; two-column grids use `minmax(0,Npx)` + `minmax(320px,1fr)` so 1440 keeps the Figma widths.
 - Mobile and tablet designs (D1/D2) are not in Figma yet — current small-screen layouts are code-only.
 
+## Deploy (staging: Vercel + Neon)
+
+Local development uses the SQLite file. When `DATABASE_URL` starts with `postgres://` or `postgresql://`, the app
+switches to Postgres and runs the migrations in `src/migrations` on first start. When `BLOB_READ_WRITE_TOKEN` is
+set, admin image uploads go to Vercel Blob.
+
+1. **Neon** (free): create a project in the Mumbai or London region. Copy the *pooled* connection string.
+2. **Vercel** (Hobby): import the GitHub repo. Set **Root Directory** to `apps/web` (framework is detected as Next.js).
+3. **Storage → Blob**: create a Blob store and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+4. **Environment variables** (Vercel → Settings): `DATABASE_URL` (Neon string), `PAYLOAD_SECRET` (a new long random
+   string), `NEXT_PUBLIC_SITE_URL` (the Vercel URL until the real domain is live), `LEAD_NOTIFY_TO`.
+5. **Deploy** the branch. Then open `/admin` and create the first admin user. The site runs on the built-in fallback
+   content until the fact sheet and navigation are edited in the admin.
+
+Schema change in a collection or global: run `npm run payload migrate:create <name>` with a Postgres `DATABASE_URL`
+and commit the new file in `src/migrations`.
+
 ## Content (CMS)
 - Admin: `http://localhost:3010/admin` (or `:3000` with `npm run dev`) → **Settings → Navigation / Fact sheet**.
 - Header and Footer read **only** from these globals. If a list is emptied or the CMS can't be reached, the values in `src/content/navigation.ts` are used, so the site never renders blank.
