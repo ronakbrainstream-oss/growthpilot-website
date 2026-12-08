@@ -72,6 +72,7 @@ export interface Config {
     articles: Article;
     cases: Case;
     leads: Lead;
+    applications: Application;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -86,6 +87,7 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     cases: CasesSelect<false> | CasesSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -996,6 +998,10 @@ export interface Lead {
   id: number;
   name: string;
   email: string;
+  /**
+   * Optional — asked in the enquiry popup
+   */
+  phone?: string | null;
   service?: ('build' | 'grow' | 'automate' | 'scale' | 'team' | 'unsure') | null;
   timeline?: ('now' | 'month' | 'quarter' | 'exploring') | null;
   budget?: ('inr-under-5l' | 'inr-5-15l' | 'inr-15-40l' | 'inr-40l-plus' | 'unsure') | null;
@@ -1007,6 +1013,27 @@ export interface Lead {
    * Page the form was sent from
    */
   sourcePage?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Job applications from /careers. Reply within 5 working days; delete 12 months after the process ends.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications".
+ */
+export interface Application {
+  id: number;
+  name: string;
+  email: string;
+  /**
+   * Role id from the careers page
+   */
+  role: string;
+  location?: ('india' | 'uae' | 'uk' | 'other') | null;
+  link: string;
+  message: string;
+  status?: ('new' | 'reviewing' | 'interview' | 'offer' | 'hired' | 'declined' | 'spam') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1079,6 +1106,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'leads';
         value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'applications';
+        value: number | Application;
       } | null)
     | ({
         relationTo: 'media';
@@ -1895,6 +1926,7 @@ export interface CasesSelect<T extends boolean = true> {
 export interface LeadsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
+  phone?: T;
   service?: T;
   timeline?: T;
   budget?: T;
@@ -1903,6 +1935,21 @@ export interface LeadsSelect<T extends boolean = true> {
   nda?: T;
   status?: T;
   sourcePage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications_select".
+ */
+export interface ApplicationsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  role?: T;
+  location?: T;
+  link?: T;
+  message?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -34,6 +34,7 @@ export const Leads: CollectionConfig = {
         { name: 'email', type: 'email', required: true, admin: { width: '50%' } },
       ],
     },
+    { name: 'phone', type: 'text', admin: { description: 'Optional — asked in the enquiry popup' } },
     {
       type: 'row',
       fields: [

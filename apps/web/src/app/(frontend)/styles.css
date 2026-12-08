@@ -125,3 +125,19 @@
     opacity: 0;
   }
 }
+
+/* Cookie bar: rises in from the bottom edge on first visit. */
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Enquiry popup: fades and scales in. */
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

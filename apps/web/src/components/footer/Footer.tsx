@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Check, Mail, Phone, Star } from 'lucide-react'
 
+import { CookieSettingsButton } from '@/components/cookies/CookieConsent'
 import { Logo } from '@/components/logo/Logo'
 import { getFactSheet, getNavigation } from '@/lib/cms'
 import { SocialIcon } from './SocialIcon'
@@ -108,7 +109,7 @@ export async function Footer() {
         {/* Legal row */}
         <div className="flex flex-col gap-12 border-t border-ink/12 pt-24 md:flex-row md:items-center md:justify-between">
           <p className="type-body-s text-muted">© {year} {company.name}. All rights reserved.</p>
-          <ul className="flex gap-16">
+          <ul className="flex flex-wrap gap-x-16 gap-y-8">
             {legal.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="type-body-s text-muted hover:text-ink hover:underline">
@@ -116,6 +117,9 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="type-body-s text-muted hover:text-ink hover:underline" />
+            </li>
           </ul>
         </div>
       </div>
