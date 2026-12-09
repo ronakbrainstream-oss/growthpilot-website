@@ -1,9 +1,10 @@
 import Link from 'next/link'
-import { Check, Mail, Phone, Star } from 'lucide-react'
+import { ArrowUpRight, Check, Mail, Phone, Star } from 'lucide-react'
 
 import { CookieSettingsButton } from '@/components/cookies/CookieConsent'
 import { Logo } from '@/components/logo/Logo'
 import { getFactSheet, getNavigation } from '@/lib/cms'
+import { AskAi } from './AskAi'
 import { SocialIcon } from './SocialIcon'
 
 /**
@@ -71,6 +72,8 @@ export async function Footer() {
           ))}
         </div>
 
+        <AskAi companyName={company.name} />
+
         {/* Big logo on black block — decorative */}
         <div
           aria-hidden="true"
@@ -87,15 +90,35 @@ export async function Footer() {
         {/* Trust row */}
         <div className="flex flex-col gap-16 md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-12" aria-label="Ratings">
-            {company.ratings.map((r) => (
-              <li
-                key={r.source}
-                className="type-body-s inline-flex items-center gap-[6px] rounded-pill px-12 py-8 ring-1 ring-inset ring-ink/15"
-              >
-                <span className="font-medium">{r.source}</span> {r.score}
-                <Star aria-hidden="true" size={14} className="fill-star-on-light text-star-on-light" />
-              </li>
-            ))}
+            {company.ratings.map((r) => {
+              const chip = 'type-body-s inline-flex items-center gap-[6px] rounded-pill px-12 py-8 ring-1 ring-inset ring-ink/15'
+              const content = (
+                <>
+                  <span className="font-medium">{r.source}</span> {r.score}
+                  <Star aria-hidden="true" size={14} className="fill-star-on-light text-star-on-light" />
+                  <span className="sr-only"> out of 5</span>
+                </>
+              )
+              return (
+                <li key={r.source}>
+                  {/* Link only when the CMS has a profile URL (FactSheet → Proof); otherwise a plain chip. */}
+                  {r.url ? (
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${r.source}: rated ${r.score} out of 5. Read our reviews (opens in a new tab)`}
+                      className={`${chip} transition-colors duration-[var(--duration-fast)] hover:bg-ink hover:text-paper`}
+                    >
+                      {content}
+                      <ArrowUpRight aria-hidden="true" size={14} />
+                    </a>
+                  ) : (
+                    <span className={chip}>{content}</span>
+                  )}
+                </li>
+              )
+            })}
           </ul>
           <ul className="flex flex-wrap gap-x-20 gap-y-8">
             {company.trust.map((t) => (
