@@ -10,7 +10,8 @@ import { industries, type ServiceDetail } from '@/content/service-details'
  * Figma: "<section> Use cases by industry (tabs)" (26:6204). Figma draws six cards (3 × 2), not tabs —
  * built as cards to match; every card links to its Industry detail page.
  */
-export function UseCases({ useCases }: { useCases: ServiceDetail['useCases'] }) {
+/** showResults=false hides the result chip on each card (services without real cases yet). */
+export function UseCases({ useCases, showResults = true }: { useCases: ServiceDetail['useCases']; showResults?: boolean }) {
   return (
     <section aria-labelledby="usecases-title" className="bg-white text-ink">
       <div className="container-site flex flex-col gap-56 py-96 lg:py-[112px]">
@@ -39,9 +40,11 @@ export function UseCases({ useCases }: { useCases: ServiceDetail['useCases'] }) 
               />
               <div className="flex flex-1 flex-col gap-16 px-24 pt-24 pb-[28px]">
                 <div className="flex flex-col items-start gap-[10px]">
-                  <span className="type-label rounded-pill bg-ink px-[10px] py-[6px] text-lime normal-case">
-                    {ind.result}
-                  </span>
+                  {showResults && (
+                    <span className="type-label rounded-pill bg-ink px-[10px] py-[6px] text-lime normal-case">
+                      {ind.result}
+                    </span>
+                  )}
                   <h3 className="type-title">{ind.name}</h3>
                 </div>
                 <ul className="flex flex-col gap-[10px]">

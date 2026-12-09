@@ -38,7 +38,8 @@ export type Solution = {
   scope: { intro: string; included: string[]; addOns: string[]; notIncluded: string[] }
   worksWith: { groups: { name: string; items: string[] }[] }
   plan: { title: string; weeks: { title: string; text: string; fromYou: string; signOff: string }[] }
-  result: {
+  /** Real case result + quote. Left out until a real, approved case exists (the section is hidden). */
+  result?: {
     eyebrow: string
     metrics: { value: string; label: string }[]
     note: string
@@ -219,7 +220,10 @@ const clinic: Solution = {
   },
 }
 
-/** DUMMY pack for the four solutions without Figma copy. */
+/**
+ * Draft pack for the four solutions without Figma copy. Copy rules (8 Dec 2026 clean-up): no invented statistics,
+ * results, client names or quotes. Problem "values" are short words, not numbers we can't source.
+ */
 type Pack = Pick<Solution, 'slug' | 'name' | 'industry' | 'industryLabel' | 'engineTag'> & {
   title: string
   intro: string
@@ -227,7 +231,8 @@ type Pack = Pick<Solution, 'slug' | 'name' | 'industry' | 'industryLabel' | 'eng
   answer: string
   liveIn: string
   worksWith: string
-  result: string
+  /** Short-answer fact "First step": the smallest way to start (no results). */
+  firstStep: string
   problemTitle: string
   problemIntro: string
   points: [string, string, string][]
@@ -243,7 +248,6 @@ type Pack = Pick<Solution, 'slug' | 'name' | 'industry' | 'industryLabel' | 'eng
   notIncluded: string[]
   groups: [string, string[]][]
   weeks: [string, string, string, string][]
-  caseResult: Solution['result']
   dataTitle: string
   dataPoints: [string, string][]
   related: Solution['related']
@@ -251,6 +255,8 @@ type Pack = Pick<Solution, 'slug' | 'name' | 'industry' | 'industryLabel' | 'eng
   notFit: string[]
   ctaTitle: string
   image: Img
+  /** Four questions teams ask about this solution, specific to it, 1–3 sentence answers. */
+  faq: [string, string][]
 }
 
 const packs: Pack[] = [
@@ -264,16 +270,16 @@ const packs: Pack[] = [
     intro: 'A ready-made WhatsApp lead bot for brokerages: it replies to portal and ad leads, asks budget, area and timeline, and books viewings into your agents’ calendars.',
     question: 'What is a real estate lead bot?',
     answer:
-      'It is a ready-made AI assistant that replies to every portal, ad and WhatsApp lead in seconds, qualifies the buyer and books the viewing into the right agent’s calendar with reminders. Most brokerages go live in about 6 weeks on a fixed scope.',
+      'It is a ready-made AI assistant that replies to every portal, ad and WhatsApp lead within seconds, qualifies the buyer and books the viewing into the right agent’s calendar with reminders. Most brokerages go live in about 6 weeks on a fixed scope.',
     liveIn: '6 weeks',
     worksWith: 'Property portals and your CRM',
-    result: '<5 sec replies · +41% viewings',
+    firstStep: 'Pilot on one project or team',
     problemTitle: 'The lead comes in. Nobody replies for hours.',
-    problemIntro: 'Buyers enquire on several portals at once. The agency that answers first usually gets the viewing.',
+    problemIntro: 'Buyers often enquire on several portals at once. The agency that answers first has the best chance of the viewing.',
     points: [
-      ['Hours', 'to the first reply on many portal leads', 'Most buyers have booked elsewhere by then.'],
-      ['5+', 'lead sources in different formats', 'Leads get lost between inboxes and spreadsheets.'],
-      ['1 in 4', 'viewings missed or double-booked', 'Agents drive across town for nothing.'],
+      ['Hours', 'before many portal leads get a first reply', 'By then the buyer may already be talking to another agency.'],
+      ['Every portal', 'sends leads in its own format', 'Leads get lost between inboxes and spreadsheets.'],
+      ['After hours', 'is when many buyers enquire', 'Evening and weekend leads wait until the next working day.'],
     ],
     flowTitle: 'Two sides of one viewing.',
     customerLabel: 'Buyer sees',
@@ -308,19 +314,6 @@ const packs: Pack[] = [
       ['Pilot', 'Live on one project or team.', 'agent feedback', 'pilot results'],
       ['Launch', 'All listings live, agents trained.', 'a go-live date', 'the go-live date'],
     ],
-    caseResult: {
-      eyebrow: 'At a real brokerage',
-      metrics: [
-        { value: '<5 sec', label: 'first reply' },
-        { value: '41%', label: 'more viewings' },
-        { value: '6 wks', label: 'to go live' },
-      ],
-      note: 'Northpeak Realty · UAE · 60 days before vs 60 days after go-live, source: HubSpot viewing records.',
-      quote: '“Our agents stopped chasing cold leads. They now spend the day in viewings.”',
-      author: 'Omar A. — Owner, Northpeak Realty',
-      initials: 'OA',
-      link: { label: 'Read the Northpeak story', href: '/work/northpeak-realty' },
-    },
     dataTitle: 'Built for buyer data and portal rules.',
     dataPoints: [
       ['Opt-in first', 'Follow-ups only after the buyer agrees; every consent is logged.'],
@@ -331,13 +324,31 @@ const packs: Pack[] = [
     related: [
       { kind: 'Industry', title: 'Real estate', href: '/industries/real-estate' },
       { kind: 'Service', title: 'WhatsApp AI chatbot', href: '/services/automate/whatsapp-ai-chatbot' },
-      { kind: 'Case study', title: 'Northpeak Realty: replies in under 5 seconds', href: '/work/northpeak-realty' },
       { kind: 'Service', title: 'CRM automation', href: '/services/automate/crm-automation' },
+      { kind: 'Service', title: 'Email & WhatsApp marketing', href: '/services/grow/email-whatsapp-marketing' },
     ],
-    good: ['You get 200+ portal or ad leads a month', 'Leads wait hours for a first reply', 'You use a CRM or calendar we can connect to'],
-    notFit: ['Fewer than 50 leads a month → a shared inbox and alerts are enough', 'You sell only through referrals → start with your website instead'],
-    ctaTitle: 'Answer first. Book more viewings.',
+    good: ['Portal and ad leads reach you every day', 'Leads wait hours for a first reply', 'You use a CRM or calendar we can connect to'],
+    notFit: ['Only a handful of leads a month → a shared inbox and alerts are enough', 'You sell only through referrals → start with your website instead'],
+    ctaTitle: 'Answer first. Book the viewing.',
     image: img('/images/industries/real-estate-hero.jpg', 'Modern apartment building with glass balconies against a blue sky', 1200, 1800),
+    faq: [
+      [
+        'Which portals can it read leads from?',
+        'Property Finder, Bayut, Rightmove and 99acres, plus Meta and Google lead forms and your website. If a portal only sends leads by email, we read those emails and pass the lead on in the same way.',
+      ],
+      [
+        'Can agents take over a chat?',
+        'Yes. An agent can step in at any point, and the bot hands over on its own when a buyer asks for a person or a question needs one. The agent sees the whole conversation first.',
+      ],
+      [
+        'How does it know which agent gets the lead?',
+        'You set the routing rules with us in week one — by project, area, language or a simple rota. The viewing then goes into that agent’s calendar.',
+      ],
+      [
+        'What does it cost?',
+        'A one-time set-up fee for the fixed scope plus a monthly fee for hosting, WhatsApp messages and support. We give you the exact figure in writing after a 15-minute call.',
+      ],
+    ],
   },
   {
     slug: 'order-tracking-assistant',
@@ -352,13 +363,13 @@ const packs: Pack[] = [
       'It is a ready-made AI assistant that answers order, delivery and return questions on WhatsApp and your website, using live data from your store and couriers, and hands exceptions to your support team. Most stores go live in about 4 weeks.',
     liveIn: '4 weeks',
     worksWith: 'Your store and couriers',
-    result: '2× repeat orders',
-    problemTitle: 'Half your tickets ask the same question.',
-    problemIntro: 'Buyers want to know where their parcel is. Your team copies tracking numbers all day.',
+    firstStep: 'Pilot on a share of your orders',
+    problemTitle: 'The same question, all day long.',
+    problemIntro: 'Buyers want to know where their parcel is. Your team copies tracking numbers from one screen to another.',
     points: [
-      ['~50%', 'of support tickets are order-status questions', 'Every one takes an agent a few minutes.'],
-      ['Hours', 'wait for a reply at night and at weekends', 'Unanswered buyers open disputes.'],
-      ['1 in 10', 'orders returned without a clear process', 'Returns cost more than they should.'],
+      ['Manual', 'look-ups for every “Where is my order?”', 'Each one takes an agent away from harder cases.'],
+      ['After hours', 'nobody is there to reply', 'Buyers who wait until morning are more likely to complain or cancel.'],
+      ['By email', 'is how many returns still start', 'Each return becomes a long thread with missing details.'],
     ],
     flowTitle: 'Two sides of one order.',
     customerLabel: 'Buyer sees',
@@ -381,19 +392,6 @@ const packs: Pack[] = [
       ['Pilot', 'Live for a share of orders.', 'support-team feedback', 'pilot results'],
       ['Launch', 'Live on every order, team trained.', 'a go-live date', 'the go-live date'],
     ],
-    caseResult: {
-      eyebrow: 'At a real D2C brand',
-      metrics: [
-        { value: '2×', label: 'orders from returning buyers' },
-        { value: '3.2×', label: 'return on ad spend' },
-        { value: '4 wks', label: 'to go live' },
-      ],
-      note: 'Lumora Skincare · UAE · one quarter after launch, source: store analytics.',
-      quote: '“Our team stopped copying tracking numbers. Buyers get answers before they get annoyed.”',
-      author: 'Operations lead, Lumora Skincare',
-      initials: 'LS',
-      link: { label: 'Read the Lumora story', href: '/work/lumora-skincare' },
-    },
     dataTitle: 'Built for buyer data and marketing rules.',
     dataPoints: [
       ['Opt-in first', 'Marketing messages only after the buyer agrees.'],
@@ -404,13 +402,31 @@ const packs: Pack[] = [
     related: [
       { kind: 'Industry', title: 'E-commerce & D2C', href: '/industries/e-commerce-d2c' },
       { kind: 'Service', title: 'WhatsApp AI chatbot', href: '/services/automate/whatsapp-ai-chatbot' },
-      { kind: 'Case study', title: 'Lumora Skincare: search and ads rebuilt', href: '/work/lumora-skincare' },
+      { kind: 'Service', title: 'API & systems integration', href: '/services/scale/api-systems-integration' },
       { kind: 'Service', title: 'E-commerce development', href: '/services/build/ecommerce-development' },
     ],
-    good: ['You ship 1,000+ orders a month', 'Order-status questions fill your inbox', 'You use a store platform we can connect to'],
-    notFit: ['Fewer than 200 orders a month → a tracking page and email updates are enough', 'You sell only on marketplaces → their own messaging rules apply'],
-    ctaTitle: 'Fewer tickets. More repeat orders.',
+    good: ['Order-status questions fill your inbox', 'Buyers message you at night and at weekends', 'You use a store platform we can connect to'],
+    notFit: ['Low order volume → a tracking page and email updates are enough', 'You sell only on marketplaces → their own messaging rules apply'],
+    ctaTitle: 'Let the assistant answer “Where is my order?”',
     image: img('/images/industries/ecommerce.jpg', 'Packed cardboard boxes and tags for online orders', 1800, 1195),
+    faq: [
+      [
+        'Which couriers does it support?',
+        'Any courier or aggregator with a tracking API, such as Shiprocket, Aramex and Royal Mail. We confirm your full courier list on the first call before we agree the scope.',
+      ],
+      [
+        'Can it start a return?',
+        'Yes. The buyer picks the item and reason and adds photos in chat, and the return is logged in your store or helpdesk. Your team still approves refunds.',
+      ],
+      [
+        'What happens when it can’t answer?',
+        'It hands the chat to your support team in your helpdesk, with the order and conversation attached, so the buyer does not have to repeat themselves.',
+      ],
+      [
+        'Will it send marketing messages?',
+        'Only if you want it to and only to buyers who have opted in. Order updates and marketing are kept separate.',
+      ],
+    ],
   },
   {
     slug: 'b2b-export-lead-engine',
@@ -418,26 +434,26 @@ const packs: Pack[] = [
     industry: 'manufacturing-export',
     industryLabel: 'Manufacturing & export',
     engineTag: 'Grow — Marketing',
-    title: 'New export buyers every month — not just at trade fairs.',
+    title: 'Find export buyers between trade fairs, not only at them.',
     intro: 'A ready-made lead engine for exporters: it finds buyers in your target markets, warms them up in their language and books calls with your sales team.',
     question: 'What is a B2B export lead engine?',
     answer:
-      'It is a ready-made system that finds and qualifies importers and distributors in your target markets, runs outreach and follow-ups, answers first questions from your catalogue and books calls with your sales team. Most exporters see first meetings within 6 weeks.',
+      'It is a ready-made system that finds and qualifies importers and distributors in your target markets, runs outreach and follow-ups, answers first questions from your catalogue and books calls with your sales team. Most exporters go live in about 6 weeks on a fixed scope.',
     liveIn: '6 weeks',
     worksWith: 'Your CRM and email',
-    result: '$1.2M new pipeline',
+    firstStep: 'Pilot in one target market',
     problemTitle: 'Your next buyer is out there. They have never heard of you.',
-    problemIntro: 'Most exporters rely on trade fairs and agents. Between fairs, the pipeline goes quiet.',
+    problemIntro: 'Many exporters rely on trade fairs and agents. Between fairs, the pipeline goes quiet.',
     points: [
-      ['2–3', 'trade fairs a year carry most new business', 'The rest of the year the pipeline is thin.'],
-      ['Days', 'to answer a first RFQ', 'Buyers ask several suppliers at once.'],
-      ['Most', 'leads never followed up a second time', 'Interest fades before anyone calls back.'],
+      ['Fairs', 'bring in much of the new business', 'The rest of the year the pipeline is thin.'],
+      ['Days', 'to answer a first RFQ', 'Buyers often ask several suppliers at once.'],
+      ['Once', 'is as often as many leads are followed up', 'Interest fades before anyone calls back.'],
     ],
     flowTitle: 'Two sides of one deal.',
     customerLabel: 'Buyer sees',
     businessLabel: 'Sales team gets',
     steps: ['Find', 'Reach', 'Answer', 'Meet', 'Quote'],
-    customer: ['A relevant message in their language', 'Product sheets and certifications', 'First questions answered from your catalogue', 'A call slot that suits their time zone', 'A quote in hours, not days'],
+    customer: ['A relevant message in their language', 'Product sheets and certifications', 'First questions answered from your catalogue', 'A call slot that suits their time zone', 'A clear quote from your sales team'],
     business: ['Target accounts by market and segment', 'Replies sorted by interest', 'Qualified leads in your CRM', 'Meetings booked in your calendar', 'Pipeline value by market in one dashboard'],
     demoTitle: 'Send an RFQ to our demo exporter.',
     included: ['Target market and buyer research', 'Outreach in up to 3 languages', 'RFQ answers from your catalogue', 'CRM set-up and lead scoring', 'Meeting booking', 'Pipeline dashboard', 'Monthly review for 3 months'],
@@ -454,19 +470,6 @@ const packs: Pack[] = [
       ['Pilot', 'Outreach live in one market.', 'sales-team feedback', 'pilot results'],
       ['Launch', 'All target markets live, dashboard handed over.', 'a go-live date', 'the go-live date'],
     ],
-    caseResult: {
-      eyebrow: 'At a real exporter',
-      metrics: [
-        { value: '$1.2M', label: 'new export pipeline' },
-        { value: '−41%', label: 'cost per qualified lead' },
-        { value: '6 mo', label: 'to build the pipeline' },
-      ],
-      note: 'Exporter under NDA · India · first 6 months, source: CRM pipeline report.',
-      quote: '“For the first time, new buyers find us between trade fairs.”',
-      author: 'Export director (name withheld under NDA)',
-      initials: 'EX',
-      link: { label: 'See all case studies', href: '/work' },
-    },
     dataTitle: 'Built for B2B outreach rules.',
     dataPoints: [
       ['Legitimate interest checked', 'Outreach only to business contacts with a clear reason.'],
@@ -480,10 +483,28 @@ const packs: Pack[] = [
       { kind: 'Service', title: 'CRM automation', href: '/services/automate/crm-automation' },
       { kind: 'Service', title: 'ERP & CRM solutions', href: '/services/build/erp-crm-solutions' },
     ],
-    good: ['You export or want to export to 2+ markets', 'Your pipeline depends on trade fairs', 'Your sales team can take 5+ new calls a week'],
+    good: ['You export, or want to export, to more than one market', 'Your pipeline depends on trade fairs', 'Your sales team has time for new calls every week'],
     notFit: ['You have no capacity for new orders → fix production first', 'You sell only through one distributor → a partner portal fits better'],
     ctaTitle: 'Fill the pipeline between trade fairs.',
     image: img('/images/industries/manufacturing.jpg', 'Industrial plant with tanks, pipes and steel walkways'),
+    faq: [
+      [
+        'Will it send cold messages?',
+        'Only within each channel’s rules. Email goes to business contacts where there is a clear legitimate interest, with an easy opt-out; WhatsApp is used only after a buyer has opted in or written to you first.',
+      ],
+      [
+        'Where do the buyer contacts come from?',
+        'We research importers and distributors in your target markets from public sources such as company websites, trade directories and LinkedIn. We do not buy lead lists.',
+      ],
+      [
+        'Who writes the messages?',
+        'We draft them with you in week two, in up to 3 languages, and you approve every buyer-facing message before anything goes out.',
+      ],
+      [
+        'Does it replace our sales team?',
+        'No. It finds buyers, answers first questions and books calls; your sales team runs the meetings, quotes and negotiations.',
+      ],
+    ],
   },
   {
     slug: 'claims-automation-agent',
@@ -491,20 +512,20 @@ const packs: Pack[] = [
     industry: 'financial-services',
     industryLabel: 'Financial services',
     engineTag: 'Automate — AI',
-    title: 'Claims read, checked and routed — in hours, not weeks.',
+    title: 'Claims collected, checked and routed — without the chasing.',
     intro: 'A ready-made AI agent for insurers, brokers and NBFCs: it collects claim documents on chat, checks them against your rules and routes each claim to the right handler.',
     question: 'What is a claims automation agent?',
     answer:
       'It is a ready-made AI agent that collects claim details and documents on WhatsApp or the web, checks them against your rules, flags gaps and routes each claim to the right handler with a full audit trail. Most teams go live in about 8 weeks.',
     liveIn: '8 weeks',
     worksWith: 'Your core system and document store',
-    result: '9 → 2 days to onboard',
+    firstStep: 'Pilot on one claim type',
     problemTitle: 'Every claim waits on a missing document.',
-    problemIntro: 'Claims move by email and phone. Handlers spend their day chasing paperwork instead of deciding.',
+    problemIntro: 'Claims often move by email and phone. Handlers spend their day chasing paperwork instead of deciding.',
     points: [
-      ['Weeks', 'for a simple claim to close', 'Customers call to ask where it is.'],
-      ['Most', 'claims arrive with a document missing', 'Every gap adds days.'],
-      ['Hours', 'a day re-keying data by hand', 'Errors creep in with every copy.'],
+      ['Weeks', 'for a claim that waits on paperwork', 'Customers call to ask where it is.'],
+      ['Missing', 'documents hold claims up', 'Every gap means another email and another wait.'],
+      ['Manual', 're-keying from forms and emails', 'Errors creep in with every copy.'],
     ],
     flowTitle: 'Two sides of one claim.',
     customerLabel: 'Customer sees',
@@ -527,19 +548,6 @@ const packs: Pack[] = [
       ['Pilot', 'Live for one claim type.', 'handler feedback', 'pilot results'],
       ['Launch', 'All agreed claim types live, team trained.', 'a go-live date', 'the go-live date'],
     ],
-    caseResult: {
-      eyebrow: 'At a real financial firm',
-      metrics: [
-        { value: '9 → 2', label: 'days to onboard a client' },
-        { value: '0', label: 'manual re-keying' },
-        { value: '8 wks', label: 'to go live' },
-      ],
-      note: 'Meridian Capital · UK · first 90 days after launch, source: onboarding system.',
-      quote: '“They told us what not to build. That alone saved us a quarter.”',
-      author: 'James O. — COO, Meridian Capital',
-      initials: 'JO',
-      link: { label: 'Read the Meridian story', href: '/work/meridian-capital' },
-    },
     dataTitle: 'Built for regulated data from day one.',
     dataPoints: [
       ['Full audit trail', 'Every step logged with who, what and when.'],
@@ -550,13 +558,31 @@ const packs: Pack[] = [
     related: [
       { kind: 'Industry', title: 'Financial services', href: '/industries/financial-services' },
       { kind: 'Service', title: 'Workflow automation', href: '/services/automate/workflow-automation' },
-      { kind: 'Case study', title: 'Meridian Capital: onboarding in 2 days', href: '/work/meridian-capital' },
+      { kind: 'Service', title: 'AI agent development', href: '/services/automate/ai-agent-development' },
       { kind: 'Service', title: 'Security & compliance', href: '/services/scale/security-compliance' },
     ],
-    good: ['You handle 500+ claims or requests a month', 'Claims stall on missing documents', 'Your core system has an API or export'],
-    notFit: ['Fewer than 100 claims a month → a better form and checklist are enough', 'You need automated claim decisions → we keep humans deciding'],
-    ctaTitle: 'Faster claims. Fewer chasers.',
+    good: ['You handle a steady flow of claims or requests every week', 'Claims stall on missing documents', 'Your core system has an API or export'],
+    notFit: ['Only a few claims a month → a better form and checklist are enough', 'You need automated claim decisions → we keep humans deciding'],
+    ctaTitle: 'Complete claims. Fewer chasers.',
     image: img('/images/cases/meridian-capital.jpg', 'Laptop and printed charts on an office desk', 1800, 1202),
+    faq: [
+      [
+        'Does it decide claims?',
+        'No. It collects, checks and routes; a person at your firm decides every claim. The agent only tells the customer the decision your handler has made.',
+      ],
+      [
+        'Which documents can it read?',
+        'Photos, PDFs and scans such as invoices, ID, policy schedules and reports. Anything it cannot read clearly is flagged for a handler rather than guessed.',
+      ],
+      [
+        'Can it connect to our core system?',
+        'Yes, if the core system has an API or a regular export. If not, we agree a workaround, such as a shared folder or queue, on the first call.',
+      ],
+      [
+        'Where is the data kept?',
+        'Hosted in your market, encrypted and with role-based access. Every step is logged in the audit trail, and retention follows your policy.',
+      ],
+    ],
   },
 ]
 
@@ -583,7 +609,7 @@ function draft(p: Pack): Solution {
       facts: [
         { label: 'Live in', value: `${p.liveIn} · fixed scope` },
         { label: 'Works with', value: p.worksWith },
-        { label: 'Result', value: p.result },
+        { label: 'First step', value: p.firstStep },
       ],
     },
     problem: { title: p.problemTitle, intro: p.problemIntro, points: p.points.map(([value, title, text]) => ({ value, title, text })) },
@@ -607,22 +633,10 @@ function draft(p: Pack): Solution {
       title: `Live in ${p.liveIn}`,
       weeks: p.weeks.map(([title, text, fromYou, signOff]) => ({ title, text, fromYou, signOff })),
     },
-    result: p.caseResult,
     data: { eyebrow: 'Data & consent', title: p.dataTitle, points: p.dataPoints.map(([title, text]) => ({ title, text })) },
     related: p.related,
     fit: { good: p.good, notFit: p.notFit },
-    faq: {
-      title: 'Teams usually ask.',
-      items: [
-        { q: 'Do customers need to download anything?', a: 'No. It runs on WhatsApp and your website, which they already use.' },
-        { q: 'What happens with questions it cannot answer?', a: 'It hands the conversation to a named person on your team, with the history attached, instead of guessing.' },
-        { q: 'Does it work with our current tools?', a: `Usually, yes. We connect to ${p.worksWith.toLowerCase()} rather than replacing them.` },
-        {
-          q: 'What does it cost?',
-          a: 'A one-time set-up fee for the fixed scope plus a monthly fee for hosting, messages and support. We give you the exact figure after a 15-minute call, in writing.',
-        },
-      ],
-    },
+    faq: { title: 'Teams usually ask.', items: p.faq.map(([q, a]) => ({ q, a })) },
     cta: { title: p.ctaTitle, intro: 'Try the demo yourself, then book 15 minutes — we will tell you what it would take for your business.' },
   }
 }

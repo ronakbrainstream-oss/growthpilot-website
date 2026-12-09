@@ -6,8 +6,31 @@ import { revealDelay } from '@/components/motion/reveal'
 import { SectionHead } from '@/components/section/SectionHead'
 import { caseResults, type ServiceDetail } from '@/content/service-details'
 
-/** Figma: "<section> Results (related case studies)" (26:4292) — 3 dark case cards + mid-page CTA banner. */
-export function CaseResults({ results }: { results: ServiceDetail['results'] }) {
+/**
+ * Figma: "<section> Results (related case studies)" (26:4292) — 3 dark case cards + mid-page CTA banner.
+ * showCases=false (services without real cases yet): only the CTA banner, no section head and no case cards.
+ */
+export function CaseResults({ results, showCases = true }: { results: ServiceDetail['results']; showCases?: boolean }) {
+  const banner = (
+    <div
+      data-reveal
+      className="on-dark flex flex-col gap-24 rounded-md bg-ink px-24 py-32 text-white lg:flex-row lg:items-center lg:justify-between lg:gap-32 lg:px-40 lg:py-36"
+    >
+      <div className="flex flex-col gap-8">
+        <h3 className="type-h3">{results.cta.title}</h3>
+        <p className="type-body text-paper-muted">{results.cta.text}</p>
+      </div>
+      <Button href={results.cta.href} variant="lime" className="self-start lg:self-auto">
+        {results.cta.label}
+      </Button>
+    </div>
+  )
+  if (!showCases)
+    return (
+      <section aria-label={results.cta.title} className="bg-white text-ink">
+        <div className="container-site py-64 lg:py-80">{banner}</div>
+      </section>
+    )
   return (
     <section aria-labelledby="results-title" className="bg-white text-ink">
       <div className="container-site flex flex-col gap-48 py-96 lg:py-[112px]">
@@ -55,18 +78,7 @@ export function CaseResults({ results }: { results: ServiceDetail['results'] }) 
           ))}
         </ul>
 
-        <div
-          data-reveal
-          className="on-dark flex flex-col gap-24 rounded-md bg-ink px-24 py-32 text-white lg:flex-row lg:items-center lg:justify-between lg:gap-32 lg:px-40 lg:py-36"
-        >
-          <div className="flex flex-col gap-8">
-            <h3 className="type-h3">{results.cta.title}</h3>
-            <p className="type-body text-paper-muted">{results.cta.text}</p>
-          </div>
-          <Button href={results.cta.href} variant="lime" className="self-start lg:self-auto">
-            {results.cta.label}
-          </Button>
-        </div>
+        {banner}
       </div>
     </section>
   )
