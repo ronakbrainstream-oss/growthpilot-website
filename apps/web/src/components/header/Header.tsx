@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, MessageCircle } from 'lucide-react'
 
 import { Button } from '@/components/button/Button'
+import { EnquiryButton } from '@/components/enquiry/EnquiryPopup'
 import { Logo } from '@/components/logo/Logo'
 import { getNavigation } from '@/lib/cms'
 import { getCatalogue } from '@/lib/services'
@@ -28,7 +29,8 @@ type HeaderProps = {
 /**
  * Site header — 97px desktop (20px vertical padding), 48px side padding, bottom border 12% white (dark) / 12% ink (light).
  * Services, Industries, Resources and Company open mega menus (MegaMenu + one panel each); Work is a plain link.
- * 1024–1279px: the CTA uses its short label and the Contact link is hidden (it is in the footer), so the row fits.
+ * "Let's talk" opens the enquiry popup (Contact stays in the Company menu, the footer and the mobile menu).
+ * 1024–1279px: the CTA uses its short label and "Let's talk" is hidden (it is in the mobile menu), so the row fits.
  */
 export async function Header({ theme = 'dark' }: HeaderProps) {
   const [{ primary, contact, cta }, catalogue] = await Promise.all([getNavigation(), getCatalogue()])
@@ -79,13 +81,19 @@ export async function Header({ theme = 'dark' }: HeaderProps) {
         </nav>
 
         <div className="flex items-center gap-16">
-          <Link
-            href={contact.href}
-            className={`type-ui hidden rounded-sm px-12 py-8 transition-colors duration-[var(--duration-fast)] xl:inline-flex
-              ${dark ? 'hover:bg-white/8' : 'hover:bg-ink/6'}`}
+          <EnquiryButton
+            className={`group type-ui hidden h-56 items-center gap-8 rounded-pill px-20 whitespace-nowrap ring-1 ring-inset
+              transition-[box-shadow,background-color,transform] duration-[var(--duration-fast)] ease-standard active:scale-[0.97] xl:inline-flex
+              ${dark ? 'ring-white/25 hover:bg-white/8 hover:ring-white/60' : 'ring-ink/20 hover:bg-ink/6 hover:ring-ink/60'}`}
           >
-            {contact.label}
-          </Link>
+            <MessageCircle
+              aria-hidden="true"
+              size={18}
+              strokeWidth={2}
+              className={`transition-transform group-hover:-rotate-12 ${dark ? 'text-lime' : 'text-ink'}`}
+            />
+            Let’s talk
+          </EnquiryButton>
           <div className="hidden lg:block">
             <Button href={cta.href} variant="lime">
               <span className="xl:hidden">{cta.shortLabel}</span>

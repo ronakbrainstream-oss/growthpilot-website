@@ -28,7 +28,8 @@ const rowIcons: Record<(typeof whyGrowthpilot.rows)[number]['icon'], LucideIcon>
  * growthpilot (ink card, 16px taller top and bottom, with CTA). One ARIA table on a CSS grid, so rows stay aligned;
  * the two cards are background layers spanning every row.
  */
-export function WhyCompare() {
+/** showRating=false hides the rating line (pages without real proof). */
+export function WhyCompare({ showRating = true }: { showRating?: boolean } = {}) {
   const w = whyGrowthpilot
   const foot = { gridRow: 8 }
   const cell = 'relative flex items-center gap-[14px] border-t px-[28px]'
@@ -110,10 +111,12 @@ export function WhyCompare() {
 
             <div role="row" className="contents">
               <span role="cell" className={`${cell} col-start-1 border-ink`} style={foot}>
-                <span className="flex flex-col gap-[2px]">
-                  <span className="type-ui">{w.rating.score}</span>
-                  <span className="type-body-s text-muted">{w.rating.detail}</span>
-                </span>
+                {showRating && (
+                  <span className="flex flex-col gap-[2px]">
+                    <span className="type-ui">{w.rating.score}</span>
+                    <span className="type-body-s text-muted">{w.rating.detail}</span>
+                  </span>
+                )}
               </span>
               <span role="cell" className={`${cell} col-start-2 border-ink`} style={foot} />
               <span role="cell" className={`${cell} on-dark col-start-3 border-white`} style={foot}>

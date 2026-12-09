@@ -152,7 +152,6 @@ export const careers = {
     'Hybrid work across India, UAE and UK',
   ],
   image: { src: '/images/about/careers.jpg', alt: 'Colleagues around a meeting table with laptops while one presents at a whiteboard', width: 1800, height: 1200 } satisfies Img,
-  // LAUNCH CHECK: no careers page yet — roles go through the contact form.
   roles: { label: 'See open roles', href: '/careers' },
   life: { label: 'Life at growthpilot', href: 'https://www.linkedin.com/' },
 }

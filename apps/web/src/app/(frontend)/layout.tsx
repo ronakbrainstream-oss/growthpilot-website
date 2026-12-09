@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import React from 'react'
 
+import { CookieConsent } from '@/components/cookies/CookieConsent'
+import { EnquiryPopup } from '@/components/enquiry/EnquiryPopup'
 import { Footer } from '@/components/footer/Footer'
 import { Header } from '@/components/header/Header'
 import { RevealObserver } from '@/components/motion/RevealObserver'
@@ -45,6 +47,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <SmoothScroll />
         <RevealObserver />
+        <CookieConsent />
+        <EnquiryPopup />
         {/* Site-wide entity graph: every page's schema points at these two nodes by @id. */}
         <JsonLd
           data={{

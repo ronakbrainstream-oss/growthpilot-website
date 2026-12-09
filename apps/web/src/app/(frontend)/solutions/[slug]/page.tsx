@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = solutionBySlug((await params).slug)
   if (!s) return {}
   return pageMetadata({
-    title: pageKeywords[solutionHref(s.slug)]?.title ?? `${s.name} — ${s.plan.title.replace('Live', 'live')}`,
+    title:
+      pageKeywords[solutionHref(s.slug)]?.title ??
+      `${s.name} — ${s.plan.title.replace('Live', 'live')}`,
     cardTitle: `${s.name} — ${s.plan.title.replace('Live', 'live')}, fixed scope`,
     kicker: 'Solution',
     description: pageKeywords[solutionHref(s.slug)]?.description ?? s.hero.intro,
@@ -57,27 +59,49 @@ export default async function SolutionPage({ params }: Props) {
       <DemoBand data={s.demo} />
       <Scope data={s.scope} />
       <WorksWithPlan tools={s.worksWith} plan={s.plan} />
-      <CaseBand id="result-title" eyebrow={r.eyebrow} metrics={r.metrics} note={r.note} noteTone="muted" tone="paper">
-        <figure className="flex flex-col gap-20 rounded-md bg-white p-32">
-          <div className="flex gap-24">
-            <span aria-hidden="true" className="type-h2 flex size-[140px] shrink-0 items-center justify-center rounded-sm bg-ink text-lime">
-              {r.initials}
-            </span>
-            <blockquote className="type-title">{r.quote}</blockquote>
-          </div>
-          <figcaption className="flex flex-wrap items-center justify-between gap-16">
-            <span className="type-body-s text-muted">{r.author}</span>
-            <Link href={r.link.href} className="type-ui underline underline-offset-4 hover:text-ember-text">
-              {r.link.label}
-            </Link>
-          </figcaption>
-        </figure>
-      </CaseBand>
+      {/* Only with a real, approved case result. */}
+      {r && (
+        <CaseBand
+          id="result-title"
+          eyebrow={r.eyebrow}
+          metrics={r.metrics}
+          note={r.note}
+          noteTone="muted"
+          tone="paper"
+        >
+          <figure className="flex flex-col gap-20 rounded-md bg-white p-32">
+            <div className="flex gap-24">
+              <span
+                aria-hidden="true"
+                className="type-h2 flex size-[140px] shrink-0 items-center justify-center rounded-sm bg-ink text-lime"
+              >
+                {r.initials}
+              </span>
+              <blockquote className="type-title">{r.quote}</blockquote>
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-16">
+              <span className="type-body-s text-muted">{r.author}</span>
+              <Link
+                href={r.link.href}
+                className="type-ui underline underline-offset-4 hover:text-ember-text"
+              >
+                {r.link.label}
+              </Link>
+            </figcaption>
+          </figure>
+        </CaseBand>
+      )}
       <DataConsent data={s.data} />
       <RelatedLinks links={s.related} />
       <FitCheck fit={s.fit} />
       <FaqSection title={s.faq.title} items={s.faq.items} eyebrow="FAQ" />
-      <CtaBand id="cta-title" title={s.cta.title} intro={s.cta.intro} primary={demoCta} secondary={callCta} />
+      <CtaBand
+        id="cta-title"
+        title={s.cta.title}
+        intro={s.cta.intro}
+        primary={demoCta}
+        secondary={callCta}
+      />
       {/* BreadcrumbList from the hero; FAQPage from <FaqSection>. No price in Offer (brand rule: no public prices). */}
       <JsonLd
         data={{
@@ -89,7 +113,11 @@ export default async function SolutionPage({ params }: Props) {
           provider: orgRef,
           areaServed: ['IN', 'AE', 'GB'],
           audience: { '@type': 'BusinessAudience', audienceType: industryBySlug(s.industry)?.name },
-          isRelatedTo: { '@type': 'Service', name: industryBySlug(s.industry)?.name, url: absoluteUrl(industryHref(s.industry)) },
+          isRelatedTo: {
+            '@type': 'Service',
+            name: industryBySlug(s.industry)?.name,
+            url: absoluteUrl(industryHref(s.industry)),
+          },
         }}
       />
     </>

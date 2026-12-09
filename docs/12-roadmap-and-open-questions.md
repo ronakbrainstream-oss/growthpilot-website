@@ -18,7 +18,7 @@
 | STG | Staging setup: **Neon Postgres** (decided 1 Dec 2026; free tier, Mumbai or London region) — swap `db-sqlite` → `db-postgres`, set `DATABASE_URL`, run `npm run seed`. Company creates the Neon account and shares the connection string privately (never in chat/git). Local dev stays on SQLite. | When staging starts |
 | DEV3 | Integrations, SEO (JSON-LD, sitemaps, llms.txt), performance pass | On hold |
 | DEV4 | Content entry (real data), QA, launch | On hold |
-| Later | Country topic articles, video testimonials, author pages, Guides/Careers/Partners/FAQ/Privacy/Terms/404, country sub-sites | Backlog |
+| Later | Country topic articles, video testimonials, author pages, Guides/Partners/FAQ, country sub-sites | Backlog |
 
 ## Open questions (business)
 1. Final **brand name, domain and logo** (growthpilot.ai is a placeholder).
@@ -32,6 +32,8 @@
 9. CRM choice confirmed (HubSpot vs Zoho) and WhatsApp BSP.
 10. Who owns content updates after launch (CMS editors)?
 11. **Email provider** for lead alerts and password resets: Resend, SMTP or a HubSpot workflow? Plus the alert recipients (`LEAD_NOTIFY_TO`).
-12. **Pages without a design:** Careers, Privacy, Terms, Cookies (linked from the footer, 404 today).
+12. ~~**Pages without a design:** Careers, Privacy, Terms, Cookies~~ — **built 8 Dec 2026** without a Figma design (site patterns). Legal copy is a draft for legal review (question 6); careers roles are DUMMY.
+13. **Enquiry popup** (8 Dec 2026): opens from the header "Let's talk" button, `#enquiry` links, or by itself once per visit (30 s / exit intent, after the cookie choice, 7-day snooze). Confirm the timing and the "6 wks to first result" stat.
+14. **Analytics / marketing tags**: the cookie consent popup is live; any tag added later must check `hasConsent()` (`apps/web/src/lib/consent.ts`) and get a row in the Cookie Policy table.
 
 Everything marked dummy is listed in [generated/dummy-data-register.md](generated/dummy-data-register.md).

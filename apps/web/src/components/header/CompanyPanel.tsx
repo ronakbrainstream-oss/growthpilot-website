@@ -30,7 +30,7 @@ export function CompanyPanel() {
         <p className="type-label text-lime uppercase">{m.cta.eyebrow}</p>
         <p className="type-title">{m.cta.title}</p>
         <span className="grow" />
-        <Button href={m.cta.button.href} variant="lime">
+        <Button href={m.cta.button.href} variant="lime" className="self-start">
           {m.cta.button.label}
         </Button>
       </div>

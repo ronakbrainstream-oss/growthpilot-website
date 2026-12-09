@@ -30,6 +30,7 @@ export const budgetOptions = [
 export type LeadInput = {
   name: string
   email: string
+  phone?: string
   service?: string
   timeline?: string
   budget?: string
@@ -41,11 +42,13 @@ export type LeadInput = {
  * Which form sent the lead. The Contact page form (Figma 61:4448) asks for the service and makes the message
  * optional; the Home consultation form keeps the message required.
  */
-export type LeadForm = 'consultation' | 'contact'
+export type LeadForm = 'consultation' | 'contact' | 'popup'
 
 export type LeadErrors = Partial<Record<keyof LeadInput, string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+/** Optional phone: digits with spaces, dashes, brackets and a leading +; 7–15 digits (E.164 maximum). */
+const PHONE = /^\+?[\d\s()-]+$/
 const inList = (list: readonly { value: string }[], v?: string) => !v || list.some((o) => o.value === v)
 
 /** Plain-words errors shown under each field (Fast-fill rule 05). */
@@ -54,12 +57,16 @@ export function validateLead(input: LeadInput, form: LeadForm = 'consultation'):
   if (input.name.trim().length < 2) errors.name = 'Please enter your name.'
   else if (input.name.length > 120) errors.name = 'Please keep your name under 120 characters.'
   if (!EMAIL.test(input.email.trim())) errors.email = 'Please enter a valid email, like name@company.com.'
+  const phone = (input.phone ?? '').trim()
+  const digits = phone.replace(/\D/g, '').length
+  if (phone && (!PHONE.test(phone) || digits < 7 || digits > 15))
+    errors.phone = 'Please enter a valid phone number, like +91 98765 43210.'
   if (form === 'contact' && !input.service) errors.service = 'Please choose what you need.'
   else if (!inList(serviceOptions, input.service)) errors.service = 'Please choose a service from the list.'
   if (!inList(timelineOptions, input.timeline)) errors.timeline = 'Please choose a timeline from the list.'
   if (!inList(budgetOptions, input.budget)) errors.budget = 'Please choose a budget from the list.'
   const message = input.message.trim()
-  if (form === 'consultation' && message.length < 10)
+  if ((form === 'consultation' || form === 'popup') && message.length < 10)
     errors.message = 'Please tell us a little more (at least 10 characters).'
   else if (input.message.length > 5000) errors.message = 'Please keep it under 5,000 characters.'
   if ((input.company ?? '').length > 120) errors.company = 'Please keep the company name under 120 characters.'

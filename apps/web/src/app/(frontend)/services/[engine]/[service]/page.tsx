@@ -17,6 +17,7 @@ import { TechStack } from '@/components/service/TechStack'
 import { UseCases } from '@/components/service/UseCases'
 import { WhyCompare } from '@/components/service/WhyCompare'
 import { serviceHref, type EngineKey } from '@/content/service-catalogue'
+import { SERVICES_WITH_PROOF } from '@/content/service-details'
 import { getCatalogue, getServiceDetail } from '@/lib/services'
 import { absoluteUrl } from '@/lib/site'
 import { orgRef, pageMetadata } from '@/lib/seo'
@@ -64,17 +65,19 @@ export default async function ServiceDetailPage({ params }: Props) {
   const { engines, engine, service, detail } = found
   const url = absoluteUrl(serviceHref(engine.key, service.slug))
   const trending = Boolean(service.trending)
+  // Case cards, result chips, reviews and the rating line only where real proof exists.
+  const proof = SERVICES_WITH_PROOF.has(`${engine.key}/${service.slug}`)
 
   return (
     <>
       <ServiceHero engine={engine} service={service} detail={detail} trending={trending} />
       <TrustedBy />
       <Deliverables detail={detail} />
-      <UseCases useCases={detail.useCases} />
+      <UseCases useCases={detail.useCases} showResults={proof} />
       <Delivery process={detail.process} />
-      <CaseResults results={detail.results} />
-      <WhyCompare />
-      <ReviewCards title={detail.reviewsTitle} />
+      <CaseResults results={detail.results} showCases={proof} />
+      <WhyCompare showRating={proof} />
+      {proof && <ReviewCards title={detail.reviewsTitle} />}
       <TechStack stack={detail.stack} />
       <Engagements cost={detail.cost} />
       <FitCheck fit={detail.fit} />
