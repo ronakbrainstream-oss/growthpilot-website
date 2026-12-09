@@ -20,6 +20,7 @@ import {
 import { useEffect, useId, useMemo, useState } from 'react'
 
 import { Button } from '@/components/button/Button'
+import { EnquiryButton } from '@/components/enquiry/EnquiryPopup'
 import { engineIcons } from '@/components/services/engine-icons'
 import { companyMenu, industriesMenu, resourcesMenu, servicesMenu } from '@/content/navigation'
 import { engineHref, serviceHref, type Engine } from '@/content/service-catalogue'
@@ -216,9 +217,17 @@ export function MobileMenu({ dark = true, items, contact, cta: headerCta, catalo
               </Link>
             </li>
           </ul>
-          <Button href={headerCta.href} variant="lime" className="self-start">
-            {headerCta.label}
-          </Button>
+          <div className="flex flex-wrap items-center gap-12">
+            <Button href={headerCta.href} variant="lime">
+              {headerCta.label}
+            </Button>
+            <EnquiryButton
+              onClick={close}
+              className={`type-ui inline-flex h-56 items-center rounded-pill px-24 ring-1 ring-inset ${dark ? 'ring-white/25' : 'ring-ink/20'}`}
+            >
+              Let’s talk
+            </EnquiryButton>
+          </div>
         </nav>
       </div>
     </div>

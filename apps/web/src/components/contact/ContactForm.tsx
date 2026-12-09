@@ -89,6 +89,8 @@ export function ContactForm() {
 
   // Rule 05: validate a field when the visitor leaves it. Rule 04: fill the company from the email domain.
   const onBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    // Leaving a field by clicking Send: skip, or the new error line pushes the button away mid-click.
+    if ((e.relatedTarget as HTMLButtonElement | null)?.type === 'submit') return
     const field = e.target.name as keyof LeadErrors
     const value = e.target.value
     if (field === 'email') {

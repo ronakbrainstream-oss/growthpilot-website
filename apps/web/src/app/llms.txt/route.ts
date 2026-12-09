@@ -26,6 +26,7 @@ export async function GET() {
     link('About us', '/about', 'team, story, offices and how we work'),
     link('Contact', '/contact', `talk to a senior lead; email ${facts.email}`),
     link('Dedicated teams', '/dedicated-teams', 'vetted engineers who work only on your product'),
+    link('Careers', '/careers', 'open roles and how we hire'),
     '',
     '## Services',
     link('All services', '/services', '36 services in four engines'),
@@ -48,6 +49,11 @@ export async function GET() {
     '## Insights',
     link('All insights', '/insights'),
     ...articles.map((a) => link(a.title, articleHref(a.slug), a.excerpt)),
+    '',
+    '## Legal',
+    link('Privacy Policy', '/privacy'),
+    link('Terms of Use', '/terms'),
+    link('Cookie Policy', '/cookies'),
     '',
   ].join('\n')
   return new Response(body, {

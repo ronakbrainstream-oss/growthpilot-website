@@ -11,7 +11,7 @@ import { absoluteUrl } from '@/lib/site'
 
 /**
  * /sitemap.xml (linked from the footer). Every public, indexable page; the thank-you and call-booked confirmations
- * are noindex and left out. LAUNCH CHECK: add /careers, /privacy, /terms and /cookies once those pages exist.
+ * are noindex and left out.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, cases, engines] = await Promise.all([getArticles(), getCases(), getCatalogue()])
@@ -29,7 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/insights',
     ...articles.map((a) => articleHref(a.slug)),
     '/about',
+    '/careers',
     '/contact',
+    '/privacy',
+    '/terms',
+    '/cookies',
   ]
   const modified = new Map(articles.map((a) => [articleHref(a.slug), (a.updated ?? a.published).iso]))
   return paths.map((p) => ({ url: absoluteUrl(p), lastModified: modified.get(p) }))
