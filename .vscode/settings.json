@@ -32,6 +32,7 @@
     "**/node_modules": true,
     "design/tokens/figma-export.json": true
   },
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
   "git.branchProtection": ["main", "develop"],
   "git.allowForcePush": false,
   "python.terminal.useEnvFile": true
