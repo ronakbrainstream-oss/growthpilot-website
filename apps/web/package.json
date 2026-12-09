@@ -68,5 +68,11 @@
       "unrs-resolver"
     ]
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
 }
