@@ -1,11 +1,13 @@
 /**
  * Service detail copy — template from Figma "Service detail — Desktop 1440 (AI agent development)" (26:4053).
  * AI agent development mirrors Figma word for word (except the WhatsApp/case/guide links, which point at our real routes).
- * The other 35 services are DUMMY: built by `draftService()` from the same template, the service's row on its
- * engine hub (engine-hubs.ts) and a per-engine pack below. All of it needs business sign-off — logged in
+ * The other 35 services are drafts: `draftService()` fills the same template with each service's own copy
+ * (src/content/service-copy/*.ts — no invented numbers, client names or quotes), its row on the engine hub and a
+ * per-engine pack below for the shared parts (CTA, pills). Business sign-off still needed — logged in
  * docs/generated/dummy-data-register.md. Names, slugs and URLs come from service-catalogue.ts.
  */
 import { engineHubs } from './engine-hubs'
+import { serviceCopy } from './service-copy'
 import { engines, type Engine, type EngineKey } from './service-catalogue'
 
 export type FactIcon = 'clock' | 'blocks' | 'shield'
@@ -54,6 +56,13 @@ export type ChatProof = {
   messages: { from: 'customer' | 'agent'; text: string; meta: string }[]
   events: string[]
 }
+
+/**
+ * Services whose page may show proof: the case cards, the result chip on each industry card, client reviews and the
+ * rating line. Only pages with real, approved cases belong here. AI agent development keeps the Figma layout
+ * (its proof is still DUMMY — see the register); the drafted services show none until real cases exist.
+ */
+export const SERVICES_WITH_PROOF = new Set(['automate/ai-agent-development'])
 
 /** Same on every service page (Figma: "Updated 30 Nov 2026 · Reviewed by Arjun Mehta, Co-founder"). */
 export const serviceDetailMeta = { updated: { iso: '2026-11-30', label: '30 Nov 2026' }, reviewer: 'Arjun Mehta, Co-founder' }
@@ -624,6 +633,8 @@ function draftService(engine: Engine, name: string, slug: string): ServiceDetail
   const lower = inSentence(name)
   const siblings = engine.services.filter((s) => s.slug !== slug).slice(0, 3)
   const weeks = firstVersion.replace('wks', 'weeks').replace('wk', 'week')
+  const copy = serviceCopy[engine.key][slug]
+  if (copy) return fromCopy(engine, name, slug, copy, { pack, hub, weeks, youGet })
 
   return {
     category: pack.category,
@@ -692,6 +703,55 @@ function draftService(engine: Engine, name: string, slug: string): ServiceDetail
         })),
         pack.crossLink,
       ],
+      guides: [],
+    },
+  }
+}
+
+/** A drafted service with its own copy (service-copy/*.ts); shared parts come from the engine pack and hub. */
+function fromCopy(
+  engine: Engine,
+  name: string,
+  slug: string,
+  c: import('./service-copy').ServiceCopy,
+  ctx: { pack: EnginePack; hub: (typeof engineHubs)[EngineKey]; weeks: string; youGet: string },
+): ServiceDetail {
+  const lower = inSentence(name)
+  return {
+    category: ctx.pack.category,
+    title: c.title,
+    intro: c.intro,
+    heroImage: ctx.hub.heroImage,
+    // Fixed label: built from the service name it ran past the screen edge on phones (e.g. "search engine optimisation").
+    secondaryCta: { label: 'See how we deliver', href: '#delivery' },
+    stats: c.stats,
+    quickAnswer: {
+      question: `What is ${lower}?`,
+      answer: c.answer,
+      facts: [
+        { icon: 'clock', label: 'First version', value: ctx.weeks },
+        { icon: 'blocks', label: 'You get', value: ctx.youGet },
+        { icon: 'shield', label: 'Cost', value: 'Fixed quote after a free 15-min call' },
+      ],
+    },
+    deliverables: c.deliverables,
+    useCases: { ...c.useCases, linkNoun: ctx.pack.linkNoun },
+    process: { title: c.process.title, intro: c.process.intro, steps: c.process.steps },
+    results: {
+      title: 'Results clients already see.',
+      intro: 'Real projects, real numbers. Each case study shows the problem, what we built and what changed.',
+      cta: ctx.pack.cta,
+    },
+    reviewsTitle: 'What clients say.',
+    stack: { title: 'Proven tools. Your accounts.', intro: 'We pick the right tool for each job and connect it to the software you already use.', items: c.stack },
+    cost: c.cost,
+    fit: c.fit,
+    faq: { title: `${name}: questions we hear most.`, items: c.faq },
+    related: {
+      title: 'Get more from one team.',
+      intro: 'Most clients combine two or three services. One team plans, builds and runs them together.',
+      combo: { ...c.combo, pills: ctx.pack.comboPills },
+      services: c.related,
       guides: [],
     },
   }

@@ -52,11 +52,13 @@ export function ServiceHero({ engine, service, detail, trending }: Props) {
                 Chat with us<span className="sr-only"> on WhatsApp</span>
               </TextLink>
             </p>
-            <dl className="grid grid-cols-3 gap-24 border-t border-white pt-[28px] lg:gap-40">
+            {/* Phones: one column. Stat values can be words ("Your warehouse"), which overflow a third of 390px.
+                justify-end packs column-reverse items to the top, so values line up when labels wrap differently. */}
+            <dl className="grid grid-cols-1 gap-20 border-t border-white pt-[28px] sm:grid-cols-3 sm:gap-24 lg:gap-40">
               {detail.stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse gap-4">
+                <div key={s.label} className="flex flex-col-reverse justify-end gap-4">
                   <dt className="type-body-s text-paper-muted">{s.label}</dt>
-                  <dd className="type-h3 m-0">{s.value}</dd>
+                  <dd className="type-title lg:type-h3 m-0">{s.value}</dd>
                 </div>
               ))}
             </dl>

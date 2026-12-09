@@ -12,7 +12,7 @@ const stepIcons: Record<StepIcon, LucideIcon> = { search: Search, settings: Sett
  */
 export function Delivery({ process }: { process: ServiceDetail['process'] }) {
   return (
-    <section aria-labelledby="deliver-title" className="bg-paper text-ink">
+    <section id="delivery" aria-labelledby="deliver-title" className="scroll-mt-[100px] bg-paper text-ink">
       <div className="container-site flex flex-col gap-48 py-96 lg:py-[112px]">
         <SectionHead
           id="deliver-title"

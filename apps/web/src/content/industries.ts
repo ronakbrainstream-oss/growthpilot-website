@@ -448,7 +448,11 @@ const realEstate: IndustryDetail = {
   },
 }
 
-/** DUMMY pack for the nine template pages without Figma copy. */
+/**
+ * Draft pack for the nine template pages without Figma copy. Copy rules (8 Dec 2026 clean-up): no invented
+ * statistics, results, project counts, client names or quotes — only how the industry works and what we build.
+ * Case studies come back (hero link + proof band) once a real, approved case exists for the industry.
+ */
 type Pack = {
   title: string
   intro: string
@@ -462,7 +466,10 @@ type Pack = {
   integrations: [string, string[]][]
   compliance: [string, string, string][]
   services: [EngineKey, string][]
-  caseHref?: string
+  /** Short-answer fact "Start with": the smallest first step we offer (no numbers that are results). */
+  startWith: string
+  /** Five questions buyers in this industry really ask — specific to the industry, 1–3 sentence answers. */
+  faq: [string, string][]
 }
 
 const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
@@ -471,19 +478,19 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
     intro: 'WhatsApp booking, reminders, patient follow-ups and clinic websites built for clinics, diagnostics and dental groups in India, the UAE and the UK.',
     question: 'How can AI help a clinic get more bookings?',
     answer:
-      'An AI assistant books, reschedules and reminds patients on WhatsApp around the clock, reading live slots from your calendar or clinic software. One clinic group doubled online bookings and cut no-shows by 35% in its first 90 days.',
+      'An AI assistant books, reschedules and reminds patients on WhatsApp around the clock, reading live slots from your calendar or clinic software. Anything clinical goes straight to your staff.',
     liveIn: 'About 4 weeks',
     worksWith: 'WhatsApp · your calendar or clinic software',
     constraints: [
       ['Patients call when the front desk is busiest — or closed.', 'A WhatsApp assistant books 24/7 from the live diary and hands anything medical to staff.'],
-      ['One in five appointments ends as a no-show.', 'Reminders 24 h and 2 h before, with one-tap reschedule that frees the slot.'],
+      ['No-shows leave empty chairs that could have been filled.', 'Reminders 24 h and 2 h before, with one-tap reschedule that frees the slot.'],
       ['Health data has stricter rules than any other data.', 'Opt-in first, in-region hosting and logged consent for every message.'],
       ['Reports and follow-ups eat hours of staff time.', 'Reports and next-visit nudges go out on chat automatically.'],
     ],
     stages: [
       ['Enquire', 'Website & chat enquiries', 'Treatment pages that answer first', 'Enquiries tagged by treatment', 'live'],
       ['Book', 'WhatsApp booking assistant', 'Live slots from your diary', 'Books in English, Hindi or Arabic', 'live'],
-      ['Visit', 'Reminders & check-in', 'Reminders cut no-shows', 'Prep notes and map pin', 'live'],
+      ['Visit', 'Reminders & check-in', 'Reminders before every visit', 'Prep notes and map pin', 'live'],
       ['Follow up', 'Reports & follow-ups', 'Lab reports on chat', 'Next-visit suggestions', 'working'],
       ['Return', 'Reviews & recall', 'Review requests after visits', 'Recall for check-ups', 'would'],
     ],
@@ -505,20 +512,27 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UK', 'UK GDPR — special category data', 'Data processing agreement and access controls before go-live.'],
     ],
     services: [['automate', 'whatsapp-ai-chatbot'], ['automate', 'voice-ai-agents'], ['build', 'website-development'], ['grow', 'performance-marketing'], ['automate', 'workflow-automation']],
-    caseHref: '/work/helix-health',
+    startWith: 'A 2-week booking-flow audit',
+    faq: [
+      ['Can the assistant give medical advice?', 'No. It handles bookings, reminders and general questions such as timings and prep notes. Anything clinical is handed to your staff.'],
+      ['Will it work with our clinic software?', 'If your software has an API or a shared calendar, the assistant reads live slots from it. If not, we start with Google Calendar or Outlook and connect your software later.'],
+      ['Can patients book in Hindi or Arabic?', 'Yes. The assistant replies in English, Hindi or Arabic and switches when the patient does.'],
+      ['Where is patient data kept, and who owns it?', 'You own it. It is hosted in-region, encrypted and deleted after your retention period, under a data processing agreement signed before go-live.'],
+      ['Can reception take over a conversation?', 'Yes. Staff can step into any chat, and the assistant waits until they hand it back.'],
+    ],
   },
   'e-commerce-d2c': {
     title: 'More repeat orders from the buyers you already have.',
     intro: 'Stores, search and ads, order-tracking assistants and WhatsApp campaigns built for D2C brands and retail chains in India, the UAE and the UK.',
     question: 'How can AI help an e-commerce brand sell more?',
     answer:
-      'AI answers “where is my order?” on WhatsApp, recovers abandoned carts and keeps search and ads tuned to what buyers actually ask. One D2C brand doubled orders from returning buyers within a quarter.',
+      'AI answers “where is my order?” on WhatsApp, recovers abandoned carts and keeps search and ads tuned to what buyers actually ask. Marketing messages go only to buyers who have opted in.',
     liveIn: 'About 6 weeks',
     worksWith: 'Shopify · WhatsApp · your ad accounts',
     constraints: [
-      ['Half of support tickets ask where an order is.', 'An order-tracking assistant answers from live courier data in seconds.'],
+      ['“Where is my order?” fills the support inbox.', 'An order-tracking assistant answers from live courier data in seconds.'],
       ['Carts are abandoned at checkout every day.', 'Consent-based WhatsApp and email recovery with the exact items left behind.'],
-      ['Ad costs rise every quarter.', 'Search, ads and GEO built around what buyers actually ask.'],
+      ['Ad costs keep rising.', 'Search, ads and GEO built around what buyers actually ask.'],
       ['Stock and prices change daily across channels.', 'One product feed that updates the store, ads and the assistant together.'],
     ],
     stages: [
@@ -546,14 +560,21 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'Consumer protection law', 'Clear prices in AED with VAT and refund terms at checkout.'],
     ],
     services: [['build', 'ecommerce-development'], ['grow', 'performance-marketing'], ['grow', 'geo-ai-search'], ['grow', 'email-whatsapp-marketing'], ['automate', 'whatsapp-ai-chatbot']],
-    caseHref: '/work/lumora-skincare',
+    startWith: 'Order tracking on WhatsApp first',
+    faq: [
+      ['Does it work with our Shopify store?', 'Yes. We connect through the Shopify API, and the same way for WooCommerce or Magento, so the assistant sees live orders, stock and prices.'],
+      ['Can it read our courier’s tracking?', 'It reads status from Shiprocket, Aramex or your courier’s API and answers with the latest scan. If a parcel is stuck, it hands the chat to your team.'],
+      ['Will cart-recovery messages annoy buyers?', 'They go only to buyers who opted in, with a limit you set per cart and an unsubscribe in every message.'],
+      ['Can it handle returns and refunds?', 'It starts a return on chat under your policy and creates the request in your store. Refunds still need approval from your team.'],
+      ['Who owns the customer lists and ad accounts?', 'You do. The store, ad accounts and customer data stay in your name, and our access can be removed at any time.'],
+    ],
   },
   'education-coaching': {
     title: 'Answer every admissions enquiry — even in peak season.',
     intro: 'Admissions agents, parent updates, exam-ready platforms and campaigns built for coaching institutes, schools and online academies in India, the UAE and the UK.',
     question: 'How can AI help an education business enrol more students?',
     answer:
-      'An admissions agent answers course, fee and batch questions on WhatsApp in seconds, books counselling calls and follows up until a parent decides. One academy grew enrolments 38% in one admissions season.',
+      'An admissions agent answers course, fee and batch questions on WhatsApp in seconds, books counselling calls and follows up until a parent decides. Counsellors take over when a family is ready to talk.',
     liveIn: 'About 5 weeks',
     worksWith: 'WhatsApp · your LMS or CRM',
     constraints: [
@@ -587,14 +608,21 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'PDPL — consent for marketing', 'Campaign messages only after recorded opt-in.'],
     ],
     services: [['automate', 'ai-agent-development'], ['automate', 'whatsapp-ai-chatbot'], ['scale', 'cloud-engineering-migration'], ['grow', 'performance-marketing'], ['build', 'web-application-development']],
-    caseHref: '/work/brightside-academy',
+    startWith: 'An admissions agent for one course',
+    faq: [
+      ['Will parents know they are talking to an AI?', 'Yes. The agent says so at the start, and a parent can ask for a counsellor at any time.'],
+      ['Can it quote fees and scholarships correctly?', 'It answers only from the course and fee data you approve. If the answer is not there, it passes the question to your team rather than guessing.'],
+      ['Does it connect to LeadSquared or our CRM?', 'Yes. Every enquiry, booked call and follow-up lands in LeadSquared, HubSpot or Zoho CRM, so counsellors see the full history.'],
+      ['Will our platform hold up on exam and results days?', 'We set up hosting to scale for the busy days and back down afterwards, and we load-test before the season starts.'],
+      ['How do you handle students under 18?', 'Parental consent first, minimal data and high-privacy defaults, in line with the DPDP Act and the UK Children’s Code.'],
+    ],
   },
   'manufacturing-export': {
     title: 'A steady pipeline of export buyers — not just trade fairs.',
     intro: 'B2B lead engines, quote automation and ERP and CRM integration built for exporters, component makers and distributors in India, the UAE and the UK.',
     question: 'How can AI help a manufacturer win more export orders?',
     answer:
-      'An AI lead engine finds and qualifies buyers in your target markets, answers RFQs from your catalogue and sends quotes in hours, not days. One exporter built a $1.2M new export pipeline in six months.',
+      'An AI lead engine finds and qualifies buyers in your target markets, answers RFQs from your catalogue and sends quotes in hours, not days. Your sales team still owns every price and every buyer relationship.',
     liveIn: 'About 6 weeks',
     worksWith: 'Your ERP · CRM · email',
     constraints: [
@@ -628,19 +656,26 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UK', 'UK GDPR / PECR for B2B outreach', 'Legitimate-interest checks and opt-out in every message.'],
     ],
     services: [['grow', 'performance-marketing'], ['automate', 'ai-agent-development'], ['build', 'erp-crm-solutions'], ['scale', 'api-systems-integration'], ['automate', 'crm-automation']],
-    caseHref: '/work' /* LAUNCH CHECK: no atlas-export case page yet */,
+    startWith: 'One target market, one product line',
+    faq: [
+      ['Can it quote from our own price lists?', 'Yes. It uses your catalogue, price rules and approval limits. Anything outside them goes to sales for sign-off before it is sent.'],
+      ['Does it work with Tally or SAP Business One?', 'Yes. Orders and quotes sync with Tally, SAP Business One, Odoo or Dynamics, so nobody types them twice.'],
+      ['Will cold outreach hurt our name with buyers?', 'Messages are short, in the buyer’s language and sent at a pace you approve, with an opt-out in each one. You see the buyer list before anything goes out.'],
+      ['Can buyers ask technical questions?', 'It answers from your datasheets and specifications. Questions on custom tolerances or engineering go to your technical team.'],
+      ['Can we start with one export market?', 'Yes, and we suggest it. We build the buyer list for one market first and add others once the process works.'],
+    ],
   },
   'professional-services': {
     title: 'Less admin per client — more billable hours.',
     intro: 'Client intake, document Q&A, billing automation and websites built for law, accounting and consulting firms in India, the UAE and the UK.',
     question: 'How can AI help a professional services firm?',
     answer:
-      'AI takes over client intake and conflict checks, answers questions from your own documents with sources, and chases billing and follow-ups. One UK firm halved the admin time per client.',
+      'AI takes over client intake and conflict checks, answers questions from your own documents with sources, and chases billing and follow-ups. Advice itself always comes from your people.',
     liveIn: 'About 3 weeks',
     worksWith: 'Your practice software · email · documents',
     constraints: [
       ['Intake takes hours of partner and admin time.', 'Online intake with conflict checks before the first meeting.'],
-      ['Knowledge sits in thousands of documents.', 'Document Q&A that always shows its source.'],
+      ['Knowledge sits in years of documents and emails.', 'Document Q&A that always shows its source.'],
       ['Confidentiality is non-negotiable.', 'Private models, access by matter and full audit logs.'],
       ['Invoices and follow-ups slip.', 'Billing reminders and follow-ups sent automatically.'],
     ],
@@ -669,13 +704,21 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'PDPL and professional secrecy', 'Role-based access and retention rules per client.'],
     ],
     services: [['automate', 'enterprise-knowledge-rag'], ['automate', 'workflow-automation'], ['automate', 'ai-agent-development'], ['build', 'website-development'], ['scale', 'security-compliance']],
+    startWith: 'Online intake for one practice area',
+    faq: [
+      ['Is client data used to train AI models?', 'No. We use private model deployments that do not train on your data, and access is controlled by matter.'],
+      ['Will document Q&A make things up?', 'Every answer shows the documents it came from. If your documents do not answer the question, it says so.'],
+      ['Does it work with Clio or SharePoint?', 'Yes. It reads from Clio, SharePoint or Google Drive with the same permissions your staff already have.'],
+      ['Can it run conflict checks?', 'It searches your client and matter records when an intake form arrives and flags possible conflicts for a person to clear.'],
+      ['Will it give advice to our clients?', 'No. It collects information and answers process questions such as documents needed or next steps. Advice comes from your fee earners.'],
+    ],
   },
   'financial-services': {
     title: 'Faster onboarding and claims — with every check kept.',
     intro: 'Onboarding flows, claims automation and client portals built for advisers, NBFCs and fintechs in India, the UAE and the UK.',
     question: 'How can AI help a financial services firm?',
     answer:
-      'AI collects documents, runs the checks you already require and keeps clients updated on chat, so onboarding and claims move in days, not weeks. One firm cut client onboarding from 9 days to 2.',
+      'AI collects documents, runs the checks you already require and keeps clients updated on chat, so onboarding and claims move in days, not weeks. Every decision stays with your team.',
     liveIn: 'About 8 weeks',
     worksWith: 'Your core system · CRM · KYC provider',
     constraints: [
@@ -695,7 +738,7 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['Advisers', 'More clients per adviser.', 'Onboarding · CRM · reporting', 'handshake'],
       ['NBFCs', 'Faster decisions, fewer errors.', 'Document checks · workflows', 'building'],
       ['Fintechs', 'Ship features without growing ops.', 'APIs · automation · data', 'code'],
-      ['Insurers & brokers', 'Claims handled in days.', 'Claims agent · portal', 'chart'],
+      ['Insurers & brokers', 'Claims routed and tracked from the first message.', 'Claims agent · portal', 'chart'],
     ],
     integrations: [
       ['Core & CRM', ['Salesforce', 'HubSpot', 'Core system via API']],
@@ -709,20 +752,27 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'Central Bank consumer protection · PDPL', 'Data kept in-region with role-based access.'],
     ],
     services: [['automate', 'workflow-automation'], ['automate', 'ai-agent-development'], ['build', 'web-application-development'], ['scale', 'security-compliance'], ['scale', 'api-systems-integration']],
-    caseHref: '/work/meridian-capital',
+    startWith: 'One onboarding journey first',
+    faq: [
+      ['Is this allowed under our regulator’s rules?', 'We build the controls: consent records, audit trail, data residency and access rules. Your compliance team reviews and signs off before anything goes live.'],
+      ['Does the AI make credit or claims decisions?', 'No. It collects, reads and checks documents and routes each case. Approvals and rejections stay with your staff.'],
+      ['Can it use our existing KYC provider?', 'Yes. We connect to DigiLocker or your KYC provider’s API rather than replacing it.'],
+      ['Where is client data stored?', 'In the region you choose, encrypted, with role-based access and every access logged.'],
+      ['Can we run it alongside our current process?', 'Yes. We run it in parallel on a small share of cases first, so your team can compare before switching over.'],
+    ],
   },
   logistics: {
     title: 'Answer every “where is it?” — without a bigger call centre.',
     intro: 'Dispatch agents, live tracking on WhatsApp and data dashboards built for freight forwarders, couriers and 3PLs in India, the UAE and the UK.',
     question: 'How can AI help a logistics company?',
     answer:
-      'An AI agent answers dispatch and tracking questions from drivers and customers on WhatsApp, using live shipment data, and hands exceptions to your team. One operator resolved 68% of dispatch tickets with the agent.',
+      'An AI agent answers dispatch and tracking questions from drivers and customers on WhatsApp, using live shipment data, and hands exceptions to your team. Your dispatchers see every conversation and every handover.',
     liveIn: 'About 3 weeks to pilot',
     worksWith: 'Your TMS · WhatsApp · telematics',
     constraints: [
-      ['Most calls are “where is my shipment?”.', 'Live tracking answers on WhatsApp from your TMS.'],
+      ['Many calls only ask “where is my shipment?”.', 'Live tracking answers on WhatsApp from your TMS.'],
       ['Drivers message the night shift with questions.', 'A dispatch agent answers 24/7 and escalates the rest.'],
-      ['Data sits in five different systems.', 'One data layer and one dashboard.'],
+      ['Data sits in systems that do not talk to each other.', 'One data layer and one dashboard.'],
       ['Proof of delivery goes missing.', 'Photos and signatures captured on chat.'],
     ],
     stages: [
@@ -750,7 +800,14 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'PDPL and TDRA messaging rules', 'Updates only to opted-in numbers.'],
     ],
     services: [['automate', 'ai-agent-development'], ['automate', 'whatsapp-ai-chatbot'], ['scale', 'data-engineering'], ['scale', 'bi-analytics-dashboards'], ['scale', 'api-systems-integration']],
-    caseHref: '/work/kestrel-logistics',
+    startWith: 'One depot or lane as a pilot',
+    faq: [
+      ['Can it read tracking data from our TMS?', 'Yes, if your TMS has an API or a regular data export. If not, we start from telematics or a shared sheet while the connection is built.'],
+      ['Will drivers have to install a new app?', 'No. The dispatch agent works on WhatsApp, which drivers already have on their phones, and takes photos and signatures for proof of delivery.'],
+      ['What happens when a delivery goes wrong?', 'The agent hands the exception to your team with the full conversation and shipment details, so nobody has to ask twice.'],
+      ['Are we allowed to use driver location data?', 'Location is used only during shifts, and drivers are told what is collected and why. Your HR or legal team signs off the notice.'],
+      ['Can it give customers delivery slots and ETAs?', 'It shares the ETA and slot your TMS holds and sends a delay alert when that changes. It does not promise times your system does not show.'],
+    ],
   },
   'hospitality-travel': {
     title: 'More direct bookings, fewer commission fees.',
@@ -769,7 +826,7 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
     stages: [
       ['Discover', 'Website & GEO', 'Pages AI search can quote', 'Fast mobile booking', 'working'],
       ['Book', 'Booking and upsell assistant', 'Live availability on chat', 'Extras at booking', 'working'],
-      ['Stay', 'Multi-language guest chat', 'Requests routed to staff', 'Answers in 10+ languages', 'would'],
+      ['Stay', 'Multi-language guest chat', 'Requests routed to staff', 'Answers in the guest’s language', 'would'],
       ['Review', 'Review requests', 'Asks after checkout', 'Alerts on low scores', 'would'],
       ['Return', 'Repeat-guest offers', 'Offers by stay history', 'Birthday and season offers', 'would'],
     ],
@@ -791,13 +848,21 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['India', 'DPDP Act — consent', 'Consent captured at booking with clear purposes.'],
     ],
     services: [['automate', 'whatsapp-ai-chatbot'], ['build', 'website-development'], ['grow', 'geo-ai-search'], ['grow', 'email-whatsapp-marketing'], ['automate', 'voice-ai-agents']],
+    startWith: 'Direct booking on WhatsApp first',
+    faq: [
+      ['Does it connect to our booking engine and channel manager?', 'It reads live availability and rates through your booking engine’s API, so it never sells a room or slot you do not have.'],
+      ['Will direct offers break our rate parity with the platforms?', 'It shows only the rates and offers you set. Any direct-booking perks are your choice, and we set them up to fit your contracts.'],
+      ['Can guests make requests during their stay?', 'Yes. Requests such as housekeeping or late checkout go to the right team, who reply on the same chat.'],
+      ['What if a guest writes in a language our staff do not speak?', 'The assistant replies in the guest’s language. Anything it hands to staff comes with a translation.'],
+      ['Can guests pay a deposit on chat?', 'Yes, through Stripe, Razorpay or a payment link. The booking is confirmed once payment arrives.'],
+    ],
   },
   'saas-technology': {
     title: 'Ship the roadmap faster — and grow usage while you do.',
     intro: 'Dedicated product teams, AI features and usage-based growth loops built for B2B software companies in India, the UAE and the UK.',
     question: 'How does growthpilot.ai help SaaS companies?',
     answer:
-      'We add a dedicated product pod that ships every two weeks, build AI features into your product and set up growth loops based on how customers actually use it. One SaaS company released 4× faster after a platform rebuild.',
+      'We add a dedicated product pod that ships every two weeks, build AI features into your product and set up growth loops based on how customers actually use it. You keep the code, the repos and the roadmap decisions.',
     liveIn: 'Profiles in 2 days',
     worksWith: 'Your repos · cloud · product analytics',
     constraints: [
@@ -831,25 +896,26 @@ const packs: Record<Exclude<IndustrySlug, 'real-estate'>, Pack> = {
       ['UAE', 'PDPL — cross-border transfers', 'Data residency options per customer.'],
     ],
     services: [['build', 'saas-product-development'], ['build', 'legacy-modernization'], ['automate', 'generative-ai-development'], ['scale', 'devops-ci-cd'], ['build', 'qa-testing']],
-    caseHref: '/work/saas-billing-platform',
+    startWith: 'One pod, one sprint to start',
+    faq: [
+      ['Who owns the code and IP?', 'You do, from the first commit. Everything lives in your repos and cloud accounts.'],
+      ['How does the pod work with our engineers?', 'Same stand-ups, same Jira or Linear board, same code review rules. The pod works inside your team, not beside it.'],
+      ['How do you stop AI features giving wrong answers?', 'Every AI feature ships with an evaluation set, guardrails and logging, so you see where it fails before customers do.'],
+      ['Can you modernise without downtime?', 'We move one piece at a time behind the existing system and cut over only when the new path is tested.'],
+      ['Can we scale the pod up or down?', 'Yes. The pod grows or shrinks with the roadmap, with a notice period agreed at the start.'],
+    ],
   },
 }
 
 function draft(ind: Industry, p: Pack): IndustryDetail {
-  const r = ind.card?.result
   return {
-    hero: {
-      title: p.title,
-      intro: p.intro,
-      caseLink: p.caseHref ? { label: 'See a case study', href: p.caseHref } : undefined,
-      image: ind.image,
-    },
+    hero: { title: p.title, intro: p.intro, image: ind.image },
     shortAnswer: {
       question: p.question,
       answer: p.answer,
       facts: [
         { label: 'Live in', value: p.liveIn },
-        { label: r ? 'Result' : 'Projects', value: r ? `${r.value} ${r.label}` : `${ind.projects} so far` },
+        { label: 'Start with', value: p.startWith },
         { label: 'Works with', value: p.worksWith },
       ],
     },
@@ -884,13 +950,7 @@ function draft(ind: Industry, p: Pack): IndustryDetail {
     },
     faq: {
       title: `${ind.name} questions we hear most.`,
-      items: [
-        { q: `Do you have experience in ${ind.noun}?`, a: `Yes — ${ind.projects} projects so far. Each one starts from how ${ind.noun} businesses actually sell and the rules of the market they sell in.` },
-        { q: 'Can we start small?', a: ind.card ? `Yes. Most clients start with a ${ind.card.startWith.toLowerCase()} and one clear number to move.` : 'Yes. Most clients start with one system and one clear number to move, then add the next piece once it pays for itself.' },
-        { q: 'Does it work with our current tools?', a: `Usually, yes. We connect to ${p.worksWith.toLowerCase()} rather than replacing them.` },
-        { q: 'How long until we see results?', a: `Most ${ind.noun} projects go live in ${p.liveIn.toLowerCase()}. We agree the number and the measuring window before we start.` },
-        { q: 'Who owns the data and the code?', a: 'You do. Data stays in your accounts, code sits in your repositories, and we sign a data processing agreement before we touch anything.' },
-      ],
+      items: p.faq.map(([q, a]) => ({ q, a })),
     },
     cta: {
       eyebrow: 'Free audit',
